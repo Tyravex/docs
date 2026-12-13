@@ -1,0 +1,294 @@
+{
+  "panelCommit": "f84a4d6510c10e495a239688fd9b89d103f56360",
+  "reviewedAt": "2026-12-13",
+  "files": [
+    {
+      "source": "docs/admin-audit.md",
+      "sourceSha256": "9cc9e424942adf2192de1fc51fcf42cf2fe3a92fcc9663c3b42937a882168c8d",
+      "destination": "reference/panel/admin-audit.md",
+      "destinationSha256": "b6b7fe29970475e4547732308a78d570931b4a0c1ab66f34c220bda0e6ce4cbf",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/configuration.md",
+      "sourceSha256": "66dd558bdde333452f00d55a65adec333679ebcfa6b5402d8c7efb1a037ac373",
+      "destination": "reference/panel/configuration.md",
+      "destinationSha256": "18a72374e660ba73e76c61224120cf836f9e5ae69996d6485fbfc593a1a834cc",
+      "reviewedCorrections": true
+    },
+    {
+      "source": "docs/development.md",
+      "sourceSha256": "2a14fbde313b77701613591562ff8bc6c0e032d4b2f32bc345deb8eea6bc2001",
+      "destination": "reference/panel/development.md",
+      "destinationSha256": "700ed71eedc9aba3672c8f2f43598ba68d0541bc44899b6ff26d8718a50c7009",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/egg-artwork.md",
+      "sourceSha256": "a3d5e751fa9af77156a63e7b2c4fb93fa8853271b136e2256ca9057fe6025749",
+      "destination": "reference/panel/egg-artwork.md",
+      "destinationSha256": "3136f1a7973c6178351c9138bdddebf73478736a6e44b8e4479e59a49763861f",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/egg-library-updates.md",
+      "sourceSha256": "5b32f0bd5fc80118b027e0c606ea9fecb4cad32cc327502d4147d92532aab595",
+      "destination": "reference/panel/egg-library-updates.md",
+      "destinationSha256": "a138945217a5d1d05d74b36aa646241bf32efbe3337b535a109edecf56082fc1",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/egg-marketplace.md",
+      "sourceSha256": "6d932c7013ff0e773c5fa279aa870ba4f22b89f522d482f13c3ed7f259c95c5f",
+      "destination": "reference/panel/egg-marketplace.md",
+      "destinationSha256": "b578d78b40d8de8f26aedcf490834fc16ad0f1a48b7ca13f8764a455217e7674",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/installation/docker.md",
+      "sourceSha256": "6a4d26b0ab1f5090aa7f72ea4377446d55c5a8f3cab5627c8f14b56d9951830f",
+      "destination": "reference/panel/installation/docker.md",
+      "destinationSha256": "46ea3282fa3a2e19b588a28c5694b39d96f844c830e7eba1c80364dac4296a80",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/installation/first-run.md",
+      "sourceSha256": "e2ff3e40624f66a2b129020764609a669ffdcca41b338553995fa201e5d3c108",
+      "destination": "reference/panel/installation/first-run.md",
+      "destinationSha256": "d3eb1bb61010668d9a0d9aad60ca0dee1aa014a9e5cf770ee75bcea465ccd329",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/installation/linux.md",
+      "sourceSha256": "b56b8c55d5a6cd552d105503df9d084d09061c8f6373b706a61d6954f575b290",
+      "destination": "reference/panel/installation/linux.md",
+      "destinationSha256": "79b691e5c347713315b1a10a4a1e7475df7ab87939bef514fc2a8fb8c1c55f45",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/installation/panel-reset.md",
+      "sourceSha256": "63ed0dacf72a23184a4410c6560a012096897c96a3ed311b4e40faaebe5f4c43",
+      "destination": "reference/panel/installation/panel-reset.md",
+      "destinationSha256": "973515191123b354ced6260fb0e4de5c7f5cfd4103e1cbd2c9a7b15c0efc5176",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/installation/restore.md",
+      "sourceSha256": "230013eddca8ad911f3ebda8cdb6f5c9eb3f8f23616546f8f308cc2b3ebe7f6e",
+      "destination": "reference/panel/installation/restore.md",
+      "destinationSha256": "5b3b9ec8a5f058a6bf4fe04bba5e1b26abb78cc1f3a36daba1be7966cf29e40a",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/minecraft-provisioning.md",
+      "sourceSha256": "d3685ef25252ac2778738b8c44da2b6b4cef3bb4722deabdb0d1ba94bc4980b8",
+      "destination": "reference/panel/minecraft-provisioning.md",
+      "destinationSha256": "f6276030fc3067e15abe69abf14004b60598889ffc447b6c3b5d8c2556f55ea7",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/node-network.md",
+      "sourceSha256": "00637fbb564a44b9fb61cd12cebc86d33efd3e6b0a0bddaea4977e97ba99e438",
+      "destination": "reference/panel/node-network.md",
+      "destinationSha256": "250f93a3bd707218aae84fe3feb8051a92d1f2c42fb3fd306a1a93ff692351a0",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/notifications.md",
+      "sourceSha256": "4abf75f14f428d59cd971c988b5354ff99ef72da48d0293fb6790a1f613fa8c1",
+      "destination": "reference/panel/notifications.md",
+      "destinationSha256": "06d1c4b29745ba774e0dad0111ff76324ecb09b0e20726fd509e02d50572f26c",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/minecraft-tools.md",
+      "sourceSha256": "8960448922ca4ea3018ecf7d9e44ef62fe8a714ce1e97294da73814b57f27187",
+      "destination": "reference/panel/operations/minecraft-tools.md",
+      "destinationSha256": "4075e42222d76a387e5062b16d3b85ecfa09a46259354b639b76427ff364e905",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/native-plugin-sdk.md",
+      "sourceSha256": "6a234c4d8a6b3f5b491cae0f054308cbd9c96179835c7bd0eb31e3abf146faab",
+      "destination": "reference/panel/operations/native-plugin-sdk.md",
+      "destinationSha256": "1659bfd8bc370f29dec8958e1cbf5f562737ac9f76b8b8483c4480478887976d",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/panel-updates.md",
+      "sourceSha256": "6df7625fe29a0a900ba4f3bae60b5684db0b87cd69d5cfe6a570e40425fde3bd",
+      "destination": "reference/panel/operations/panel-updates.md",
+      "destinationSha256": "aa1c08fca156a8fc9435b632f4cbec730d91bd9d3506abc35ab398e8e8eb5f7b",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/plugin-presentation.md",
+      "sourceSha256": "d3b8ea8e65779b2a912a430a4020cbad7b4c750f0c67cbf869957a0e6ebc8197",
+      "destination": "reference/panel/operations/plugin-presentation.md",
+      "destinationSha256": "1d98aaec703675385eb24457e0f944413146e3cc4a1f4c456e92f0b36011f0ce",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/privacy-mode-and-service-cards.md",
+      "sourceSha256": "d062615b243202c0ad75fa8dee052178be99ec3a325dd041821780ab4e2be2ae",
+      "destination": "reference/panel/operations/privacy-mode-and-service-cards.md",
+      "destinationSha256": "bf79e93e71f72ea50684e6613a99b2bdbfb6dce5c45822d0fad2ae54673b9594",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/service-operations-and-sftp.md",
+      "sourceSha256": "6df31f1b4a66f6107d7f0b835fde44b3a6ee5fb4cc397f60ce276d37cacc4061",
+      "destination": "reference/panel/operations/service-operations-and-sftp.md",
+      "destinationSha256": "5a8ba88d2ea925f9274e5c1241c681cca62cdb1693ce914080e6885ea777ac98",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/service-software.md",
+      "sourceSha256": "9ad5b7b0668d438e882ba22ec564a40ab701eb583f2e185ab051c09e1778b55d",
+      "destination": "reference/panel/operations/service-software.md",
+      "destinationSha256": "e16b0c8b5024878889114bced60ec85c48778ed1c1f5a8bf1a745816600962eb",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/system-settings.md",
+      "sourceSha256": "c74347ec148e3937b705013c102c548695aeb8bd4325c4d6fa1e123420d18f4e",
+      "destination": "reference/panel/operations/system-settings.md",
+      "destinationSha256": "2fd56ebc6372a74387e3a6c249a8e3c085ad60f092284b609f32aad81eb9f219",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/operations/user-last-seen.md",
+      "sourceSha256": "c5807ce6e82b5a799f72814111c810e4b2a6a63f027683b3560b96afe6c3238c",
+      "destination": "reference/panel/operations/user-last-seen.md",
+      "destinationSha256": "b6bae3146e1e42b10d366742fa775977adeac238136bcffc190b258514bbbb79",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/panel-appearance.md",
+      "sourceSha256": "848a289c5766e116abad6ed62f37e56b169d484bf733bcbc977d3b57fad0b1cd",
+      "destination": "reference/panel/panel-appearance.md",
+      "destinationSha256": "d7c0e7231ce683a230cd0a19c27fee70c1fe5eaf1d5265b99656abe52d6845d3",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/panel-branding.md",
+      "sourceSha256": "9d0efe1e66cb2506f356517f8631fc7a0ef76691335e873de7543eab01306c53",
+      "destination": "reference/panel/panel-branding.md",
+      "destinationSha256": "7069d1bb00a4f1c1677556238d02c35a87fe4bd226a285da26396f2bf4380422",
+      "reviewedCorrections": true
+    },
+    {
+      "source": "docs/performance.md",
+      "sourceSha256": "7ed432f00daa27d896f2dede9c626b85b47a66078e25ecd668032e1559fb2400",
+      "destination": "reference/panel/performance.md",
+      "destinationSha256": "7644872bda236bc6267c9b518fe912aec75075fc4deb42ffb9b36a74804d9b04",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/plugin-updates.md",
+      "sourceSha256": "34921d449111953d2d8adc676f944b014c812c26058c8e57161d84089689c05e",
+      "destination": "reference/panel/plugin-updates.md",
+      "destinationSha256": "3246fb96db8f8b1204bfbedf70614005ffc9362cf56ea9885bbdf5e075223a52",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/plugins.md",
+      "sourceSha256": "a4bc1a978041c43aebf6acf7ef2cf0ece482585668e8cb50e68726905906f88a",
+      "destination": "reference/panel/plugins.md",
+      "destinationSha256": "993a62dd7bc853724ccab366a74429879c487eb32e4e1f30f9ba758cb7c28777",
+      "reviewedCorrections": true
+    },
+    {
+      "source": "docs/profile-settings.md",
+      "sourceSha256": "00fe920b3834b4894773096f15bbf46d16c882928de435ea99e60c50f37844d8",
+      "destination": "reference/panel/profile-settings.md",
+      "destinationSha256": "bffc9ed84a2db1003d6a592c8d896264d5abf831509e5865bb08f5ec526b8974",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/service-domains.md",
+      "sourceSha256": "88c7d2c3740088779cf79f296b36f4f5adc188f9938db5227e5b19c17d4b771d",
+      "destination": "reference/panel/service-domains.md",
+      "destinationSha256": "3b7bec6c6136d51e509d04c9ab7568e5169a08dd40d54cf63379d807a527aecc",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/service-execution-v2.md",
+      "sourceSha256": "bf723e37df206825173624b93a22f7f2dc99b1d73162e158dd6625a67aec66de",
+      "destination": "reference/panel/service-execution-v2.md",
+      "destinationSha256": "791dae028edb21b98bc96ef81f06f4bb70056543b90c20fecc28a662098f4055",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/service-files.md",
+      "sourceSha256": "1d3da9694ac5d525dc4a19c31ae28f562620328083d2cfdb780e3ebf94871281",
+      "destination": "reference/panel/service-files.md",
+      "destinationSha256": "e97fbcc394a535a5f541a8873a0e3efd083898bbe401243105066b3ddaa7eb6f",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/service-runtime-observability.md",
+      "sourceSha256": "912509371d6a4dcb8b8c187e41f1d2198937766102a4b7a966ff770c4ac07bd1",
+      "destination": "reference/panel/service-runtime-observability.md",
+      "destinationSha256": "305abc47c55d8458646f6c1cf8361f519e82e6eb925476d2cbb2459ce2ce01b5",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/service-schedules.md",
+      "sourceSha256": "ede69eb4cca6086f7b1bc488b82bca8039003fcd286550a59c378559450ca480",
+      "destination": "reference/panel/service-schedules.md",
+      "destinationSha256": "f07c50d4f05d8dc99aabf644a15ee1b0ae9bcd2d709e82224d79800e971045e0",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/service-workspace.md",
+      "sourceSha256": "230d98ca5f698b9d97d41c966bc1890d866f856557a11d383b44526765927593",
+      "destination": "reference/panel/service-workspace.md",
+      "destinationSha256": "69e96fa10caaf671ce71b0f227e318ee603460d9f312e7adbb64b265309a76eb",
+      "reviewedCorrections": false
+    },
+    {
+      "source": "docs/support-center.md",
+      "sourceSha256": "dd3880fd73b2dc2202b15cee65283298af6eb68d3e07456fb2e8ed334156c6f2",
+      "destination": "reference/panel/support-center.md",
+      "destinationSha256": "a5f7f22e77e44dbfb419eaa394849792e7a0097c7ffeab1828eda8f71b564899",
+      "reviewedCorrections": false
+    }
+  ],
+  "retained": [
+    "docs/account-module-structure.md",
+    "docs/architecture/admin-services-eggs.md",
+    "docs/architecture/agent.md",
+    "docs/architecture/backend.md",
+    "docs/architecture/egg-catalog-management.md",
+    "docs/architecture/frontend.md",
+    "docs/architecture/migration.md",
+    "docs/architecture/module-rules.md",
+    "docs/architecture/README.md",
+    "docs/architecture/repository-structure.md",
+    "docs/operations/minecraft-controls-and-cache-20261202.md",
+    "docs/operations/service-expansion-20261201.md",
+    "docs/operations/service-permissions-20261203.md",
+    "docs/performance-validation-2026-11-22.md",
+    "docs/prisma-modularization-validation-2026-11-22.md",
+    "docs/README.md",
+    "docs/registration-security-contract-tests.md",
+    "docs/service-model-cutover.md",
+    "docs/support-center-validation-2026-11-22.md",
+    "docs/workspace-module-structure.md",
+    "docs/workspace-validation-2026-11-22.md"
+  ],
+  "retainedRelocations": {
+    "docs/account-module-structure.md": "docs/architecture/account-module-structure.md",
+    "docs/workspace-module-structure.md": "docs/architecture/workspace-module-structure.md",
+    "docs/registration-security-contract-tests.md": "docs/testing/registration-security-contracts.md",
+    "docs/performance-validation-2026-11-22.md": "docs/validation/performance-validation-2026-11-22.md",
+    "docs/prisma-modularization-validation-2026-11-22.md": "docs/validation/prisma-modularization-validation-2026-11-22.md",
+    "docs/service-model-cutover.md": "docs/validation/service-model-cutover.md",
+    "docs/support-center-validation-2026-11-22.md": "docs/validation/support-center-validation-2026-11-22.md",
+    "docs/workspace-validation-2026-11-22.md": "docs/validation/workspace-validation-2026-11-22.md",
+    "docs/operations/service-expansion-20261201.md": "docs/validation/service-expansion-20261201.md",
+    "docs/operations/minecraft-controls-and-cache-20261202.md": "docs/validation/minecraft-controls-and-cache-20261202.md",
+    "docs/operations/service-permissions-20261203.md": "docs/validation/service-permissions-20261203.md"
+  }
+}

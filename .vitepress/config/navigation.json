@@ -1,0 +1,172 @@
+{
+  "sections": {
+    "start": "Getting started",
+    "admin": "Administrator",
+    "user": "Service user",
+    "agent": "Agent",
+    "developer": "Developer",
+    "help": "Troubleshooting"
+  },
+  "pages": [
+    {
+      "path": "getting-started/overview",
+      "section": "start",
+      "title": "Start with Tyravex"
+    },
+    {
+      "path": "installation/requirements",
+      "section": "start",
+      "title": "Requirements and compatibility"
+    },
+    {
+      "path": "installation/index",
+      "section": "start",
+      "title": "Install the panel"
+    },
+    {
+      "path": "installation/setup",
+      "section": "start",
+      "title": "First-run setup and installation codes"
+    },
+    {
+      "path": "installation/configuration",
+      "section": "start",
+      "title": "Runtime configuration reference"
+    },
+    {
+      "path": "getting-started/minecraft",
+      "section": "start",
+      "title": "Run your first Minecraft service"
+    },
+    {
+      "path": "getting-started/discord",
+      "section": "start",
+      "title": "Run your first Discord bot"
+    },
+    {
+      "path": "getting-started/telegram",
+      "section": "start",
+      "title": "Run your first Telegram bot"
+    },
+    {
+      "path": "installation/recovery",
+      "section": "start",
+      "title": "Update, backup and recovery"
+    },
+    {
+      "path": "versions",
+      "section": "start",
+      "title": "Versions and compatibility"
+    },
+    {
+      "path": "administration/security",
+      "section": "admin",
+      "title": "Users, roles and security"
+    },
+    {
+      "path": "administration/permissions",
+      "section": "admin",
+      "title": "Service permission matrix"
+    },
+    {
+      "path": "administration/network",
+      "section": "admin",
+      "title": "Nodes, addresses, ports and domains"
+    },
+    {
+      "path": "administration/eggs",
+      "section": "admin",
+      "title": "Manage Eggs"
+    },
+    {
+      "path": "administration/plugins",
+      "section": "admin",
+      "title": "Install and manage plugins"
+    },
+    {
+      "path": "administration/appearance",
+      "section": "admin",
+      "title": "Branding, themes and artwork"
+    },
+    {
+      "path": "administration/backups",
+      "section": "admin",
+      "title": "Panel backup and recovery checklist"
+    },
+    {
+      "path": "administration/maintenance",
+      "section": "admin",
+      "title": "Maintenance and panel reset"
+    },
+    {
+      "path": "user/services",
+      "section": "user",
+      "title": "Service overview and process controls"
+    },
+    {
+      "path": "user/files-console",
+      "section": "user",
+      "title": "Console and files"
+    },
+    {
+      "path": "user/environment",
+      "section": "user",
+      "title": "Bot sources and environment variables"
+    },
+    {
+      "path": "user/minecraft",
+      "section": "user",
+      "title": "Minecraft management"
+    },
+    {
+      "path": "user/backups-schedules",
+      "section": "user",
+      "title": "Backups and schedules"
+    },
+    {
+      "path": "user/members-databases",
+      "section": "user",
+      "title": "Collaborators, databases and SFTP"
+    },
+    {
+      "path": "user/profile-notifications",
+      "section": "user",
+      "title": "Profile, preferences and notifications"
+    },
+    {
+      "path": "agent/index",
+      "section": "agent",
+      "title": "Deploy and diagnose the agent"
+    },
+    {
+      "path": "developers/index",
+      "section": "developer",
+      "title": "Architecture and development"
+    },
+    {
+      "path": "developers/plugins",
+      "section": "developer",
+      "title": "Plugin and Egg authoring"
+    },
+    {
+      "path": "developers/plugin-example",
+      "section": "developer",
+      "title": "Plugin manifest and development workflow"
+    },
+    {
+      "path": "developers/egg-example",
+      "section": "developer",
+      "title": "Egg and application profile workflow"
+    },
+    {
+      "path": "reference/index",
+      "section": "developer",
+      "title": "Technical references"
+    },
+    {
+      "path": "troubleshooting/index",
+      "section": "help",
+      "title": "Troubleshooting"
+    }
+  ]
+}
