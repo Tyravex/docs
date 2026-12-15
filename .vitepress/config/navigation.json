@@ -167,6 +167,21 @@
       "path": "troubleshooting/index",
       "section": "help",
       "title": "Troubleshooting"
+    },
+    {
+      "path": "installation/release-acceptance",
+      "section": "start",
+      "title": "Stable release acceptance"
+    },
+    {
+      "path": "administration/updates",
+      "section": "admin",
+      "title": "Panel updates"
+    },
+    {
+      "path": "user/account-credentials",
+      "section": "user",
+      "title": "Account credentials"
     }
   ]
 }

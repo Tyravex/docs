@@ -2,14 +2,14 @@
 title: "Update, backup and recovery"
 lang: en
 version: development
-reviewed: 2026-12-13
+reviewed: 2026-12-16
 ---
 
 # Update, backup and recovery
 
 Keep database backups, private asset storage, deployment configuration and encryption keys together in the recovery plan. Store keys separately from the encrypted archives and verify restoration on isolated resources.
 
-The panel checks official stable releases and retains the last known result when GitHub is unavailable. A development build is not presented as an outdated stable release. The current workflow provides release information and operator preparation, not automatic activation of arbitrary downloaded code.
+The panel checks official releases according to the selected stable/testing channel and retains the last known result when GitHub is unavailable. A development build is not presented as an outdated stable release. Installation uses the separate host executor, a signed package, a reviewed plan, a verified backup and health confirmation. See [Panel updates](../administration/updates.md); a tag alone is not an installable package.
 
 ## Planned update
 

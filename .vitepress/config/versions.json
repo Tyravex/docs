@@ -1,19 +1,19 @@
 {
   "current": "development",
   "published": false,
-  "reviewedAt": "2026-12-13",
+  "reviewedAt": "2026-12-16",
   "sources": {
     "panel": {
       "repository": "panel",
-      "commit": "f84a4d6510c10e495a239688fd9b89d103f56360"
+      "commit": "ffa2f0e7aa9fe976ce644319c5408a4134dd4fda"
     },
     "plugins": {
       "repository": "tyravex-plugins",
-      "commit": "a99c80e68aba36d8141ecaf29dfc4bb7e861d39f"
+      "commit": "71c45f10fffda430d3820fb3a3207aee578504d6"
     },
     "agent": {
       "repository": "agent",
-      "commit": "e1deccfd9f53a95da930f9e5b57a21b7e96feeb9"
+      "commit": "7175ab6a24313bd0491e5470bbe07ec20ff34263"
     },
     "eggs": {
       "repository": "tyravex-eggs",

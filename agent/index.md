@@ -2,7 +2,7 @@
 title: "Deploy and diagnose the agent"
 lang: en
 version: development
-reviewed: 2026-12-13
+reviewed: 2026-12-16
 ---
 
 # Deploy and diagnose the agent
@@ -45,3 +45,17 @@ reports that binary's build, not the version of a different running process or
 the Linux helper images. Check the active process and advertised capabilities too.
 For unavailable workspace or console operations, see
 [Troubleshooting](../troubleshooting/index.md).
+
+## Release archives and build identity
+
+The reviewed release workflow injects internal/buildinfo identity and verifies a
+native executable before publication. Linux archives include tyravex-workspace-linux-ARCH
+and tyravex-sftp-linux-ARCH for the selected architecture. Keep the workspace
+helper beside the agent or select its absolute path through TYRAVEX_WORKSPACE_HELPER.
+Optional SFTP needs TYRAVEX_SFTP_HELPER and the configured protected host key.
+
+A Windows host still uses Linux helpers inside Docker Desktop. Download the
+corresponding Linux helpers for the engine architecture; do not use a Windows
+executable as a container helper. Local cross-build checks do not replace ARM64
+runtime acceptance. Current development binaries must not be relabeled as stable
+by changing a filename. Rebuild accepted tagged source and verify version --json.

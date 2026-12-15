@@ -2,7 +2,7 @@
 title: "Users, roles and security"
 lang: en
 version: development
-reviewed: 2026-12-13
+reviewed: 2026-12-16
 ---
 
 # Users, roles and security
@@ -20,3 +20,12 @@ SMTP is unconfigured by default. Configure a verified sender and secure transpor
 Use the [service permission matrix](permissions.md) to review collaborator grants.
 See [runtime configuration](../installation/configuration.md) for key formats and
 [backup planning](backups.md) for recovery dependencies.
+
+Private vulnerability reports for the panel use [GitHub private reporting](https://github.com/Tyravex/panel/security/advisories/new).
+The repository setting was enabled and read back on 2026-12-16; no synthetic
+report was submitted. Do not put exploit details in public issues. Stable-release
+acceptance and the planned patch policy remain separate from this configuration.
+
+See [account credentials](../user/account-credentials.md) for email confirmation
+and API/SSH key handling, and [release acceptance](../installation/release-acceptance.md)
+for the final operator checks.

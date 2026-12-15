@@ -16,6 +16,7 @@ used on GitHub and by the documentation website.
 - [Troubleshooting](troubleshooting/index.md)
 - [Technical references](reference/index.md)
 - [Versions and compatibility](versions.md)
+- [Stable release acceptance](installation/release-acceptance.md), [panel updates](administration/updates.md) and [account credentials](user/account-credentials.md)
 
 These guides describe a development snapshot, not an announced stable 1.0.0
 release. Check the source revisions and your deployment's capabilities before

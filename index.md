@@ -3,7 +3,7 @@ layout: home
 title: Tyravex documentation
 lang: en
 version: development
-reviewed: 2026-12-13
+reviewed: 2026-12-16
 hero:
   name: Tyravex
   text: Hosting control documentation
@@ -69,3 +69,9 @@ Install, administer, use and extend Tyravex. Check the [documentation version](v
 ## Need help?
 
 - [Troubleshooting and diagnostic messages](troubleshooting/index.md)
+
+## Release acceptance and account credentials
+
+- [Stable release acceptance](installation/release-acceptance.md)
+- [Panel updates and deployment execution](administration/updates.md)
+- [Account credentials and confirmed email changes](user/account-credentials.md)
