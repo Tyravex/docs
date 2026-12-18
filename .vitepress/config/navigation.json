@@ -64,6 +64,11 @@
       "title": "Users, roles and security"
     },
     {
+      "path": "administration/notifications",
+      "section": "admin",
+      "title": "Administrative alerts"
+    },
+    {
       "path": "administration/permissions",
       "section": "admin",
       "title": "Service permission matrix"
