@@ -46,6 +46,11 @@ Operational documentation is maintained in English. The detailed implementation 
 - [Service workspace](panel/service-workspace.md)
 - [Support Center integration](panel/support-center.md)
 
+## Current validation records
+
+- [Account login methods validation](panel/account-login-methods-validation.md)
+- [Panel RC stability, performance and defensive security review](panel/stability-review-2026-12-19.md)
+
 ## Code-local rules and validation records
 
 Current code-local paths are linked below. Validation records retain their original

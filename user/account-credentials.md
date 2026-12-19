@@ -46,3 +46,10 @@ keys; use the SFTP connection details shown for the chosen service.
 Permissions, protected files, quotas and expiring/revalidated access still apply.
 Revocation must stop file access; clients must verify the server host key rather
 than disabling host-key verification. See [collaborators and SFTP](members-databases.md).
+
+## Passkeys and linked providers
+
+Enroll passkeys and explicitly link Discord/Google from My account after the
+administrator enables them. Password confirmation and enrolled MFA still apply.
+A matching provider email does not connect accounts automatically. See
+[login methods and recovery](../administration/login-methods.md).

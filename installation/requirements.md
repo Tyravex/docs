@@ -13,10 +13,10 @@ intended host before deployment.
 
 | Component | Reviewed configuration | Operational requirement |
 | --- | --- | --- |
-| Panel build/runtime | CI and installation images use Node.js 22; pnpm is pinned to 10.32.1 | Use the lockfile and deployment tooling for the chosen revision |
+| Panel build/runtime | CI and installation images use Node.js 22.12 or newer; pnpm is pinned by packageManager | Use the lockfile and deployment tooling for the chosen revision |
 | Panel database | PostgreSQL; development and disposable test infrastructure use `postgres:15` | Apply the reviewed migrations to the intended database; other engines are not panel database replacements |
 | Redis | Development and disposable tests use `redis:7-alpine` | Use a separate instance/target for tests; protect runtime access |
-| Host installer | Node.js 22 or newer; Docker/Compose for Docker deployments | A new deployment directory and suitable persistent storage |
+| Host installer | Node.js 22.12 or newer; Docker/Compose for Docker deployments | A new deployment directory and suitable persistent storage |
 | Native installation | Existing PostgreSQL and Redis; pnpm/Corepack; Caddy when selected for automatic HTTPS | Operator-managed processes, transport and permissions |
 | Node agent | Separate Go application; reviewed `go.mod` declares Go 1.27.0 for source builds | Matching host executable, Docker access and Linux helpers for the engine architecture |
 | Service runtime | Defined by the enabled Egg, selected profile and provisioning adapter | Compatible image, application files, resources, network and supported agent capabilities |
