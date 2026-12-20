@@ -192,6 +192,11 @@
       "path": "administration/login-methods",
       "section": "admin",
       "title": "Passkeys and login providers"
+    },
+    {
+      "path": "user/minecraft-proxies",
+      "section": "user",
+      "title": "Velocity and BungeeCord"
     }
   ]
 }
