@@ -99,6 +99,11 @@
       "title": "Panel backup and recovery checklist"
     },
     {
+      "path": "administration/service-transfers",
+      "section": "admin",
+      "title": "Move services between nodes"
+    },
+    {
       "path": "administration/maintenance",
       "section": "admin",
       "title": "Maintenance and panel reset"
