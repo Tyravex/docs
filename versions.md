@@ -2,7 +2,7 @@
 title: "Versions and compatibility"
 lang: en
 version: development
-reviewed: 2026-12-16
+reviewed: 2026-12-29
 ---
 
 # Versions and compatibility
@@ -11,10 +11,10 @@ These guides describe the development snapshot, not a published 1.0.0 release. P
 
 | Component | Repository | Source revision |
 | --- | --- | --- |
-| panel | panel | ffa2f0e |
-| plugins | tyravex-plugins | 71c45f1 |
-| agent | agent | 7175ab6 |
-| eggs | tyravex-eggs | 1347a6f |
+| panel | panel | 886d569 |
+| plugins | tyravex-plugins | 5dcd1d3 |
+| agent | agent | 3307bd8 |
+| eggs | tyravex-eggs | 2f37db3 |
 
 A stable release needs its own review of instructions, migrations, permissions and compatibility. Do not label an unaccepted development build v1.0.0. Versioned guides can be added to a release directory after an actual release is published.
 

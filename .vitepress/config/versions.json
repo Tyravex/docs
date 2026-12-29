@@ -5,19 +5,19 @@
   "sources": {
     "panel": {
       "repository": "panel",
-      "commit": "cbc2958da5a8ae6ef448257e63e79e9504681b0f"
+      "commit": "886d569650ad250ec09fe93e1d8d27e5e1e86fcb"
     },
     "plugins": {
       "repository": "tyravex-plugins",
-      "commit": "3199d492e8d52ed610fdeefc53d237feee15cc1c"
+      "commit": "5dcd1d3b8640e3f9ab81e1e3958bde689bbc140e"
     },
     "agent": {
       "repository": "agent",
-      "commit": "b99fb8ef614a113f02d28140998a030a3dd22f86"
+      "commit": "3307bd82b73c064780bf888c5fbbaecd5d70508e"
     },
     "eggs": {
       "repository": "tyravex-eggs",
-      "commit": "ab53700cadb834a7987defafc0356029d312ee15"
+      "commit": "2f37db38d96d9b66049e1c039931f62e2e022440"
     }
   }
 }

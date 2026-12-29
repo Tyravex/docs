@@ -206,7 +206,12 @@
     {
       "path": "user/dedicated-games",
       "section": "user",
-      "title": "Hytale and 7 Days to Die"
+      "title": "Dedicated game servers"
+    },
+    {
+      "path": "developers/native-game-recipes",
+      "section": "developer",
+      "title": "Native game recipes"
     }
   ]
 }

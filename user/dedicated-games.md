@@ -1,11 +1,11 @@
 ---
-title: "Hytale and 7 Days to Die"
+title: "Dedicated game servers"
 lang: en
 version: development
 reviewed: 2026-12-29
 ---
 
-# Hytale and 7 Days to Die
+# Dedicated game servers
 
 Install the matching official Egg and enable it before assigning it to a service. The node agent must advertise the game's capability; an older agent remains blocked rather than executing an unsupported recipe. These recipes use Linux amd64 containers on Linux or Docker Desktop.
 
@@ -34,3 +34,47 @@ See [service controls](./services), [files and console](./files-console), and [b
 ## Epic availability and Steam-only mode
 
 Epic Online Services is enabled by default. If Epic refuses a new server identity (`NoLoginTicket` / `OperationWillRetry`), reinstalling does not repair the provider outage. The owner can explicitly select **Steam only** in the game settings and restart. This disables Epic authentication, console crossplay and Easy Anti-Cheat; keep a backup before switching because player identities may differ. Tyravex never switches authentication modes automatically.
+
+## America's Army: Proving Grounds
+
+The native Linux recipe installs Steam dedicated-server App ID 203300 anonymously.
+It requires 2048 MiB RAM, 4096 MiB disk and the agent capability
+`service.steamcmd.americas-army-proving-grounds.v1`. The panel reserves three
+consecutive UDP ports (game, authentication and query); internal ports match the
+allocated host ports. Users may change the server name but cannot override ports.
+
+Files persist in the service volume. A normal stop sends SIGINT and waits up to
+120 seconds without implicitly killing a saving process. Console output is
+available; interactive commands are not supported. Installation, map loading,
+port publication, stop and restart were tested on isolated resources. Player
+connectivity and public discovery require a test on the target network.
+
+## Colony Survival
+
+Install the official native Linux Egg for Steam App ID 748090. The agent must advertise `service.steamcmd.colony-survival.v1`. Minimum resources are 2048 MiB RAM and 4096 MiB disk. Two consecutive UDP ports are managed by the panel. The server name and player limit are editable. The initial world is Tyravex.
+
+Isolated installation, server startup, published bindings, graceful stop and restart passed. Interactive input is not implemented for this recipe; output is available in the console. Player joins and public discovery require a separate target-network acceptance test.
+
+## Avorion
+
+Install the official native Linux Egg for Steam App ID 565060. The agent must advertise `service.steamcmd.avorion.v1`. Minimum resources are 2048 MiB RAM and 4096 MiB disk. The panel reserves the TCP gameplay binding and four UDP bindings. The galaxy persists under `project/galaxy/Tyravex`. Configure the administrator Steam ID through the game settings before opening access to players.
+
+Isolated installation, server startup, published bindings, graceful stop and restart passed. Interactive input is not implemented for this recipe; output is available in the console. Player joins and public discovery require a separate target-network acceptance test.
+
+## Barotrauma
+
+Install the official native Linux Egg for Steam App ID 1026340. The agent must advertise `service.steamcmd.barotrauma.v1`. Minimum resources are 2048 MiB RAM and 8192 MiB disk. The panel manages two consecutive UDP ports and applies name, player limit and password settings to `serversettings.xml` at each start. Unrelated game settings are preserved. Files use mode 0600; symlinks, oversized XML and DTD/entity declarations are rejected. Set and clear the protected password through the panel. Direct edits to managed fields are replaced on the next start.
+
+Isolated installation, server startup, published bindings, graceful stop and restart passed. Interactive input is not implemented for this recipe; output is available in the console. Player joins and public discovery require a separate target-network acceptance test.
+
+## Blocked candidates
+
+Banana Shooter is not an installable catalog entry. A real anonymous SteamCMD
+attempt for App ID 2406780 failed with `No subscription`. Its candidate and
+banner are retained under `drafts/games/banana-shooter` in the Eggs repository.
+An officially supported authorization/distribution method and full native
+acceptance are required before it can become available. Public listing also
+requires the owner's game-server login token. Never share credentials in logs.
+
+Wine/Proton-only game servers are excluded from this native Linux catalog
+expansion. An uploaded banner does not by itself establish server support.
