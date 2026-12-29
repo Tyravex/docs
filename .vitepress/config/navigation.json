@@ -202,6 +202,11 @@
       "path": "user/minecraft-proxies",
       "section": "user",
       "title": "Velocity and BungeeCord"
+    },
+    {
+      "path": "user/dedicated-games",
+      "section": "user",
+      "title": "Hytale and 7 Days to Die"
     }
   ]
 }
