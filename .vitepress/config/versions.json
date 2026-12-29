@@ -5,7 +5,7 @@
   "sources": {
     "panel": {
       "repository": "panel",
-      "commit": "c74da20b78cff1e40765c62adc7ce135a961362e"
+      "commit": "cbc2958da5a8ae6ef448257e63e79e9504681b0f"
     },
     "plugins": {
       "repository": "tyravex-plugins",
