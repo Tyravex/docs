@@ -46,6 +46,25 @@ symlinks and DTD/entities, bounds input size and replaces the file atomically
 with owner-only permissions. Do not copy generic user-defined file templates
 into this trusted execution path.
 
+## Process and middleware lifecycle
+
+Each runtime keeps a random machine identity with private permissions in its
+persistent service volume. It is not shared with other services or baked into
+the image. The launcher rejects symlinks, special files and malformed identity
+data. Library paths are selected from reviewed per-game metadata; GoldSrc uses
+its bundled Steam ABI, while the current Source server uses its native 64-bit
+libraries and a pseudo-terminal.
+
+A normal stop uses the reviewed signal or fixed application command. GoldSrc
+and Source receive `quit` over their private Docker stdin attachment. Commands
+do not invoke a shell. Missing console transport fails explicitly; a stop
+timeout never silently escalates to SIGKILL.
+
+Private software-display support is staged for native games that require
+OpenGL in batch mode. Display startup and isolation tests are separate from
+game lifecycle acceptance. A game is not published merely because its process
+and socket start successfully: graceful stop and fresh restart must pass too.
+
 ## Acceptance and release
 
 Validate the schema, catalog, original artwork checksum, backend adapter, agent

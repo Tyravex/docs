@@ -78,3 +78,40 @@ requires the owner's game-server login token. Never share credentials in logs.
 
 Wine/Proton-only game servers are excluded from this native Linux catalog
 expansion. An uploaded banner does not by itself establish server support.
+
+## Palworld
+
+The original native Linux Egg installs Steam App ID 2394010 and requires
+`service.steamcmd.palworld.v1`, at least 8192 MiB RAM and 16384 MiB disk.
+The panel manages the gameplay UDP port. The server name and player limit
+(up to 32) are applied on startup. Save files persist under `project/Pal/Saved`.
+
+Isolated installation, actual startup, the assigned UDP socket, graceful stop
+and a fresh restart passed. The default configuration is for direct-IP access;
+public community listing and client joins need separate network acceptance.
+RCON and remote administration ports are not exposed by this recipe.
+
+## Craftopia draft
+
+Craftopia is deliberately absent from the installable catalog and agent
+capabilities. Steam App ID 1670340 installs natively and the server process
+opens its managed UDP port, but the isolated acceptance window did not produce
+a nonempty world save. This does not establish that the game is unusable:
+licensed-client join, save, stop and rejoin tests are still required.
+The original candidate and both banner variants remain in
+`drafts/games/craftopia` in the Eggs repository. Do not equate a listening socket
+or a banner with successful world-persistence acceptance.
+
+## Counter-Strike 1.6
+
+Steam App ID 90 installs the official native server. The agent must advertise `service.steamcmd.counter-strike-1-6-vanilla.v1`. Minimum resources are 512 MiB RAM and 4096 MiB disk. The panel assigns its UDP gameplay/query port; TCP RCON and SourceTV are not published. Application stdin is supported, and normal stop uses the fixed `quit` command without implicit SIGKILL.
+
+Actual installation, startup, assigned socket, normal stop and a fresh restart passed on isolated resources. Game clients, public discovery and your external firewall remain separate acceptance checks. Official Steam authentication remains enabled.
+
+## Counter-Strike: Source
+
+Steam App ID 232330 installs the official native server. The agent must advertise `service.steamcmd.counter-strike-source.v1`. Minimum resources are 1024 MiB RAM and 6144 MiB disk. The panel assigns its UDP gameplay/query port; TCP RCON and SourceTV are not published. Application stdin is supported, and normal stop uses the fixed `quit` command without implicit SIGKILL.
+
+Actual installation, startup, assigned socket, normal stop and a fresh restart passed on isolated resources. Game clients, public discovery and your external firewall remain separate acceptance checks. Official Steam authentication remains enabled.
+
+The Source recipe uses the current native 64-bit server and a pseudo-terminal. The runtime keeps a private machine identity in the persistent service volume, distinct from other services. Configure the owner's Steam game-server login token in the game configuration if public listing requires it. Never paste that token into support logs.
