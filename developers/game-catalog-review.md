@@ -1,0 +1,132 @@
+---
+title: "Game catalog review"
+lang: en
+version: development
+reviewed: 2026-12-29
+---
+
+# Game catalog review
+
+This is an implementation review, not a list of supported games. A banner and
+a matching reference name do not establish native Linux support. Tyravex Eggs
+and installers are original implementations; Pterodactyl metadata is consulted
+only to identify the game, application, runtime and technical parameters.
+
+Numbered artwork variants belong to one candidate. Similar product names are
+kept separate until their binaries and configuration contracts are verified.
+In particular, official Counter-Strike, ReHLDS and custom HLDS are distinct, as
+are Assetto Corsa and its Freeroam/AI variant. DDNet and DDRaceNetwork have
+separate upstream references and still require an artifact comparison.
+
+The review uses the pinned Pterodactyl game-eggs revision
+`cac6e2bcf7dc9da64a72ce9b767a07284f7002fa`. The remaining native-Linux-only scope
+does not allow substituting Wine or Proton for a Windows executable.
+
+| Banner group | Technical reference name | Tyravex review state |
+| --- | --- | --- |
+| 7-days-to-die | [7 Days To Die](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/7_days_to_die/egg-7-days-to-die.json) | Existing published Egg; provider/account acceptance remains separate |
+| Abiotic Factor | [Abiotic Factor](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/abiotic_factor/egg-abiotic-factor.json) | Excluded from this scope: requires a Windows runtime |
+| Aloft | [Aloft](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/aloft/egg-aloft.json) | Excluded from this scope: requires a Windows runtime |
+| alt-V | No current matching reference | Provider shut down; no working installer advertised |
+| America's Army - Proving Grounds | [America's Army: Proving Grounds](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/americas_army/proving_grounds/egg-america-s-army--proving-grounds.json) | Published; isolated native lifecycle accepted |
+| American Truck Simulator Dedicated Server | [American Truck Simulator Dedicated Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/truck-simulator/american-truck-simulator/egg-american-truck-simulator-dedicated-server.json) | Pending implementation and native acceptance |
+| Among Us - Impostor Server | [Among Us - Impostor Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/impostor_server/egg-among-us--impostor-server.json) | Pending implementation and native acceptance |
+| Archean | [Archean](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Archean/egg-archean.json) | Pending implementation and native acceptance |
+| Arclight | [Arclight](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/arclight/egg-arclight.json) | Pending implementation and native acceptance |
+| ARK - Survival Ascended | [ARK: Survival Ascended](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_ascended/egg-ark-survival-ascended.json) | Excluded from this scope: requires a Windows runtime |
+| Ark - Survival Evolved | [Ark: Survival Evolved](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_evolved/egg-ark--survival-evolved.json) | Pending implementation and native acceptance |
+| Arma 3 | [Arma 3](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/arma/arma3/egg-arma3.json) | Pending implementation and native acceptance |
+| Arma Reforger | [Arma Reforger](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/arma/arma_reforger/egg-arma-reforger.json) | Published; isolated native lifecycle accepted |
+| Aska | [Aska](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Aska/egg-aska.json) | Excluded from this scope: requires a Windows runtime |
+| AssaultCube | [AssaultCube](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/assaultcube/egg-assault-cube.json) | Pending implementation and native acceptance |
+| Assetto Corsa (Freeroam + AI) | [Assetto Corsa (Freeroam + AI)](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/assetto_corsa/egg-assetto-corsa--freeroam--a-i.json) | Pending implementation and native acceptance |
+| Assetto Corsa | [Assetto Corsa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/assetto_corsa/egg-assetto-corsa.json) | Pending implementation and native acceptance |
+| Astro Colony | [Astro Colony](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/astro_colony/egg-astro-colony.json) | Pending implementation and native acceptance |
+| Astroneer Dedicated Server | [Astroneer Dedicated Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/astroneer/egg-astroneer-dedicated-server.json) | Excluded from this scope: requires a Windows runtime |
+| Attack of the B-Team | [Attack of the B-Team](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/attack-of-the-bteam/egg-attack-of-the-b--team.json) | Pending implementation and native acceptance |
+| Automobilista 2 | [Automobilista 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/automobilista2/egg-automobilista2.json) | Excluded from this scope: requires a Windows runtime |
+| Avorion | [Avorion](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/avorion/egg-avorion.json) | Published; isolated native lifecycle accepted |
+| Banana Shooter | [Banana Shooter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/banana_shooter/egg-banana-shooter.json) | Blocked draft: Steam entitlement rejected |
+| Barotrauma | [Barotrauma](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/barotrauma/egg-barotrauma.json) | Published; isolated native lifecycle accepted |
+| BATTALION - Legacy | [BATTALION: Legacy](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/battalion_legacy/egg-b-a-t-t-a-l-i-o-n--legacy.json) | Pending implementation and native acceptance |
+| BeamMP Servers | [BeamMP Servers](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/beammp/egg-beam-m-p-server.json) | Pending implementation and native acceptance |
+| BetterCrewlink Server | [BetterCrewlink Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/bettercrewlink_server/egg-better-crewlink-server.json) | Pending implementation and native acceptance |
+| Black Mesa | [Black Mesa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/black_mesa/egg-black-mesa.json) | Pending implementation and native acceptance |
+| blightfall | [Blightfall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/blightfall/egg-blightfall.json) | Pending implementation and native acceptance |
+| brickadia | [Brickadia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/brickadia/egg-brickadia.json) | Pending implementation and native acceptance |
+| canvasmc | [CanvasMC](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/canvas-mc/egg-canvas-mc.json) | Pending implementation and native acceptance |
+| carrier-command-2 | [Carrier Command 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/carrier_command_2/egg-carrier-command2.json) | Excluded from this scope: requires a Windows runtime |
+| citadel-forged-with-fire | [Citadel: Forged with Fire](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/citadel/egg-citadel-forged-with-fire.json) | Pending implementation and native acceptance |
+| classicube-mgc | [ClassiCube(MGC)](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/classicube/mcgalaxy/egg-classi-cube--m-g-c.json) | Pending implementation and native acceptance |
+| clone-hero | [Clone Hero](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/clone_hero/egg-clone-hero.json) | Pending implementation and native acceptance |
+| clusterio | [Clusterio](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/factorio/clusterio/egg-clusterio.json) | Pending implementation and native acceptance |
+| colony-survival | [Colony Survival](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/colony_survival/egg-colony-survival.json) | Published; isolated native lifecycle accepted |
+| conan-exiles-enhanced | [Conan Exiles Enhanced](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/conan_exiles/egg-conan-exiles-enhanced.json) | Pending implementation and native acceptance |
+| conan-exiles | [Conan Exiles](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/conan_exiles/egg-conan-exiles.json) | Pending implementation and native acceptance |
+| contagion | [Contagion](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/contagion/egg-contagion.json) | Pending implementation and native acceptance |
+| core-keeper | [Core Keeper](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/core_keeper/egg-core-keeper.json) | Blocked draft: Normal shutdown acceptance failed |
+| counter-strike-1-6-rehlds | [Counter Strike 1.6 - ReHLDS](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6_rehlds/egg-cs%201.6-rehlds.json) | Pending implementation and native acceptance |
+| counter-strike-1-6-vanilla | [Counter Strike 1.6 - Vanilla](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6/egg-counter-strike1-6--vanilla.json) | Published; isolated native lifecycle accepted |
+| counter-strike-2 | [Counter-Strike 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_2/egg-counter--strike2.json) | Native candidate; estimated download exceeds the remaining task budget |
+| counter-strike-source | [Counter-Strike: Source](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_source/egg-counter--strike--source.json) | Published; isolated native lifecycle accepted |
+| craftopia | [Craftopia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/craftopia/egg-craftopia.json) | Blocked draft: World persistence acceptance pending |
+| cryofall | [CryoFall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cryofall/egg-cryo-fall.json) | Pending implementation and native acceptance |
+| cs2d | [CS2D](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cs2d/egg-c-s2-d.json) | Pending implementation and native acceptance |
+| cube-2-sauerbraten | [Cube 2: Sauerbraten](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/cube2/egg-cube2--sauerbraten.json) | Pending implementation and native acceptance |
+| cuberite | [Cuberite](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/cuberite/egg-cuberite.json) | Pending implementation and native acceptance |
+| cubic-odyssey | [Cubic Odyssey](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubic_odyssey/egg-cubic-odyssey.json) | Excluded from this scope: requires a Windows runtime |
+| curseforge-generic | [CurseForge Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/curseforge/egg-curse-forge-generic.json) | Pending implementation and native acceptance |
+| custom-hlds-engine-game | [Custom HLDS Engine Game](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hlds_server/vanilla/egg-custom-h-l-d-s-engine-game.json) | Pending implementation and native acceptance |
+| custom-rehlds-engine-game | [Custom ReHLDS Engine Game](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hlds_server/rehlds/egg-custom-re-h-l-d-s-engine-game.json) | Pending implementation and native acceptance |
+| hytale | [Hytale](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hytale/egg-hytale.json) | Existing published Egg; provider/account acceptance remains separate |
+| palword | [Palworld](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/palworld/egg-palworld.json) | Published; isolated native lifecycle accepted |
+| dayz | [DayZ](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dayz/egg-dayz.json) | Pending implementation and native acceptance |
+| ddnet | [DDNet](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddnet/egg-d-d-net.json) | Pending implementation and native acceptance |
+| ddracenetwork | [DDRaceNetwork](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddracenetwork/egg-d-d-race-network.json) | Pending implementation and native acceptance |
+| dead-matter | [Dead Matter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dead_matter/egg-dead-matter.json) | Pending implementation and native acceptance |
+| don-t-starve-together | [Don't Starve Together](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dont_starve/egg-don-t-starve-together.json) | Pending implementation and native acceptance |
+| eco | [Eco](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/eco/egg-eco.json) | Pending implementation and native acceptance |
+| enshrouded | [Enshrouded](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/enshrouded/egg-enshrouded.json) | Excluded from this scope: requires a Windows runtime |
+| et-legacy | [ET Legacy](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/wolfenstein_enemy_territory/etlegacy/egg-e-t-legacy.json) | Pending implementation and native acceptance |
+| euro-truck-simulator-2 | [Euro Truck Simulator 2 Dedicated server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/truck-simulator/euro-truck-simulator2/egg-euro-truck-simulator2-dedicated-server.json) | Pending implementation and native acceptance |
+| fabric | [Fabric](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/fabric/egg-fabric.json) | Existing published Fabric Egg; supplied artwork pending update |
+| factorio-modupdate | [Factorio-ModUpdate](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/factorio/factorio-modupdate/egg-factorio-modupdate.json) | Pending implementation and native acceptance |
+| factorio | [Factorio](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/factorio/factorio/egg-factorio.json) | Pending implementation and native acceptance |
+| galactic-survival | [Empyrion: Galactic Survival](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/empyrion/egg-empyrion--galactic-survival.json) | Excluded from this scope: requires a Windows runtime |
+| Fistful of Frags | [Fof](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/fof/egg-fof.json) | Native candidate under isolated acceptance |
+| fivem | [FiveM](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/fivem/egg-five-m.json) | Pending implementation and native acceptance |
+| folia | [Folia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/folia/egg-folia.json) | Pending implementation and native acceptance |
+
+## Acceptance boundaries
+
+Published native entries passed installation, actual startup, assigned game
+socket checks, normal stop and a fresh restart on disposable resources. Client
+joins, public discovery, firewall rules and player-progress persistence require
+target-host acceptance. Hytale additionally requires the owner to complete the
+official account authorization flow.
+
+Core Keeper installed and opened a direct-connect session, but normal shutdown
+did not finish within the acceptance window. Craftopia did not produce the
+required save evidence without a real client. Banana Shooter rejected anonymous
+installation. These candidates remain outside the installable catalog and agent
+capabilities; see their notes in the [Eggs repository](https://github.com/Tyravex/tyravex-eggs/tree/main/drafts/games).
+
+The official [alt:V homepage](https://altv.mp/) reports that the platform has
+shut down. No replacement is silently substituted for that banner.
+
+The December 2026 Steam metadata review estimated about 61 GB for Counter-Strike
+2 alone. The task has a combined 100 GB download cap, including failed attempts
+and image pulls. Budget constraints are recorded as unperformed acceptance,
+never as a game or platform failure.
+
+## Artwork workflow
+
+On the maintainer host, `BaneryTyravex/gotowe` contains artwork for published
+Eggs. `BaneryTyravex/problematyczne` contains artwork with a documented lifecycle,
+provider or native-platform blocker. New files remain in the root queue until
+reviewed. Moves preserve checksums, do not overwrite existing files and keep
+numbered variants together.
+
+Runtime-generated bot/server icons and repository artwork retain their existing
+selection precedence. Moving maintainer source images does not change installed
+service files or publish an update by itself.

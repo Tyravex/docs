@@ -115,3 +115,31 @@ Steam App ID 232330 installs the official native server. The agent must advertis
 Actual installation, startup, assigned socket, normal stop and a fresh restart passed on isolated resources. Game clients, public discovery and your external firewall remain separate acceptance checks. Official Steam authentication remains enabled.
 
 The Source recipe uses the current native 64-bit server and a pseudo-terminal. The runtime keeps a private machine identity in the persistent service volume, distinct from other services. Configure the owner's Steam game-server login token in the game configuration if public listing requires it. Never paste that token into support logs.
+
+## Arma Reforger
+
+Steam App ID 1874900 installs the native Linux server. It requires capability
+`service.steamcmd.arma-reforger.v1`, at least 4096 MiB RAM and 16384 MiB disk.
+The panel assigns gameplay and A2S query UDP ports as one identity-mapped group.
+RCON is not exposed. The managed file is `project/config.json`, and persistent
+profiles are stored under `project/profile`.
+
+The initial scenario is the official Everon Conflict campaign. New servers are
+unlisted by default. Change server visibility and administrator identities in
+the game configuration before opening a public service. The panel reapplies
+its ports, server name, player limit and join password on the next start while
+preserving unrelated JSON options. Ambiguous or unsafe files are refused.
+
+Real acceptance used a valid A2S response instead of a stale startup log message.
+Installation, startup, socket binding, normal stop and a fresh restart passed.
+Vendor asset warnings appeared during loading; client joins and actual player
+progress still need target-host acceptance. See the
+[catalog review](../developers/game-catalog-review.md) for blocked candidates.
+
+## Core Keeper draft
+
+Core Keeper remains unavailable in the installable catalog. Its native server
+installed, created a session and opened the assigned port, but normal shutdown
+did not complete within 120 seconds. Several isolated launcher, display and
+library variants were tested. A forced test cleanup is not accepted as a safe
+production stop. Verify world saving and graceful shutdown before enabling it.

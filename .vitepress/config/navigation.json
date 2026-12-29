@@ -212,6 +212,11 @@
       "path": "developers/native-game-recipes",
       "section": "developer",
       "title": "Native game recipes"
+    },
+    {
+      "path": "developers/game-catalog-review",
+      "section": "developer",
+      "title": "Game catalog review"
     }
   ]
 }
