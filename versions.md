@@ -11,10 +11,10 @@ These guides describe the development snapshot, not a published 1.0.0 release. P
 
 | Component | Repository | Source revision |
 | --- | --- | --- |
-| panel | panel | 3979d08 |
+| panel | panel | b9d2fa0 |
 | plugins | tyravex-plugins | f49a700 |
-| agent | agent | 4ef5687 |
-| eggs | tyravex-eggs | 7ebcb97 |
+| agent | agent | 1bc391f |
+| eggs | tyravex-eggs | f6adf33 |
 
 A stable release needs its own review of instructions, migrations, permissions and compatibility. Do not label an unaccepted development build v1.0.0. Versioned guides can be added to a release directory after an actual release is published.
 

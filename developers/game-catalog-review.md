@@ -2,7 +2,7 @@
 title: "Game catalog review"
 lang: en
 version: development
-reviewed: 2026-12-29
+reviewed: 2026-12-30
 ---
 
 # Game catalog review
@@ -16,7 +16,9 @@ Numbered artwork variants belong to one candidate. Similar product names are
 kept separate until their binaries and configuration contracts are verified.
 In particular, official Counter-Strike, ReHLDS and custom HLDS are distinct, as
 are Assetto Corsa and its Freeroam/AI variant. DDNet and DDRaceNetwork have
-separate upstream references and still require an artifact comparison.
+separate technical references but resolve to one accepted DDNet Egg with two
+supplied banner choices. The rejected historical Steam route remains documented
+separately from the accepted official native archive.
 
 The review uses the pinned Pterodactyl game-eggs revision
 `cac6e2bcf7dc9da64a72ce9b767a07284f7002fa`. The remaining native-Linux-only scope
@@ -106,7 +108,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | gomint | [GoMint](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/gomint/egg-go-mint.json) | Pending implementation and native acceptance |
 | grand-theft-auto-connected | [Grand Theft Auto Connected](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/gtac/egg-grand-theft-auto-connected.json) | Pending implementation and native acceptance |
 | ground-branch | [Ground Branch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ground_branch/egg-ground-branch.json) | Pending implementation and native acceptance |
-| half-life-2-deathmatch | [Half-Life 2: Deathmatch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/half_life_2_deathmatch/egg-half--life2--deathmatch.json) | Pending implementation and native acceptance |
+| half-life-2-deathmatch | [Half-Life 2: Deathmatch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/half_life_2_deathmatch/egg-half--life2--deathmatch.json) | Published; isolated native lifecycle accepted |
 | hexxit | [Hexxit](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/hexxit/egg-hexxit.json) | Pending implementation and native acceptance |
 | hogwarp | [Hogwarp](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hogwarp/egg-hogwarp.json) | Pending implementation and native acceptance |
 | holdfast-naw | [Holdfast NaW](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/holdfast/egg-holdfast-na-w.json) | Pending implementation and native acceptance |
@@ -114,6 +116,11 @@ does not allow substituting Wine or Proton for a Windows executable.
 | hurtworld | [Hurtworld](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hurtworld/egg-hurtworld.json) | Pending implementation and native acceptance |
 | icarus-dedicated | [Icarus-Dedicated](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/icarus/egg-icarus--dedicated.json) | Pending implementation and native acceptance |
 | insurgency-sandstorm | [Insurgency: Sandstorm](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/insurgency_sandstorm/egg-insurgency--sandstorm.json) | Pending implementation and native acceptance |
+| iw4x | [IW4x](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cod/iw4x/egg-iw4x-mw2.json) | Pending implementation and native acceptance |
+| just-cause-3-multiplayer | [Just Cause 3 Multiplayer](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/just_cause/just_cause_3/egg-j-c3-m-p.json) | Pending implementation and native acceptance |
+| killing-floor-2 | [Killing Floor 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/killing_floor_2/egg-killing-floor2.json) | Pending implementation and native acceptance |
+| kissmp-server | [KissMP Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/kissmp/egg-kissmp.json) | Pending implementation and native acceptance |
+| krypton | [Krypton](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/krypton/egg-krypton.json) | Pending implementation and native acceptance |
 
 ## Acceptance boundaries
 
