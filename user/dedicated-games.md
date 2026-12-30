@@ -217,3 +217,27 @@ Actual installation, both gameplay sockets, identity-mapped Docker bindings,
 normal SIGINT shutdown and a fresh restart passed on isolated resources. Vendor
 installer wrappers are not used. Player joins and actual world progression need
 separate target-network acceptance.
+
+
+## AssaultCube
+
+The original Egg installs the reviewed official Linux amd64 archive for 1.3.0.2.
+It requires `service.native-archive.assaultcube.v1`, 512 MiB RAM and 1024 MiB disk.
+The panel allocates a consecutive UDP game/query pair; the game uses the assigned
+identity ports. Server name and the 1–16 player limit are editable.
+
+Local-only mode is enabled by default. To request public discovery, generate your
+own server authentication key using the official client (`authkey new server`),
+enter it in the protected game settings and disable local-only mode. Do not send
+the key in support messages. Saved keys stay hidden; the form can replace or
+explicitly remove them. Tyravex stores private launch parameters outside project
+files. Removing the key requires local-only mode. Ports remain administrator-owned.
+
+The archive's exact size and SHA-256 are checked before safe extraction. This
+recipe installs only into an empty project and preserves vendor license files.
+It does not run shell scripts supplied inside the archive. Existing worlds are
+never silently removed to make first installation succeed.
+
+Actual isolated installation, both UDP listeners, published bindings, normal stop
+and a fresh restart passed. Console output is available; interactive input,
+public master-server discovery and real client joins are not claimed as tested.

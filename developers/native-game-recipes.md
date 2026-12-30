@@ -107,3 +107,31 @@ Both installation transports and the protected game configuration enforce the
 same bounds. DST uses 10998–11018 because the offline game otherwise changes
 the port silently. The range is checked on isolated PostgreSQL, including
 concurrent allocations, incomplete pools and transaction rollback.
+
+
+## Reviewed native archives
+
+AssaultCube uses a separate `native-archive` installer and `native-game` startup
+contract. It does not invent a Steam application ID. Public recipe metadata lives
+in `packages/types/src/services/games/native-archive/recipes`; the agent embeds an
+exact mirror in `internal/games/nativearchive`. The recipe comparison script
+checks both families. `compiled-game.adapter.ts` shares strict catalog validation;
+`internal/games/nativeruntime` owns the common runtime and bounded file primitives.
+
+The compiled artifact pins the official HTTPS URL, byte length and SHA-256 digest.
+Only reviewed GitHub release hosts and bounded redirects are accepted. SHA-256
+pins the reviewed content; it is not a vendor signature. No arbitrary download
+URL, archive installer or post-install shell script is accepted from a catalog.
+Extraction verifies the entire download before parsing, bounds decompression,
+entries and paths, rejects links and special files, and atomically publishes a
+fresh project without deleting existing data. Installed vendor licenses remain.
+
+The opt-in lifecycle test uses `TYRAVEX_NATIVE_ARCHIVE_LIVE` and the same explicit
+aggregate traffic budget as Steam tests. It checks every declared gameplay
+transport, the complete Docker binding group, graceful stop and a fresh restart.
+Archive security and private-key tests run separately without game credentials.
+
+AssaultCube's optional public-server key is projected as presence only. The agent
+writes it to a private 0600 parameter file outside the editable project; it is
+absent from process arguments and task output. Local-only mode is the default.
+Public master-server discovery and real client joins require separate acceptance.
