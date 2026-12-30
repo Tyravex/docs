@@ -2,7 +2,7 @@
 title: "Dedicated game servers"
 lang: en
 version: development
-reviewed: 2026-12-29
+reviewed: 2026-12-30
 ---
 
 # Dedicated game servers
@@ -548,3 +548,34 @@ acceptance. A headless dumb-terminal warning does not disable application input.
 
 References: https://github.com/Anuken/Mindustry/releases/tag/v160.9 and
 https://mindustrygame.github.io/wiki/servers/.
+
+## Limbo Minecraft lobby (ALPHA)
+
+Requires panel `1.0.0-rc.20` and agent capability
+`service.native-archive.limbo.v1`. The original recipe pins the provider's
+2026.0.6-ALPHA / Minecraft 26.4.1 JAR and Java 21 image. The ALPHA label is
+intentional: the provider release is experimental even though the Egg definition
+is version 1.0.0. This is a lightweight waiting-room/AFK lobby, not a survival
+server, proxy or replacement for the Minecraft engine/version manager.
+
+Allocate one TCP port (conventionally 25565), at least 512 MiB RAM and 512 MiB
+disk. Configure the displayed name and 1–256 slots. The launcher reapplies the
+allocated address/port and slots to `server.properties`, preserves unrelated
+owner options and safely escapes the JSON MOTD. Player IP logging is disabled.
+Unsafe links, oversized properties and ambiguous line continuations fail before
+overwriting owner configuration. Changes do not add unallocated listeners.
+
+The application's input pipe remains available across console attachments.
+Normal stop sends the real `stop` command; no timeout silently becomes Kill.
+Actual isolated installation, a real Minecraft status/ping exchange, allocated
+TCP, normal stop, a fresh restart, retained owner data and port reapplication
+passed. Client joins, proxy forwarding, custom schematics and public network
+reachability remain separate acceptance.
+
+The provider Jenkins API returned 403 during review. The installer instead pins
+the exact official Modrinth asset, byte length, digest and JAR entrypoint; it
+does not execute a third-party installation script or resolve a mutable latest
+download during service installation.
+
+References: https://github.com/LOOHP/Limbo and
+https://modrinth.com/project/limbo-server.

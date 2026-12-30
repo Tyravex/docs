@@ -127,7 +127,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | Los Angeles Crimes Online | No current matching reference | Pending implementation and native acceptance |
 | left-4-dead-2 | [Left 4 Dead 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead_2/egg-left4dead_2.json) | Pending implementation and native acceptance |
 | left-4-dead | [Left 4 Dead](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead/egg-left4dead.json) | Pending implementation and native acceptance |
-| -limbo | [Limbo](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/limbo/egg-limbo.json) | Pending implementation and native acceptance |
+| -limbo | [Limbo](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/limbo/egg-limbo.json) | Published; isolated native lifecycle accepted |
 | levilamina | [LeviLamina](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/LeviLamina/egg-levi-lamina.json) | Pending implementation and native acceptance |
 | LiteLoaderBDS | No current matching reference | Pending implementation and native acceptance |
 | longvinter | [Longvinter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/longvinter/egg-longvinter.json) | Pending implementation and native acceptance |
@@ -293,12 +293,41 @@ commands, normal saved-world shutdown and a fresh-process load. Exact-source
 host CI, the four signed panel update assets and sixteen agent release assets
 were verified before publishing the Egg and moving its banner.
 
-The current inventory contains 111 banner groups / 116 images: 26 completed,
-20 problematic and 65 queued. All 40 official catalog entries declare the
-first supporting panel version; the nine native archive recipes are identical
-between panel contracts and the agent. The local conservative download
-checkpoint is approximately 98.92 GB, including failed attempts, separate
-artifact reviews, early/interrupted-transfer reserves and a 10% margin.
-Limbo's small official ALPHA JAR has passed a preliminary Minecraft status
-and stop probe, but remains queued until full implementation and publication.
+## Limbo continuation and current checkpoint
+
+Limbo Egg 1.0.0 is published with panel v1.0.0-rc.20 and agent v0.5.0-rc.9.
+The upstream 2026.0.6-ALPHA / Minecraft 26.4.1 designation remains visible.
+Its Jenkins API returned 403; the exact official Modrinth JAR is pinned instead.
+Actual installation, real Minecraft status/ping, allocated TCP, normal stop,
+fresh restart, owner-data preservation and port reapplication passed. This does
+not establish real client/proxy compatibility or public network reachability.
+
+Validation covers 54 isolated Linux boundary tests, 41 backend Egg suites /
+261 tests, all Go tests and vet, five real native-configuration regressions,
+repeated Docker console attachments, 32 shared contracts, the full frontend
+(335 files / 1612 tests), production builds, the exact German 1.2.44 ZIP against
+both hosts, and 269 catalog tests with two existing skips. Exact-source host CI
+and all four signed panel / sixteen agent release assets passed verification
+before publishing the Egg and moving its supplied banner.
+
+The current inventory contains 111 banner groups / 116 images: 27 completed,
+20 problematic and 64 queued. All 41 official catalog entries declare the first
+supporting panel release; ten native archive recipes match exactly between
+panel contracts and the agent. The conservative local download checkpoint is
+98,926,481,806 bytes, including failed attempts, separate artifact reviews,
+early/interrupted-transfer reserves and a 10% margin. The retained 99 GB working
+ceiling leaves 73,518,194 bytes for further bounded work, below the user's
+100 GB total cap. Freeing disk space does not reset that download allowance.
 No existing user panel Docker, agent, service or database was changed.
+
+## Current platform evidence
+
+Do not classify a game from an old reference runtime alone. Funcom's
+[Enhanced patch notes](https://forums.funcom.com/t/conan-exiles-enhanced-patch-notes/296991)
+announce native Linux dedicated servers for Conan Exiles Enhanced on 5 May
+2026; the [official Linux server guide](https://exiles-enhanced.inflexion.io/servers/linux/)
+describes that separate product. The legacy Conan Wine recipe is not evidence
+that Enhanced requires Windows. Both banners remain queued for variant/depot
+review and actual lifecycle acceptance within a separately sufficient download
+allowance. No Conan game payload was downloaded during this check. Likewise,
+Mono executables must not be excluded merely for an `.exe` filename.

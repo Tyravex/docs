@@ -177,3 +177,29 @@ port remain authoritative; unallocated administration listeners are disabled.
 GZIP uses the existing bounded TAR boundary and explicit immutable build URL.
 Acceptance checks a real Minecraft status/ping exchange and saved region files
 after normal shutdown, rather than treating TCP publication as readiness.
+
+### Java archive entrypoints and application stdin
+
+Mindustry and Limbo share a bounded JAR installer. The compiled recipe pins the
+artifact and an allowlisted main class; a catalog cannot choose arbitrary Java
+entrypoints. The default remains Mindustry's original entrypoint, preserving
+its immutable manifest. Java 21 is copied from a pinned vendor image into the
+reviewed native runtime. Transfer targets build the same derived image locally.
+
+Use `LauncherFor(recipe)` for production and opt-in acceptance. Embedding every
+game's launcher in one Docker CLI argument exceeds the Windows process limit.
+Configuration and supervisor modules are embedded only for the selected game.
+All isolated configuration regressions exercise that selected launcher too.
+
+BeamMP and Limbo share `stdin_supervisor.py`: the supervisor owns the child pipe,
+accepts repeated Docker attachments and forwards the reviewed normal shutdown
+command. Mindustry keeps its separate save-acknowledgement supervisor because
+its normal exit must verify a fresh world save before terminating the process.
+None of these supervisors turns an unsuccessful graceful stop into an implicit
+forced kill.
+
+Limbo's properties transform preserves unrelated owner records, rejects links
+and dangling continuations, and appends canonical allocated network keys last.
+MOTD escaping accounts for both Java properties and JSON string syntax. The real
+Minecraft status/ping acceptance helper is shared with Cuberite, with each
+game's expected name and slots supplied explicitly.
