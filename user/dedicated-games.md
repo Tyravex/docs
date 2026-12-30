@@ -579,3 +579,34 @@ download during service installation.
 
 References: https://github.com/LOOHP/Limbo and
 https://modrinth.com/project/limbo-server.
+
+## Among Us - Impostor
+
+Requires panel `1.0.0-rc.21`, agent capability
+`service.native-archive.impostor.v1` and native Linux amd64. The original recipe
+pins official Impostor 1.10.10 and Microsoft ASP.NET Core 10.0.16. Both archive
+and runtime are verified before bounded extraction; no remote installer runs.
+
+Assign the same port number in UDP and TCP (conventionally 22023), at least
+512 MiB RAM and 512 MiB disk. Matchmaking automatically advertises the IPv4
+configured by the administrator for the allocated node address. Set a concrete
+IPv4 instead of a wildcard bind or unresolved hostname. Local loopback works
+for diagnostics only. Ports and advertised IPv4 are reapplied before every start;
+other valid config.json options, anti-cheat settings and plugins are preserved.
+Ambiguous/flattened keys, extra Kestrel listeners, links and oversized JSON fail
+without overwriting owner configuration. Transfer plans bind the target IPv4 and
+reject cutover if it changes.
+
+Modern Among Us clients also require an external HTTPS matchmaking reverse proxy
+and a client region file. This Egg does not create certificates or host proxy
+configuration. Restrict the allocated TCP origin to your proxy where appropriate;
+UDP carries game traffic directly. Follow the provider's
+[HTTP instructions](https://github.com/Impostor/Impostor/blob/v1.10.10/docs/Http-server.md)
+and [region generator](https://impostor.github.io/Impostor/).
+
+Normal stop uses SIGINT and waits without implicit Kill. Console stdin is not
+advertised. Actual isolated installation, real HTTP/matchmaking responses with
+allocated address/port, both listeners, normal exit, retained owner data and a
+fresh restart passed. Real client joins, third-party mods and public HTTPS/network
+reachability remain separate deployment acceptance. No Among Us client/game
+assets or secrets were downloaded for these tests.

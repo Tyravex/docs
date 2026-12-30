@@ -32,7 +32,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | alt-V | No current matching reference | Retired provider; no current replacement silently substituted |
 | America's Army - Proving Grounds | [America's Army: Proving Grounds](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/americas_army/proving_grounds/egg-america-s-army--proving-grounds.json) | Published; isolated native lifecycle accepted |
 | American Truck Simulator Dedicated Server | [American Truck Simulator Dedicated Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/truck-simulator/american-truck-simulator/egg-american-truck-simulator-dedicated-server.json) | Pending implementation and native acceptance |
-| Among Us - Impostor Server | [Among Us - Impostor Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/impostor_server/egg-among-us--impostor-server.json) | Pending implementation and native acceptance |
+| Among Us - Impostor Server | [Among Us - Impostor Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/impostor_server/egg-among-us--impostor-server.json) | Published; isolated native lifecycle accepted |
 | Archean | [Archean](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Archean/egg-archean.json) | Published; isolated native lifecycle accepted |
 | Arclight | [Arclight](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/arclight/egg-arclight.json) | Pending implementation and native acceptance |
 | ARK - Survival Ascended | [ARK: Survival Ascended](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_ascended/egg-ark-survival-ascended.json) | Excluded from this scope: requires a Windows runtime |
@@ -293,7 +293,7 @@ commands, normal saved-world shutdown and a fresh-process load. Exact-source
 host CI, the four signed panel update assets and sixteen agent release assets
 were verified before publishing the Egg and moving its banner.
 
-## Limbo continuation and current checkpoint
+## Limbo continuation
 
 Limbo Egg 1.0.0 is published with panel v1.0.0-rc.20 and agent v0.5.0-rc.9.
 The upstream 2026.0.6-ALPHA / Minecraft 26.4.1 designation remains visible.
@@ -310,7 +310,7 @@ both hosts, and 269 catalog tests with two existing skips. Exact-source host CI
 and all four signed panel / sixteen agent release assets passed verification
 before publishing the Egg and moving its supplied banner.
 
-The current inventory contains 111 banner groups / 116 images: 27 completed,
+At the Limbo checkpoint the inventory contained 111 banner groups / 116 images: 27 completed,
 20 problematic and 64 queued. All 41 official catalog entries declare the first
 supporting panel release; ten native archive recipes match exactly between
 panel contracts and the agent. The conservative local download checkpoint is
@@ -331,3 +331,27 @@ that Enhanced requires Windows. Both banners remain queued for variant/depot
 review and actual lifecycle acceptance within a separately sufficient download
 allowance. No Conan game payload was downloaded during this check. Likewise,
 Mono executables must not be excluded merely for an `.exe` filename.
+
+## Impostor continuation
+
+Impostor Egg 1.0.0 is published with panel v1.0.0-rc.21 and agent
+v0.5.0-rc.10 after exact-source CI and signed host release asset verification.
+The provider archive and Microsoft ASP.NET Core 10.0.16 are pinned separately.
+The runtime is isolated from owner game files and verifies official SHA-512
+before bounded regular-file extraction. No arbitrary installer script is run.
+
+Two real isolated lifecycle attempts passed, including HTTP and matchmaking
+responses, both allocated listeners, normal stop, fresh restart, preserved owner
+settings and endpoint reapplication. Validation also passed 61 Linux boundaries,
+44 backend suites / 286 tests, 32 shared contracts, 30 Egg frontend tests,
+production builds, all Go tests/vet, the exact German 1.2.45 package against both
+hosts and 271 catalog tests with two existing skips. External HTTPS, real clients
+and third-party mods are explicitly separate acceptance.
+
+This review found that native/Hytale transfer snapshots did not retarget project
+ports with the network group. The shared retarget helper now handles both families;
+Impostor additionally binds the target IPv4 in its plan and revalidates it before
+cutover. The advertised address comes from administrator-owned node configuration,
+not an editable user environment variable. Missing concrete IPv4 blocks readiness.
+
+Latest checkpoint: 111 banner groups / 116 images; 28 completed, 20 problematic and 63 queued. All 42 official entries declare minimum panel versions; eleven native archive recipes match panel and agent. Conservative local download accounting is 98,983,073,522 bytes, including both successful Impostor attempts, the single runtime download, artifact reviews and retained reserves. The user cap remains 100 GB total; freeing disk space does not reset downloads. Existing user services, agent, panel Docker and database were not changed.

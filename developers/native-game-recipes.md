@@ -203,3 +203,20 @@ and dangling continuations, and appends canonical allocated network keys last.
 MOTD escaping accounts for both Java properties and JSON string syntax. The real
 Minecraft status/ping acceptance helper is shared with Cuberite, with each
 game's expected name and slots supplied explicitly.
+
+### Impostor runtime and advertised address
+
+`internal/games/nativearchive/runtime/dotnet10` owns a pinned ASP.NET Core archive,
+official SHA-512, exact byte length, Dockerfile and extraction tests. Runtime
+preparation builds the reviewed native base first and shares that image on
+installation/start/transfer. A catalog cannot select another runtime or URL.
+
+Impostor JSON parsing rejects case-insensitive duplicates and flattened aliases.
+The allocated endpoints are written canonically and also passed through the
+vendor's final-priority environment provider. Owner anti-cheat/plugin options
+persist. A separate backend module resolves concrete administrator-owned IPv4;
+readiness shares its pure validation. A transfer freezes that address in its plan
+and rechecks it at transactional cutover, with no silent fallback to another
+interface. Both real HTTP response and matchmaking endpoint allocation are
+checked in isolated acceptance. The HTTPS reverse proxy is a deployment concern,
+not a fabricated feature of this initial Egg.
