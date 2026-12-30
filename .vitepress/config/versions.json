@@ -5,7 +5,7 @@
   "sources": {
     "panel": {
       "repository": "panel",
-      "commit": "23062c811f9d6c0bb5b873b8a36dbbce27096307"
+      "commit": "400f0a6743bfdec12ed6dbad845c620dc4b36399"
     },
     "plugins": {
       "repository": "tyravex-plugins",
@@ -13,11 +13,11 @@
     },
     "agent": {
       "repository": "agent",
-      "commit": "bc7d29f71e54a1e2547aaffbdfba8a08e45995fb"
+      "commit": "26cb2baf1f5bbc531292a0ae102a7c11c35aca5d"
     },
     "eggs": {
       "repository": "tyravex-eggs",
-      "commit": "a757d85d2a724d021c39c265950227520e98712a"
+      "commit": "8bf86bb03771dd9d790d51a815af2131af28c61f"
     }
   }
 }

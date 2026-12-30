@@ -201,3 +201,19 @@ correct game socket, Docker bindings, normal stop and fresh restart passed.
 The runtime includes the required Ubuntu GnuTLS libcurl ABI. Online account
 authorization, player joins and multiplayer progression need separate owner
 and target-network acceptance; the offline test does not prove those paths.
+
+## Archean
+
+The original native Linux Egg uses Steam application 3557220, 8192 MiB RAM,
+8192 MiB disk and capability `service.steamcmd.archean.v1`. The panel reserves
+TCP and UDP on the same primary number. The protected configuration is
+`project/Archean-data/server/server.ini`; worlds remain in the game's persistent
+data directory. Managed port, name, password and player limit are reapplied at
+start. An existing owner's visibility, world and unrelated rules are preserved.
+New servers are unlisted but accept direct connections; configure a join password
+before opening access. Mods remain a separate integration.
+
+Actual installation, both gameplay sockets, identity-mapped Docker bindings,
+normal SIGINT shutdown and a fresh restart passed on isolated resources. Vendor
+installer wrappers are not used. Player joins and actual world progression need
+separate target-network acceptance.
