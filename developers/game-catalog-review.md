@@ -73,7 +73,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | counter-strike-source | [Counter-Strike: Source](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_source/egg-counter--strike--source.json) | Published; isolated native lifecycle accepted |
 | craftopia | [Craftopia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/craftopia/egg-craftopia.json) | Blocked draft: World persistence acceptance pending |
 | cryofall | [CryoFall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cryofall/egg-cryo-fall.json) | Pending implementation and native acceptance |
-| cs2d | [CS2D](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cs2d/egg-c-s2-d.json) | Pending implementation and native acceptance |
+| cs2d | [CS2D](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cs2d/egg-c-s2-d.json) | Published; isolated native lifecycle accepted |
 | cube-2-sauerbraten | [Cube 2: Sauerbraten](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/cube2/egg-cube2--sauerbraten.json) | Blocked draft: uncached installation acceptance exceeded bounded attempt downloads; total batch safety margin prevents another large attempt |
 | cuberite | [Cuberite](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/cuberite/egg-cuberite.json) | Published; isolated native lifecycle accepted |
 | cubic-odyssey | [Cubic Odyssey](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubic_odyssey/egg-cubic-odyssey.json) | Excluded from this scope: requires a Windows runtime |
@@ -210,8 +210,8 @@ reviewed compressed Linux depots exceed the remaining total batch allowance.
 They were not installed in this batch. This does not imply that these games
 require more than 100 GB each, lack Linux support or have a failed runtime.
 
-At this snapshot, 111 banner groups are recorded: 23 completed groups,
-20 blocked/deferred groups and 68 pending groups. DDNet's two named banner
+At this snapshot, 111 banner groups are recorded: 24 completed groups,
+20 blocked/deferred groups and 67 pending groups. DDNet's two named banner
 groups represent one Egg; completed groups also include previously published
 Egg artwork. Newly arriving files are queued, not silently marked accepted.
 Panel v1.0.0-rc.14 and agent v0.5.0-rc.3 publish the accepted runtime changes;
@@ -261,7 +261,8 @@ Panel RC.16 enforces it at preview and import; older panels may ignore the
 additive field, so capability and readiness checks remain essential. German
 1.2.40 includes the corresponding compatibility and BeamMP explanations.
 
-CS2D has passed local two-package installation, application UDP ping, normal
-stop and a fresh restart with retained data. Publication is still waiting for
-its exact-source host release workflows; it remains in the banner queue until
-those releases and its own catalog tag are verified.
+CS2D 1.0.0 is published with panel v1.0.0-rc.17 and agent v0.5.0-rc.6.
+Two-package installation, application UDP ping, normal stop and a fresh
+restart with retained data passed. German 1.2.41 includes its configuration
+guidance. Its exact-source CI and signed host release assets were verified
+before publication and moving the banner into the completed directory.

@@ -438,43 +438,65 @@ Official references:
 - https://book.cuberite.org/
 - https://builds.cuberite.org/job/linux-x86_64/445/
 
-+
-+## BeamMP Server
-+
-+The original BeamMP 3.9.3 native Linux amd64 recipe requires panel
-+`1.0.0-rc.16` and agent capability `service.native-archive.beammp.v1`.
-+It is a BeamNG.drive multiplayer server, distinct from KissMP. The compiled
-+installer verifies a 12,331,560-byte official ELF64 artifact by SHA-256 and
-+architecture before writing one executable atomically. No remote installation
-+script is evaluated and no game client is downloaded.
-+
-+One allocated number is required in both TCP and UDP (default 30814).
-+The panel enforces the allocation, server name, player/vehicle limits and
-+private/public mode. Private mode is the default and follows the official
-+placeholder-key behavior. Public discovery requires the owner's Keymaster key;
-+its UUID shape is checked locally, but entitlement is still verified by BeamMP.
-+No real authentication key is needed or used for the isolated private test.
-+
-+The owner edits map and other settings in `project/ServerConfig.toml`.
-+At each start a bounded, symlink-rejecting transform creates a protected
-+working copy at `/app/.native-beammp/ServerConfig.toml` (0600), outside
-+project file access. BeamMP writes its effective secret only to that copy.
-+Resources and Lua plugins remain in `project/Resources` across restarts.
-+
-+The reviewed Docker TTY keeps input available after a console client detaches.
-+A small original supervisor owns the child input pipe: normal `exit` closes
-+that pipe so BeamMP can finish naturally. No timeout implicitly sends SIGKILL.
-+The initial tests exposed Docker's single-use stdin and the vendor console's
-+shutdown wait; both are covered by repeated-input and lifecycle acceptance.
-+
-+Real installation, TCP/UDP listeners and identity publication, effective
-+settings, application `version` response, protected configuration, owner data
-+retained after normal stop/restart and cleanup passed. Actual player joins,
-+vehicle synchronization and public-list authentication remain separate
-+target-network acceptance.
-+
-+Official references:
-+- https://github.com/BeamMP/BeamMP-Server/releases/tag/v3.9.3
-+- https://docs.beammp.dev/en/server-owners/manual.html
-+- https://docs.beammp.dev/en/server-owners/authkey.html
-+
+## BeamMP Server
+
+The original BeamMP 3.9.3 native Linux amd64 recipe requires panel
+`1.0.0-rc.16` and agent capability `service.native-archive.beammp.v1`.
+It is a BeamNG.drive multiplayer server, distinct from KissMP. The compiled
+installer verifies a 12,331,560-byte official ELF64 artifact by SHA-256 and
+architecture before writing one executable atomically. No remote installation
+script is evaluated and no game client is downloaded.
+
+One allocated number is required in both TCP and UDP (default 30814).
+The panel enforces the allocation, server name, player/vehicle limits and
+private/public mode. Private mode is the default and follows the official
+placeholder-key behavior. Public discovery requires the owner's Keymaster key;
+its UUID shape is checked locally, but entitlement is still verified by BeamMP.
+No real authentication key is needed or used for the isolated private test.
+
+The owner edits map and other settings in `project/ServerConfig.toml`.
+At each start a bounded, symlink-rejecting transform creates a protected
+working copy at `/app/.native-beammp/ServerConfig.toml` (0600), outside
+project file access. BeamMP writes its effective secret only to that copy.
+Resources and Lua plugins remain in `project/Resources` across restarts.
+
+The reviewed Docker TTY keeps input available after a console client detaches.
+A small original supervisor owns the child input pipe: normal `exit` closes
+that pipe so BeamMP can finish naturally. No timeout implicitly sends SIGKILL.
+The initial tests exposed Docker's single-use stdin and the vendor console's
+shutdown wait; both are covered by repeated-input and lifecycle acceptance.
+
+Real installation, TCP/UDP listeners and identity publication, effective
+settings, application `version` response, protected configuration, owner data
+retained after normal stop/restart and cleanup passed. Actual player joins,
+vehicle synchronization and public-list authentication remain separate
+target-network acceptance.
+
+Official references:
+- https://github.com/BeamMP/BeamMP-Server/releases/tag/v3.9.3
+- https://docs.beammp.dev/en/server-owners/manual.html
+- https://docs.beammp.dev/en/server-owners/authkey.html
+
+
+## CS2D
+
+Requires panel `1.0.0-rc.17` and `service.native-archive.cs2d.v1` on a Linux
+amd64 agent. The original 1.0.1.8 recipe independently verifies the dedicated
+server and matching base assets. Both packages must pass size/digest checks
+and bounded extraction before the project is committed atomically. The
+versioned official download page resolves its changing link identifier;
+only the exact filename and HTTPS vendor origin are accepted.
+
+One allocated UDP port is required (normally 36963). The vendor `-port` flag
+has final precedence. Name, 1–32 slots and private/LAN mode are panel fields;
+other maps/rules, Lua, bans and statistics remain in the project. RCON is
+separate game configuration; stdin is not advertised as a shell console.
+
+Actual installation, the official application UDP ping, normal SIGINT stop,
+fresh restart and persistent owner data passed. Public discovery, custom
+scripts and actual clients remain target-network acceptance. The initial
+case-sensitive client asset check failed before the atomic install; it was
+corrected and the failed download remains in the ledger.
+
+Official references: https://www.cs2d.com/download.php and
+https://www.cs2d.com/serverhosting.php.
