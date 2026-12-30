@@ -81,8 +81,8 @@ does not allow substituting Wine or Proton for a Windows executable.
 | hytale | [Hytale](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hytale/egg-hytale.json) | Existing published Egg; provider/account acceptance remains separate |
 | palword | [Palworld](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/palworld/egg-palworld.json) | Published; isolated native lifecycle accepted |
 | dayz | [DayZ](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dayz/egg-dayz.json) | Pending implementation and native acceptance |
-| ddnet | [DDNet](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddnet/egg-d-d-net.json) | Blocked draft: Anonymous Steam route rejected; native archive route pending |
-| ddracenetwork | [DDRaceNetwork](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddracenetwork/egg-d-d-race-network.json) | Pending implementation and native acceptance |
+| ddnet | [DDNet](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddnet/egg-d-d-net.json) | Published; isolated native lifecycle accepted |
+| ddracenetwork | [DDRaceNetwork](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddracenetwork/egg-d-d-race-network.json) | Published; isolated native lifecycle accepted |
 | dead-matter | [Dead Matter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dead_matter/egg-dead-matter.json) | Pending implementation and native acceptance |
 | don-t-starve-together | [Don't Starve Together](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dont_starve/egg-don-t-starve-together.json) | Published; isolated native lifecycle accepted |
 | eco | [Eco](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/eco/egg-eco.json) | Pending implementation and native acceptance |
@@ -108,6 +108,12 @@ does not allow substituting Wine or Proton for a Windows executable.
 | ground-branch | [Ground Branch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ground_branch/egg-ground-branch.json) | Pending implementation and native acceptance |
 | half-life-2-deathmatch | [Half-Life 2: Deathmatch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/half_life_2_deathmatch/egg-half--life2--deathmatch.json) | Pending implementation and native acceptance |
 | hexxit | [Hexxit](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/hexxit/egg-hexxit.json) | Pending implementation and native acceptance |
+| hogwarp | [Hogwarp](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hogwarp/egg-hogwarp.json) | Pending implementation and native acceptance |
+| holdfast-naw | [Holdfast NaW](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/holdfast/egg-holdfast-na-w.json) | Pending implementation and native acceptance |
+| humanitz | [HumanitZ](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/humanitz/egg-humanit-z.json) | Pending implementation and native acceptance |
+| hurtworld | [Hurtworld](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hurtworld/egg-hurtworld.json) | Pending implementation and native acceptance |
+| icarus-dedicated | [Icarus-Dedicated](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/icarus/egg-icarus--dedicated.json) | Pending implementation and native acceptance |
+| insurgency-sandstorm | [Insurgency: Sandstorm](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/insurgency_sandstorm/egg-insurgency--sandstorm.json) | Pending implementation and native acceptance |
 
 ## Acceptance boundaries
 

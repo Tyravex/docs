@@ -241,3 +241,29 @@ never silently removed to make first installation succeed.
 Actual isolated installation, both UDP listeners, published bindings, normal stop
 and a fresh restart passed. Console output is available; interactive input,
 public master-server discovery and real client joins are not claimed as tested.
+
+
+## DDraceNetwork (DDNet)
+
+The accepted native archive Egg installs official DDNet 20.3 and requires
+`service.native-archive.ddnet.v1`, 512 MiB RAM and 1024 MiB disk. The panel assigns
+one UDP port. The client LAN browser only scans 8303–8310; direct connections
+can use another allocated port. Local-only mode disables public registration
+but is not a firewall. Public discovery needs target-network acceptance.
+
+Names and player limits are editable. The initial map is Tutorial; owner
+`autoexec_server.cfg` may select another installed map before managed settings
+are reapplied. Ranks, maps and owner configuration persist in
+`project/DDNet-20.3-linux_x86_64/userdata`. Back up this directory before updates.
+First installation refuses to overwrite a populated project.
+
+RCON passwords remain protected. Setting an empty value uses a separate generated
+private credential that persists across restarts without being printed. Clearing
+a custom password returns to that separate generated key. Private configuration
+is outside editable project files and absent from launch arguments.
+
+Actual installation, the assigned UDP listener, Docker mapping, normal stop and
+fresh restart passed, including a dummy-password log check. Real players, rank
+progression and public discovery are not claimed as tested. Both supplied DDNet
+and DDRaceNetwork banners are available as variants of one Egg. The earlier
+rejected Steam installation remains historical evidence, not the current route.
