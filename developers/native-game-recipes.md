@@ -153,3 +153,16 @@ exists. Map creation runs the fixed vendor executable with a bounded timeout,
 inherited directory descriptor and no shell. Atomic link publication refuses
 overwriting an owner save; a concurrent owner save takes precedence. Later
 starts load persistent saves. Generated/client tokens never become CLI arguments.
+
+
+### Reviewed native ZIP releases
+
+KissMP adds a separate ZIP extraction module to the existing artifact boundary.
+The fixed official asset is verified before extraction; only stored/deflated
+regular files and directories are accepted. Original ZIP names are checked
+before the standard reader can truncate NUL names. Entry/output limits, CRC
+checks, exclusive no-follow writes and private atomic publication remain
+mandatory. A compiled recipe may explicitly enable Docker init for signal
+forwarding; catalogs cannot supply arbitrary container options. KissMP owner
+JSON is preserved through a separate bounded configuration module, with the
+allocated UDP port re-enforced at every start.

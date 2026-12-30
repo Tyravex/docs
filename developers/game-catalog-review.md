@@ -119,7 +119,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | iw4x | [IW4x](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cod/iw4x/egg-iw4x-mw2.json) | Pending implementation and native acceptance |
 | just-cause-3-multiplayer | [Just Cause 3 Multiplayer](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/just_cause/just_cause_3/egg-j-c3-m-p.json) | Pending implementation and native acceptance |
 | killing-floor-2 | [Killing Floor 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/killing_floor_2/egg-killing-floor2.json) | Pending implementation and native acceptance |
-| kissmp-server | [KissMP Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/kissmp/egg-kissmp.json) | Pending implementation and native acceptance |
+| kissmp-server | [KissMP Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/kissmp/egg-kissmp.json) | Published; isolated native lifecycle accepted |
 | krypton | [Krypton](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/krypton/egg-krypton.json) | Pending implementation and native acceptance |
 | ksp-dmp | [KSP DMP](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ksp/DMP/egg-k-s-p-d-m-p.json) | Pending implementation and native acceptance |
 | ksp-lmp | [KSP - LMP](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ksp/LMP/egg-k-s-p--l-m-p.json) | Pending implementation and native acceptance |
@@ -127,6 +127,8 @@ does not allow substituting Wine or Proton for a Windows executable.
 | Los Angeles Crimes Online | No current matching reference | Pending implementation and native acceptance |
 | left-4-dead-2 | [Left 4 Dead 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead_2/egg-left4dead_2.json) | Pending implementation and native acceptance |
 | left-4-dead | [Left 4 Dead](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead/egg-left4dead.json) | Pending implementation and native acceptance |
+| -limbo | [Limbo](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/limbo/egg-limbo.json) | Pending implementation and native acceptance |
+| levilamina | [LeviLamina](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/LeviLamina/egg-levi-lamina.json) | Pending implementation and native acceptance |
 
 ## Acceptance boundaries
 
@@ -200,9 +202,15 @@ reviewed compressed Linux depots exceed the remaining total batch allowance.
 They were not installed in this batch. This does not imply that these games
 require more than 100 GB each, lack Linux support or have a failed runtime.
 
-At this snapshot, 101 banner groups are recorded: 20 completed groups,
-20 blocked/deferred groups and 61 pending groups. DDNet's two named banner
+At this snapshot, 103 banner groups are recorded: 21 completed groups,
+20 blocked/deferred groups and 62 pending groups. DDNet's two named banner
 groups represent one Egg; completed groups also include previously published
 Egg artwork. Newly arriving files are queued, not silently marked accepted.
 Panel v1.0.0-rc.14 and agent v0.5.0-rc.3 publish the accepted runtime changes;
 existing services are not upgraded or restarted by creating these releases.
+
+KissMP 1.0.0 passed two isolated native ZIP installation, managed UDP, stop and
+fresh-restart cycles. All 18 archive security cases, owner JSON preservation,
+full backend/frontend regressions and translations passed. These changes are
+on the reviewed source heads; their runtime capability requires an agent built
+from that source, rather than an older release without KissMP support.
