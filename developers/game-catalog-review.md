@@ -51,7 +51,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | Banana Shooter | [Banana Shooter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/banana_shooter/egg-banana-shooter.json) | Blocked draft: Steam entitlement rejected |
 | Barotrauma | [Barotrauma](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/barotrauma/egg-barotrauma.json) | Published; isolated native lifecycle accepted |
 | BATTALION - Legacy | [BATTALION: Legacy](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/battalion_legacy/egg-b-a-t-t-a-l-i-o-n--legacy.json) | Blocked draft: Bundled crash reporter blocks accepted startup |
-| BeamMP Servers | [BeamMP Servers](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/beammp/egg-beam-m-p-server.json) | Pending implementation and native acceptance |
+| BeamMP Servers | [BeamMP Servers](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/beammp/egg-beam-m-p-server.json) | Published; isolated native lifecycle accepted |
 | BetterCrewlink Server | [BetterCrewlink Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/bettercrewlink_server/egg-better-crewlink-server.json) | Pending implementation and native acceptance |
 | Black Mesa | [Black Mesa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/black_mesa/egg-black-mesa.json) | Deferred by total batch download budget: reviewed Linux depot download is about 15.7 GB; installation not attempted |
 | blightfall | [Blightfall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/blightfall/egg-blightfall.json) | Pending implementation and native acceptance |
@@ -130,6 +130,13 @@ does not allow substituting Wine or Proton for a Windows executable.
 | -limbo | [Limbo](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/limbo/egg-limbo.json) | Pending implementation and native acceptance |
 | levilamina | [LeviLamina](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/LeviLamina/egg-levi-lamina.json) | Pending implementation and native acceptance |
 | LiteLoaderBDS | No current matching reference | Pending implementation and native acceptance |
+| longvinter | [Longvinter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/longvinter/egg-longvinter.json) | Pending implementation and native acceptance |
+| magma | [Magma](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/magma/egg-magma.json) | Pending implementation and native acceptance |
+| midnight-ghost-hunt | [Midnight Ghost Hunt](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/midnight_ghost_hunt/egg-midnight-ghost-hunt.json) | Pending implementation and native acceptance |
+| mindustry | [Mindustry](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/mindustry/egg-mindustry.json) | Pending implementation and native acceptance |
+| minetest | [Minetest](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minetest/egg-minetest.json) | Pending implementation and native acceptance |
+| modiverse | [Modiverse](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/modiverse/egg-modiverse.json) | Pending implementation and native acceptance |
+| modrinth-generic | [Modrinth Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/modrinth/egg-modrinth-generic.json) | Pending implementation and native acceptance |
 
 ## Acceptance boundaries
 
@@ -203,8 +210,8 @@ reviewed compressed Linux depots exceed the remaining total batch allowance.
 They were not installed in this batch. This does not imply that these games
 require more than 100 GB each, lack Linux support or have a failed runtime.
 
-At this snapshot, 104 banner groups are recorded: 22 completed groups,
-20 blocked/deferred groups and 62 pending groups. DDNet's two named banner
+At this snapshot, 111 banner groups are recorded: 23 completed groups,
+20 blocked/deferred groups and 68 pending groups. DDNet's two named banner
 groups represent one Egg; completed groups also include previously published
 Egg artwork. Newly arriving files are queued, not silently marked accepted.
 Panel v1.0.0-rc.14 and agent v0.5.0-rc.3 publish the accepted runtime changes;
@@ -236,3 +243,25 @@ workflow and publishes sixteen platform/helper/manifest assets. These are
 release candidates; no existing panel Docker, agent or service was restarted.
 The observed non-blocking CI warning about older GitHub Actions targeting
 Node.js 20 remains a future workflow maintenance item.
+
+## BeamMP continuation
+
+BeamMP 1.0.0 is published with panel v1.0.0-rc.16 and agent v0.5.0-rc.5.
+The original installer pins one ELF64 binary; allocated TCP and UDP share the
+same number. Private Keymaster configuration stays outside the editable
+project. The live test covers installation, effective configuration, repeated
+application console input, normal exit and data-preserving restart. The
+supervisor owns the child input pipe so a normal application exit is not
+blocked by Docker stdin attachment. The failed intermediate lifecycle trials
+remain in the download ledger; they are not described as successful tests.
+
+All official registry entries now declare their first supporting panel release.
+The minimum is catalog metadata, not a change to an immutable Egg manifest.
+Panel RC.16 enforces it at preview and import; older panels may ignore the
+additive field, so capability and readiness checks remain essential. German
+1.2.40 includes the corresponding compatibility and BeamMP explanations.
+
+CS2D has passed local two-package installation, application UDP ping, normal
+stop and a fresh restart with retained data. Publication is still waiting for
+its exact-source host release workflows; it remains in the banner queue until
+those releases and its own catalog tag are verified.
