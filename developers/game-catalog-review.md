@@ -75,7 +75,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | cryofall | [CryoFall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cryofall/egg-cryo-fall.json) | Pending implementation and native acceptance |
 | cs2d | [CS2D](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cs2d/egg-c-s2-d.json) | Pending implementation and native acceptance |
 | cube-2-sauerbraten | [Cube 2: Sauerbraten](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/cube2/egg-cube2--sauerbraten.json) | Blocked draft: uncached installation acceptance exceeded bounded attempt downloads; total batch safety margin prevents another large attempt |
-| cuberite | [Cuberite](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/cuberite/egg-cuberite.json) | Pending implementation and native acceptance |
+| cuberite | [Cuberite](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/cuberite/egg-cuberite.json) | Published; isolated native lifecycle accepted |
 | cubic-odyssey | [Cubic Odyssey](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubic_odyssey/egg-cubic-odyssey.json) | Excluded from this scope: requires a Windows runtime |
 | curseforge-generic | [CurseForge Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/curseforge/egg-curse-forge-generic.json) | Pending implementation and native acceptance |
 | custom-hlds-engine-game | [Custom HLDS Engine Game](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hlds_server/vanilla/egg-custom-h-l-d-s-engine-game.json) | Pending implementation and native acceptance |
@@ -129,6 +129,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | left-4-dead | [Left 4 Dead](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead/egg-left4dead.json) | Pending implementation and native acceptance |
 | -limbo | [Limbo](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/limbo/egg-limbo.json) | Pending implementation and native acceptance |
 | levilamina | [LeviLamina](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/LeviLamina/egg-levi-lamina.json) | Pending implementation and native acceptance |
+| LiteLoaderBDS | No current matching reference | Pending implementation and native acceptance |
 
 ## Acceptance boundaries
 
@@ -181,12 +182,12 @@ obsolete SSL library was added to the shared runtime.
 ## Download-bounded acceptance snapshot
 
 The 2026-12-29/30 maintainer batch has a 100 GB total download ceiling, not a
-100 GB allowance per game. Its record contains 70 uniquely identified measured
-attempts, including failures: 78,650,594,897 sampled network bytes. Separately
+100 GB allowance per game. Its record contains 75 uniquely identified measured
+attempts, including failures: 78,760,998,761 sampled network bytes. Separately
 reviewed archive downloads total 1,147,058,867 bytes. A 10 GB allowance covers
 early/image/unmeasured traffic, with 10% protocol/sampling margin and a 500 MB
 allowance for one interrupted attempt. The resulting conservative estimate is
-about 98.3 GB; the retained working ceiling remains 99 GB. These estimates are
+about 98.43 GB; the retained working ceiling remains 99 GB. These estimates are
 not a provider billing meter. Further large downloads are paused.
 
 Sauerbraten is an original, non-installable draft. Its official Linux archive
@@ -202,7 +203,7 @@ reviewed compressed Linux depots exceed the remaining total batch allowance.
 They were not installed in this batch. This does not imply that these games
 require more than 100 GB each, lack Linux support or have a failed runtime.
 
-At this snapshot, 103 banner groups are recorded: 21 completed groups,
+At this snapshot, 104 banner groups are recorded: 22 completed groups,
 20 blocked/deferred groups and 62 pending groups. DDNet's two named banner
 groups represent one Egg; completed groups also include previously published
 Egg artwork. Newly arriving files are queued, not silently marked accepted.
@@ -212,5 +213,26 @@ existing services are not upgraded or restarted by creating these releases.
 KissMP 1.0.0 passed two isolated native ZIP installation, managed UDP, stop and
 fresh-restart cycles. All 18 archive security cases, owner JSON preservation,
 full backend/frontend regressions and translations passed. These changes are
-on the reviewed source heads; their runtime capability requires an agent built
-from that source, rather than an older release without KissMP support.
+released in panel v1.0.0-rc.15 and agent v0.5.0-rc.4; earlier releases without
+these native capabilities cannot install the new recipes.
+
+Cuberite 1.0.0 passed a real Minecraft status/ping exchange, allocated TCP,
+nonempty saved region files after normal SIGINT stop and fresh restart. Its
+INI module retains repeated world/plugin entries; Java server tools are not
+advertised for this C++ engine. The initial buffered-output readiness failure
+is retained in the test ledger and was corrected before publication.
+
+The latest small-package continuation adds KissMP and Cuberite. Its local
+ledger includes all 75 measured live attempts, including failures, plus
+1,175,365,887 bytes of separate artifact reviews. With the retained early
+transfer reserve, interrupted-attempt bound and 10% margin, the conservative
+checkpoint is 98,430,001,112 bytes. No further large game is downloaded under
+this batch limit; queued artwork is not a claim of completed installation.
+
+Panel v1.0.0-rc.15 has passed all exact-source CI checks, including isolated
+database/setup, image replacement/rollback and pluginless builds, and carries
+all four signed update assets. Agent v0.5.0-rc.4 has passed its CI/release
+workflow and publishes sixteen platform/helper/manifest assets. These are
+release candidates; no existing panel Docker, agent or service was restarted.
+The observed non-blocking CI warning about older GitHub Actions targeting
+Node.js 20 remains a future workflow maintenance item.

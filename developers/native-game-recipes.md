@@ -166,3 +166,14 @@ mandatory. A compiled recipe may explicitly enable Docker init for signal
 forwarding; catalogs cannot supply arbitrary container options. KissMP owner
 JSON is preserved through a separate bounded configuration module, with the
 allocated UDP port re-enforced at every start.
+
+
+### Cuberite repeated INI entries
+
+Cuberite has a separate line-preserving transform because repeated World and
+Plugin entries carry data. The bounded file primitive is shared, while only
+managed keys/sections are canonicalized. Authentication and the allocated TCP
+port remain authoritative; unallocated administration listeners are disabled.
+GZIP uses the existing bounded TAR boundary and explicit immutable build URL.
+Acceptance checks a real Minecraft status/ping exchange and saved region files
+after normal shutdown, rather than treating TCP publication as readiness.
