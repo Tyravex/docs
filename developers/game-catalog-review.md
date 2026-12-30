@@ -36,7 +36,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | Archean | [Archean](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Archean/egg-archean.json) | Published; isolated native lifecycle accepted |
 | Arclight | [Arclight](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/arclight/egg-arclight.json) | Pending implementation and native acceptance |
 | ARK - Survival Ascended | [ARK: Survival Ascended](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_ascended/egg-ark-survival-ascended.json) | Excluded from this scope: requires a Windows runtime |
-| Ark - Survival Evolved | [Ark: Survival Evolved](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_evolved/egg-ark--survival-evolved.json) | Pending implementation and native acceptance |
+| Ark - Survival Evolved | [Ark: Survival Evolved](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_evolved/egg-ark--survival-evolved.json) | Deferred by total batch download budget: reviewed Linux depot download is about 10 GB; installation not attempted |
 | Arma 3 | [Arma 3](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/arma/arma3/egg-arma3.json) | Pending implementation and native acceptance |
 | Arma Reforger | [Arma Reforger](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/arma/arma_reforger/egg-arma-reforger.json) | Published; isolated native lifecycle accepted |
 | Aska | [Aska](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Aska/egg-aska.json) | Excluded from this scope: requires a Windows runtime |
@@ -53,7 +53,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | BATTALION - Legacy | [BATTALION: Legacy](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/battalion_legacy/egg-b-a-t-t-a-l-i-o-n--legacy.json) | Blocked draft: Bundled crash reporter blocks accepted startup |
 | BeamMP Servers | [BeamMP Servers](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/beammp/egg-beam-m-p-server.json) | Pending implementation and native acceptance |
 | BetterCrewlink Server | [BetterCrewlink Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/bettercrewlink_server/egg-better-crewlink-server.json) | Pending implementation and native acceptance |
-| Black Mesa | [Black Mesa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/black_mesa/egg-black-mesa.json) | Pending implementation and native acceptance |
+| Black Mesa | [Black Mesa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/black_mesa/egg-black-mesa.json) | Deferred by total batch download budget: reviewed Linux depot download is about 15.7 GB; installation not attempted |
 | blightfall | [Blightfall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/blightfall/egg-blightfall.json) | Pending implementation and native acceptance |
 | brickadia | [Brickadia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/brickadia/egg-brickadia.json) | Pending implementation and native acceptance |
 | canvasmc | [CanvasMC](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/canvas-mc/egg-canvas-mc.json) | Pending implementation and native acceptance |
@@ -69,12 +69,12 @@ does not allow substituting Wine or Proton for a Windows executable.
 | core-keeper | [Core Keeper](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/core_keeper/egg-core-keeper.json) | Blocked draft: Normal shutdown acceptance failed |
 | counter-strike-1-6-rehlds | [Counter Strike 1.6 - ReHLDS](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6_rehlds/egg-cs%201.6-rehlds.json) | Pending implementation and native acceptance |
 | counter-strike-1-6-vanilla | [Counter Strike 1.6 - Vanilla](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6/egg-counter-strike1-6--vanilla.json) | Published; isolated native lifecycle accepted |
-| counter-strike-2 | [Counter-Strike 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_2/egg-counter--strike2.json) | Pending implementation and native acceptance |
+| counter-strike-2 | [Counter-Strike 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_2/egg-counter--strike2.json) | Deferred by total batch download budget: reviewed Linux depot download is about 61 GB; installation not attempted |
 | counter-strike-source | [Counter-Strike: Source](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_source/egg-counter--strike--source.json) | Published; isolated native lifecycle accepted |
 | craftopia | [Craftopia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/craftopia/egg-craftopia.json) | Blocked draft: World persistence acceptance pending |
 | cryofall | [CryoFall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cryofall/egg-cryo-fall.json) | Pending implementation and native acceptance |
 | cs2d | [CS2D](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cs2d/egg-c-s2-d.json) | Pending implementation and native acceptance |
-| cube-2-sauerbraten | [Cube 2: Sauerbraten](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/cube2/egg-cube2--sauerbraten.json) | Pending implementation and native acceptance |
+| cube-2-sauerbraten | [Cube 2: Sauerbraten](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/cube2/egg-cube2--sauerbraten.json) | Blocked draft: uncached installation acceptance exceeded bounded attempt downloads; total batch safety margin prevents another large attempt |
 | cuberite | [Cuberite](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/cuberite/egg-cuberite.json) | Pending implementation and native acceptance |
 | cubic-odyssey | [Cubic Odyssey](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubic_odyssey/egg-cubic-odyssey.json) | Excluded from this scope: requires a Windows runtime |
 | curseforge-generic | [CurseForge Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/curseforge/egg-curse-forge-generic.json) | Pending implementation and native acceptance |
@@ -121,6 +121,12 @@ does not allow substituting Wine or Proton for a Windows executable.
 | killing-floor-2 | [Killing Floor 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/killing_floor_2/egg-killing-floor2.json) | Pending implementation and native acceptance |
 | kissmp-server | [KissMP Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/kissmp/egg-kissmp.json) | Pending implementation and native acceptance |
 | krypton | [Krypton](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/krypton/egg-krypton.json) | Pending implementation and native acceptance |
+| ksp-dmp | [KSP DMP](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ksp/DMP/egg-k-s-p-d-m-p.json) | Pending implementation and native acceptance |
+| ksp-lmp | [KSP - LMP](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ksp/LMP/egg-k-s-p--l-m-p.json) | Pending implementation and native acceptance |
+| lac-online-public-server | [LAC-Online Public Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/losangelescrimes/egg-l-a-c--online-public-server.json) | Pending implementation and native acceptance |
+| Los Angeles Crimes Online | No current matching reference | Pending implementation and native acceptance |
+| left-4-dead-2 | [Left 4 Dead 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead_2/egg-left4dead_2.json) | Pending implementation and native acceptance |
+| left-4-dead | [Left 4 Dead](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead/egg-left4dead.json) | Pending implementation and native acceptance |
 
 ## Acceptance boundaries
 
@@ -148,7 +154,7 @@ never as a game or platform failure.
 
 On the maintainer host, `BaneryTyravex/gotowe` contains artwork for published
 Eggs. `BaneryTyravex/problematyczne` contains artwork with a documented lifecycle,
-provider or native-platform blocker. New files remain in the root queue until
+provider, native-platform or total download-budget blocker. New files remain in the root queue until
 reviewed. Moves preserve checksums, do not overwrite existing files and keep
 numbered variants together.
 
@@ -169,3 +175,34 @@ BATTALION: Legacy is also excluded from installation. Its native files were
 downloaded, but the bundled crash reporter required an obsolete SSL library
 and the reviewed startup variants did not reach accepted game readiness. No
 obsolete SSL library was added to the shared runtime.
+
+## Download-bounded acceptance snapshot
+
+The 2026-12-29/30 maintainer batch has a 100 GB total download ceiling, not a
+100 GB allowance per game. Its record contains 70 uniquely identified measured
+attempts, including failures: 78,650,594,897 sampled network bytes. Separately
+reviewed archive downloads total 1,147,058,867 bytes. A 10 GB allowance covers
+early/image/unmeasured traffic, with 10% protocol/sampling margin and a 500 MB
+allowance for one interrupted attempt. The resulting conservative estimate is
+about 98.3 GB; the retained working ceiling remains 99 GB. These estimates are
+not a provider billing meter. Further large downloads are paused.
+
+Sauerbraten is an original, non-installable draft. Its official Linux archive
+and private configuration tests were reviewed, but uncached installation did
+not finish within bounded attempts. One SourceForge redirect was rejected as
+unreviewed; other attempts reached their transfer limits. The cause of measured
+traffic exceeding archive length remains unresolved. No partial capability or
+weakened host validation is shipped. Its prepared code remains archived for
+later acceptance, and the supplied banner belongs in `problematyczne`.
+
+CS2, Black Mesa and ARK: Survival Evolved are also deferred because their
+reviewed compressed Linux depots exceed the remaining total batch allowance.
+They were not installed in this batch. This does not imply that these games
+require more than 100 GB each, lack Linux support or have a failed runtime.
+
+At this snapshot, 101 banner groups are recorded: 20 completed groups,
+20 blocked/deferred groups and 61 pending groups. DDNet's two named banner
+groups represent one Egg; completed groups also include previously published
+Egg artwork. Newly arriving files are queued, not silently marked accepted.
+Panel v1.0.0-rc.14 and agent v0.5.0-rc.3 publish the accepted runtime changes;
+existing services are not upgraded or restarted by creating these releases.

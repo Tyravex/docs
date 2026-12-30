@@ -1,7 +1,7 @@
 {
   "current": "development",
   "published": false,
-  "reviewedAt": "2026-12-29",
+  "reviewedAt": "2026-12-30",
   "sources": {
     "panel": {
       "repository": "panel",
@@ -17,7 +17,7 @@
     },
     "eggs": {
       "repository": "tyravex-eggs",
-      "commit": "f6adf33b2ebd6c3dfcd29a6c62d71a18498efe4c"
+      "commit": "25661685dcac66d71d7fe173598ad176db12f798"
     }
   }
 }
