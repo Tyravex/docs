@@ -69,8 +69,8 @@ and socket start successfully: graceful stop and fresh restart must pass too.
 
 Validate the schema, catalog, original artwork checksum, backend adapter, agent
 contract and UI permissions. Use a disposable service with no real credentials
-for installation, actual server startup, every published port, graceful stop
-and restart. Tests must clean only their owned containers and volumes.
+for installation, actual server startup, the primary game socket, each published Docker mapping,
+graceful stop and restart. Tests must clean only their owned containers and volumes.
 
 The opt-in agent test requires `TYRAVEX_NATIVE_STEAM_LIVE` set to the Egg key and
 an explicit `TYRAVEX_GAME_TEST_DOWNLOAD_BUDGET` in bytes. Track aggregate incoming
@@ -81,3 +81,29 @@ firewall/discovery tests as passing.
 Publish one accepted Egg at a time with an English commit and its own version
 tag. Block provider entitlement failures explicitly rather than offering an
 unusable installer. Existing services, worlds and credentials must remain intact.
+
+## Unreal configuration boundary
+
+The Citadel handler uses a shared descriptor-relative, bounded atomic INI writer.
+Keep the exact case of Unreal section names; do not lowercase the whole file.
+Only managed sections are normalized to their canonical spelling. Preserve
+unrelated owner sections and values, reject ambiguous differently cased sections
+and DEFAULT inheritance, and refuse links, FIFOs and oversized files before any
+write. Parser exceptions can contain passwords, so expose only a generic safe
+error to the console. The actual Citadel lifecycle was rerun after this fix.
+
+Query protocols may initialize before the game listener. Acceptance waits for
+both conditions from the current start, then checks the complete published
+Docker mapping. This does not claim that every auxiliary application port was
+probed or that an external player joined successfully.
+
+## Vendor-limited primary ports
+
+Compiled recipes may declare a `primaryPortRange`. The normalized network
+contract retains it, and manifest validation refuses removing or widening the
+range. Allocation searches only supported primary numbers while reserving every
+auxiliary offset atomically. An incompatible retained allocation is not reused.
+Both installation transports and the protected game configuration enforce the
+same bounds. DST uses 10998–11018 because the offline game otherwise changes
+the port silently. The range is checked on isolated PostgreSQL, including
+concurrent allocations, incomplete pools and transaction rollback.

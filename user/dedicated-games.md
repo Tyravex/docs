@@ -143,3 +143,61 @@ installed, created a session and opened the assigned port, but normal shutdown
 did not complete within 120 seconds. Several isolated launcher, display and
 library variants were tested. A forced test cleanup is not accepted as a safe
 production stop. Verify world saving and graceful shutdown before enabling it.
+
+## Fistful of Frags
+
+The original Egg uses Steam application 295230 and the current native 64-bit
+Source dedicated server. Capability `service.steamcmd.fistful-of-frags.v1`,
+1024 MiB RAM and 6144 MiB disk are required. The panel assigns one gameplay/query
+UDP port. Startup uses the reviewed `fof_revenge` map; RCON is not published.
+Normal stop sends `quit` over the private container console. Actual installation,
+Steam/VAC startup, game socket, Docker mapping, normal stop and a fresh restart
+passed. Player joins and public discovery remain target-network checks.
+
+## Citadel: Forged with Fire
+
+Steam application 489650 requires capability `service.steamcmd.citadel-forged-with-fire.v1`,
+2048 MiB RAM and 4096 MiB disk. Gameplay and query UDP allocations are assigned
+atomically by the panel. Game settings live in `Citadel/Saved/Config/LinuxServer`.
+The agent preserves owner settings while enforcing its ports and replacing an
+empty or publicly known factory administrator password with a private random
+value. Never publish that credential in logs or support messages.
+
+Unreal INI section names retain their canonical spelling; unrelated owner
+sections remain unchanged. Ambiguous case-variant sections, inherited DEFAULT
+values, unsafe filesystem links, FIFOs and oversized files are refused. Writes
+are atomic with private permissions. A full real lifecycle with A2S and measured
+disk usage passed again after the section-spelling correction. In-game admin
+login, player joins and world progression need separate client acceptance.
+
+## Additional blocked candidates
+
+BATTALION: Legacy and Astro Colony remain original drafts outside the installable
+catalog. See the [catalog review](../developers/game-catalog-review.md) for the
+specific observed blockers and acceptance still needed. Their banners are not
+evidence of supported installation.
+
+## Don't Starve Together
+
+The original single-Master Egg uses Steam application 343050, 2048 MiB RAM,
+8192 MiB disk and capability `service.steamcmd.dont-starve-together.v1`. Caves
+and multiple shards are outside this recipe's lifecycle. Local/offline mode is
+the default. It requires a primary UDP port in **10998–11018** and reserves
+the following two UDP ports for Steam authentication and master traffic. The
+administrator must provide complete pool coverage. The recipe retains this
+primary range in both modes because offline DST otherwise silently uses 10999.
+
+The owner may disable local mode and provide their own Klei cluster token.
+Missing online credentials and malformed token values are refused. The panel
+returns only secret-presence flags, never the token value; replacement and
+removal are explicit. The agent writes the token to a private atomic file,
+not process arguments. Managed INI fields preserve unrelated owner rules.
+
+Configuration and worlds persist in
+`project/storage/DoNotStarveTogether/Tyravex`. Normal stop sends the fixed
+application command `c_shutdown()` through private container stdin and waits
+without an implicit forced kill. A real offline installation, world session,
+correct game socket, Docker bindings, normal stop and fresh restart passed.
+The runtime includes the required Ubuntu GnuTLS libcurl ABI. Online account
+authorization, player joins and multiplayer progression need separate owner
+and target-network acceptance; the offline test does not prove those paths.
