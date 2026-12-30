@@ -2,7 +2,7 @@
 title: "Native game recipes"
 lang: en
 version: development
-reviewed: 2026-12-29
+reviewed: 2026-12-30
 ---
 
 # Native game recipes
@@ -75,7 +75,7 @@ graceful stop and restart. Tests must clean only their owned containers and volu
 The opt-in agent test requires `TYRAVEX_NATIVE_STEAM_LIVE` set to the Egg key and
 an explicit `TYRAVEX_GAME_TEST_DOWNLOAD_BUDGET` in bytes. Track aggregate incoming
 traffic, failed attempts, image pulls and sampling margins. The 2026-12-29 task
-has a combined 100 GB download cap. Never label unperformed player-join or public
+initially had a combined 100 GB download cap. On December 30 the owner removed that aggregate cap and authorized simultaneous test-server disk use instead, subsequently increasing it to 300 GB and then removing artificial test-disk/download limits. Monitor actual free space. Retain per-attempt download guards and historical traffic evidence; reclaim only owned test data after each tested and published Egg. Never label unperformed player-join or public
 firewall/discovery tests as passing.
 
 Publish one accepted Egg at a time with an English commit and its own version
@@ -126,8 +126,9 @@ Extraction verifies the entire download before parsing, bounds decompression,
 entries and paths, rejects links and special files, and atomically publishes a
 fresh project without deleting existing data. Installed vendor licenses remain.
 
-The opt-in lifecycle test uses `TYRAVEX_NATIVE_ARCHIVE_LIVE` and the same explicit
-aggregate traffic budget as Steam tests. It checks every declared gameplay
+The opt-in lifecycle test uses `TYRAVEX_NATIVE_ARCHIVE_LIVE` and an explicit
+per-attempt traffic guard like Steam tests. The active batch has no artificial
+aggregate download or test-disk cap; actual free space is monitored. It checks every declared gameplay
 transport, the complete Docker binding group, graceful stop and a fresh restart.
 Archive security and private-key tests run separately without game credentials.
 
@@ -220,3 +221,42 @@ and rechecks it at transactional cutover, with no silent fallback to another
 interface. Both real HTTP response and matchmaking endpoint allocation are
 checked in isolated acceptance. The HTTPS reverse proxy is a deployment concern,
 not a fabricated feature of this initial Egg.
+
+### Large Steam depots and ARK private control
+
+New CS2 and Black Mesa recipes are original native Linux
+candidates for panel 1.0.0-rc.22 and agent 0.5.0-rc.11. Their remote manifests
+cannot select a shell, another application, additional ports or execution time.
+`installTimeoutSeconds` belongs only to compiled reviewed metadata: 30 minutes
+by default, bounded to two hours for the reviewed large-depot recipes. Agent
+installation sessions add five minutes and pending panel commands add one more;
+normal starts retain their short deadlines. Expired sent operations still become
+unknown rather than being retried automatically.
+
+The unavailable ARK draft's original Python configuration handler uses the bounded, non-following
+atomic INI helper. Managed game/peer/query ports are reapplied; unrelated owner
+settings remain. A random persistent control credential is held outside the
+editable project with owner-only permissions. An explicit admin override is
+validated identically by panel and agent. Private container-loopback RCON uses
+TCP 29000, which is not published. The fixed normal-stop exchange sends
+SaveWorld, requires an explicit World Saved response and stable save metadata,
+then requests DoExit. Real normal shutdown still exits 139; this experimental
+implementation is archived outside the compiled agent and active Egg catalog.
+Authentication/save failures never silently escalate to Kill. Isolated protocol
+tests cover refused authorization and absent save acknowledgement as well as
+the successful path.
+
+Game acceptance must still prove the real application, map, capacity, game
+listeners, complete Docker bindings, clean stop and retained owner data after a
+fresh restart. Local/LAN acceptance does not prove public discovery or player
+joins. Large download caches are task-owned test resources, not service backups.
+
+## Host crash collectors during isolated acceptance
+
+Managed container resources include `--ulimit core=0:0` to prevent standard kernel
+core files from exposing process secrets or exhausting a service volume. A host
+piped collector, including WSL's crash reporter, can ignore RLIMIT_CORE and write
+outside Docker's data VHDX. Isolated game tests must therefore monitor physical
+host/temp storage as well as virtual volume capacity. Never change the shared
+host's core pattern or delete unrelated reports as test cleanup. Identify exact
+task-owned reports before removing them and retain nonsensitive failure metadata.

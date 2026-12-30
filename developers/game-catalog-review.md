@@ -36,7 +36,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | Archean | [Archean](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Archean/egg-archean.json) | Published; isolated native lifecycle accepted |
 | Arclight | [Arclight](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/arclight/egg-arclight.json) | Pending implementation and native acceptance |
 | ARK - Survival Ascended | [ARK: Survival Ascended](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_ascended/egg-ark-survival-ascended.json) | Excluded from this scope: requires a Windows runtime |
-| Ark - Survival Evolved | [Ark: Survival Evolved](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_evolved/egg-ark--survival-evolved.json) | Deferred by total batch download budget: reviewed Linux depot download is about 10 GB; installation not attempted |
+| Ark - Survival Evolved | [Ark: Survival Evolved](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_evolved/egg-ark--survival-evolved.json) | Blocked draft; official installation, world and authenticated RCON worked, but normal shutdown exits 139/SIGSEGV |
 | Arma 3 | [Arma 3](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/arma/arma3/egg-arma3.json) | Pending implementation and native acceptance |
 | Arma Reforger | [Arma Reforger](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/arma/arma_reforger/egg-arma-reforger.json) | Published; isolated native lifecycle accepted |
 | Aska | [Aska](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Aska/egg-aska.json) | Excluded from this scope: requires a Windows runtime |
@@ -53,7 +53,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | BATTALION - Legacy | [BATTALION: Legacy](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/battalion_legacy/egg-b-a-t-t-a-l-i-o-n--legacy.json) | Blocked draft: Bundled crash reporter blocks accepted startup |
 | BeamMP Servers | [BeamMP Servers](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/beamng/beammp/egg-beam-m-p-server.json) | Published; isolated native lifecycle accepted |
 | BetterCrewlink Server | [BetterCrewlink Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/bettercrewlink_server/egg-better-crewlink-server.json) | Pending implementation and native acceptance |
-| Black Mesa | [Black Mesa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/black_mesa/egg-black-mesa.json) | Deferred by total batch download budget: reviewed Linux depot download is about 15.7 GB; installation not attempted |
+| Black Mesa | [Black Mesa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/black_mesa/egg-black-mesa.json) | Unpublished candidate; prior complete lifecycle passed, but final-source recheck was interrupted by a Windows WHEA restart |
 | blightfall | [Blightfall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/blightfall/egg-blightfall.json) | Pending implementation and native acceptance |
 | brickadia | [Brickadia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/brickadia/egg-brickadia.json) | Pending implementation and native acceptance |
 | canvasmc | [CanvasMC](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/canvas-mc/egg-canvas-mc.json) | Pending implementation and native acceptance |
@@ -69,12 +69,12 @@ does not allow substituting Wine or Proton for a Windows executable.
 | core-keeper | [Core Keeper](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/core_keeper/egg-core-keeper.json) | Blocked draft: Normal shutdown acceptance failed |
 | counter-strike-1-6-rehlds | [Counter Strike 1.6 - ReHLDS](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6_rehlds/egg-cs%201.6-rehlds.json) | Pending implementation and native acceptance |
 | counter-strike-1-6-vanilla | [Counter Strike 1.6 - Vanilla](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6/egg-counter-strike1-6--vanilla.json) | Published; isolated native lifecycle accepted |
-| counter-strike-2 | [Counter-Strike 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_2/egg-counter--strike2.json) | Deferred by total batch download budget: reviewed Linux depot download is about 61 GB; installation not attempted |
+| counter-strike-2 | [Counter-Strike 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_2/egg-counter--strike2.json) | Unpublished native candidate; clean-depot retry interrupted by shared Docker storage I/O failure after an earlier Steam verification job failed |
 | counter-strike-source | [Counter-Strike: Source](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_source/egg-counter--strike--source.json) | Published; isolated native lifecycle accepted |
 | craftopia | [Craftopia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/craftopia/egg-craftopia.json) | Blocked draft: World persistence acceptance pending |
 | cryofall | [CryoFall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cryofall/egg-cryo-fall.json) | Pending implementation and native acceptance |
 | cs2d | [CS2D](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cs2d/egg-c-s2-d.json) | Published; isolated native lifecycle accepted |
-| cube-2-sauerbraten | [Cube 2: Sauerbraten](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/cube2/egg-cube2--sauerbraten.json) | Blocked draft: uncached installation acceptance exceeded bounded attempt downloads; total batch safety margin prevents another large attempt |
+| cube-2-sauerbraten | [Cube 2: Sauerbraten](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubeengine/cube2/egg-cube2--sauerbraten.json) | Previous download-only deferral reopened; native acceptance pending |
 | cuberite | [Cuberite](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/cuberite/egg-cuberite.json) | Published; isolated native lifecycle accepted |
 | cubic-odyssey | [Cubic Odyssey](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cubic_odyssey/egg-cubic-odyssey.json) | Excluded from this scope: requires a Windows runtime |
 | curseforge-generic | [CurseForge Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/curseforge/egg-curse-forge-generic.json) | Pending implementation and native acceptance |
@@ -138,6 +138,10 @@ does not allow substituting Wine or Proton for a Windows executable.
 | modiverse | [Modiverse](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/modiverse/egg-modiverse.json) | Pending implementation and native acceptance |
 | modrinth-generic | [Modrinth Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/modrinth/egg-modrinth-generic.json) | Pending implementation and native acceptance |
 
+## Current resource policy — December 30
+
+The owner explicitly removed the earlier 100 GB aggregate download cap. The owner subsequently removed artificial download and test-server disk limits; monitor actual free space, including temporary installation/cache copies. Historical budget checkpoints below remain evidence of earlier decisions, not current blockers. Reopen download-only deferrals (CS2, Black Mesa, ARK Survival Evolved and Cube 2 Sauerbraten) for individual disk and native lifecycle review. After each tested and published Egg, remove only its owned disposable containers/volumes and download cache; preserve source, logs and user services. The three candidates initially used separate disposable resources. Large acceptance is now sequential and paused after repeated Windows WHEA restarts. ARK is a blocked draft; neither active candidate is marked published until its complete gate passes.
+
 ## Acceptance boundaries
 
 Published native entries passed installation, actual startup, assigned game
@@ -156,8 +160,9 @@ The official [alt:V homepage](https://altv.mp/) reports that the platform has
 shut down. No replacement is silently substituted for that banner.
 
 The December 2026 Steam metadata review estimated about 61 GB for Counter-Strike
-2 alone. The task has a combined 100 GB download cap, including failed attempts
-and image pulls. Budget constraints are recorded as unperformed acceptance,
+2 alone. The initial task had a combined 100 GB download cap, including failed
+attempts and image pulls; the current resource policy above supersedes it.
+Historical budget constraints are recorded as unperformed acceptance,
 never as a game or platform failure.
 
 ## Artwork workflow
@@ -205,10 +210,11 @@ traffic exceeding archive length remains unresolved. No partial capability or
 weakened host validation is shipped. Its prepared code remains archived for
 later acceptance, and the supplied banner belongs in `problematyczne`.
 
-CS2, Black Mesa and ARK: Survival Evolved are also deferred because their
-reviewed compressed Linux depots exceed the remaining total batch allowance.
-They were not installed in this batch. This does not imply that these games
-require more than 100 GB each, lack Linux support or have a failed runtime.
+At that historical checkpoint CS2, Black Mesa and ARK: Survival Evolved had not
+been installed because their reviewed compressed Linux depots exceeded the
+remaining allowance. That allowance has since been removed and all three
+candidates are undergoing real native acceptance. The old checkpoint is not a
+current blocker or a claim that each server needs more than 100 GB.
 
 At this snapshot, 111 banner groups are recorded: 24 completed groups,
 20 blocked/deferred groups and 67 pending groups. DDNet's two named banner
@@ -354,4 +360,94 @@ Impostor additionally binds the target IPv4 in its plan and revalidates it befor
 cutover. The advertised address comes from administrator-owned node configuration,
 not an editable user environment variable. Missing concrete IPv4 blocks readiness.
 
-Latest checkpoint: 111 banner groups / 116 images; 28 completed, 20 problematic and 63 queued. All 42 official entries declare minimum panel versions; eleven native archive recipes match panel and agent. Conservative local download accounting is 98,983,073,522 bytes, including both successful Impostor attempts, the single runtime download, artifact reviews and retained reserves. The user cap remains 100 GB total; freeing disk space does not reset downloads. Existing user services, agent, panel Docker and database were not changed.
+Historical checkpoint before the December 30 batch: 111 banner groups / 116 images; 28 completed, 20 problematic and 63 queued. All 42 official entries declare minimum panel versions; eleven native archive recipes match panel and agent. Conservative local download accounting is 98,983,073,522 bytes, including both successful Impostor attempts, the single runtime download, artifact reviews and retained reserves. At that checkpoint the user cap was 100 GB total; the user subsequently removed the aggregate download and test-disk caps. Physical host headroom is still monitored. Existing user services, agent, panel Docker and database were not changed.
+
+## December 30 concurrent Steam acceptance interruption
+
+Black Mesa and ARK: Survival Evolved completed official depot installation.
+Black Mesa loaded dm_crossfire on the assigned game port, but its A2S probe must
+target the actual container interface rather than loopback; the corrected probe
+still requires a real retry. ARK had not completed world/save/restart acceptance.
+The fresh CS2 retry was interrupted during download after an earlier Steam job
+failed verification. None of these candidates is published or accepted.
+
+The shared Docker engine reported read I/O errors and a containerd metadata
+panic. Its data VHDX is physically on Windows C:, which briefly had about 1 GB
+free despite ample D: and virtual ext4 capacity. This identifies a storage
+incident; it does not prove that game files or user databases are corrupt.
+Own test processes were stopped. A standard shared-engine restart was rejected
+by automatic approval review because explicit authorization for that shared
+restart was missing; no restart, database repair, metadata deletion or global
+Docker cleanup was attempted. Preserve existing volumes and obtain approval
+before recovering the shared engine. Then remove only verified task caches,
+check both physical host volumes and resume one large acceptance at a time.
+Moving Docker's disk image to D: is a separate operator decision.
+
+## December 30 approved Docker recovery
+
+The operator authorized a shared Docker Desktop restart with volumes preserved.
+Restarting Desktop and its distribution alone left the WSL kernel's failed loop
+device in place. A full Docker-only WSL shutdown followed by Desktop startup
+restored engine 29.2.1. The existing panel API, PostgreSQL and Redis report healthy;
+no panel images were rebuilt or updated. No filesystem repair, metadata deletion,
+volume reset or broad Docker cleanup was performed.
+
+The before/after volume audit confirms that only the three task-labelled download
+caches were removed. All other volumes were preserved. One unnamed stale list
+entry cannot be inspected and was left untouched. Physical C: remains the Docker
+storage drive; ample D: space does not substitute for C: headroom. New acceptance
+checks inspect physical host free space and run large games sequentially.
+
+Black Mesa passed the resumed real acceptance with the corrected container-interface
+A2S probe: dm_crossfire, the assigned UDP listener, player capacity, actual console
+acknowledgement, two clean normal exits and preserved owner data/configuration on
+restart. Its own test volume was removed after success. Publication remains pending
+the corresponding verified host releases. ARK and CS2 require their own completed
+real acceptance; Black Mesa results do not imply their success.
+
+## December 30 ARK control regression findings
+
+Real ARK acceptance exposed case-sensitive INI properties and repeated Unreal
+owner entries that a generic ConfigParser writer did not preserve. The dedicated
+ARK editor now preserves owner lines and repeated entries while emitting the
+reviewed managed keys with canonical casing. Its isolated regression covers
+case variants, repeated arrays, symlinks, invalid sections and private credentials.
+Readiness requires both A2S and authenticated private RCON rather than a buffered
+startup log. Normal stop requires an explicit World Saved response and stable save
+metadata before DoExit; an unacknowledged save must never trigger shutdown.
+
+The real server reached its world, advertised the expected capacity and answered
+authenticated control after the INI correction. It still exited with SIGSEGV / 139
+during normal shutdown, including with the save acknowledgement guard. It remains
+unaccepted and unpublished; neither a saved file nor a stopped container converts
+that result into a clean exit. CS2 also remains incomplete after the storage incident.
+Black Mesa's earlier real lifecycle pass must be rechecked against the final source
+before the batch publication gate is satisfied.
+
+Managed containers now set soft/hard RLIMIT_CORE to zero, verified in a real small
+container. WSL uses a host-owned piped crash collector that can still write reports
+despite this limit. Three exact reports belonging to these isolated ARK attempts
+were identified from executable, timestamp, PID and size, then removed individually.
+Other crash reports were preserved. Physical host monitoring interrupted the attempts
+when C: headroom dropped; no new candidate release was published.
+
+The operator subsequently instructed that Docker data remain in place. If physical
+space is insufficient, pause downloads and wait; do not relocate storage or apply
+broad cleanup. No actual panel image or running agent upgrade was performed.
+
+## Repeated Windows WHEA restart checkpoint
+
+Black Mesa's final-source attempt and a full panel test run were interrupted by a
+Windows bugcheck. Two unexpected shutdown records carry WHEA bugcheck 0x124,
+parameter 0x10 (device-driver error source). The exact failing component is not
+established. Healthy disk status does not rule out a hardware or driver fault.
+A temporary SetThreadExecutionState request prevents idle sleep while work runs;
+it does not prevent bugchecks or change the power plan or hardware safeguards.
+Heavy game acceptance is paused pending the operator's decision. Lightweight
+catalog and source checks can continue; an interrupted run is not a pass.
+
+ARK's experimental implementation and supplied artwork are preserved under the
+Egg repository's drafts directory, outside the active registry, schema recipes
+and compiled capabilities. Normal-stop exit 139 remains its concrete acceptance
+blocker. Black Mesa and CS2 remain unpublished candidates awaiting final lifecycle
+checks and matching host releases. Owned test volumes are preserved.
