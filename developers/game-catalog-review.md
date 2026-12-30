@@ -106,7 +106,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | garrys-mod | [Garrys Mod](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gmod/egg-garry-s-mod.json) | Pending implementation and native acceptance |
 | glowstone | [Glowstone](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/glowstone/egg-glowstone.json) | Pending implementation and native acceptance |
 | gomint | [GoMint](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/gomint/egg-go-mint.json) | Pending implementation and native acceptance |
-| grand-theft-auto-connected | [Grand Theft Auto Connected](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/gtac/egg-grand-theft-auto-connected.json) | Pending implementation and native acceptance |
+| grand-theft-auto-connected | [Grand Theft Auto Connected](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/gtac/egg-grand-theft-auto-connected.json) | Published; isolated native lifecycle accepted |
 | ground-branch | [Ground Branch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ground_branch/egg-ground-branch.json) | Pending implementation and native acceptance |
 | half-life-2-deathmatch | [Half-Life 2: Deathmatch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/half_life_2_deathmatch/egg-half--life2--deathmatch.json) | Published; isolated native lifecycle accepted |
 | hexxit | [Hexxit](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/hexxit/egg-hexxit.json) | Pending implementation and native acceptance |
@@ -133,7 +133,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | longvinter | [Longvinter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/longvinter/egg-longvinter.json) | Pending implementation and native acceptance |
 | magma | [Magma](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/magma/egg-magma.json) | Pending implementation and native acceptance |
 | midnight-ghost-hunt | [Midnight Ghost Hunt](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/midnight_ghost_hunt/egg-midnight-ghost-hunt.json) | Pending implementation and native acceptance |
-| mindustry | [Mindustry](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/mindustry/egg-mindustry.json) | Pending implementation and native acceptance |
+| mindustry | [Mindustry](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/mindustry/egg-mindustry.json) | Published; isolated native lifecycle accepted |
 | minetest | [Minetest](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minetest/egg-minetest.json) | Pending implementation and native acceptance |
 | modiverse | [Modiverse](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/modiverse/egg-modiverse.json) | Pending implementation and native acceptance |
 | modrinth-generic | [Modrinth Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/modrinth/egg-modrinth-generic.json) | Pending implementation and native acceptance |
@@ -266,3 +266,39 @@ Two-package installation, application UDP ping, normal stop and a fresh
 restart with retained data passed. German 1.2.41 includes its configuration
 guidance. Its exact-source CI and signed host release assets were verified
 before publication and moving the banner into the completed directory.
+
+## GTA Connected and Mindustry continuation
+
+GTA Connected 1.0.0 is published with panel v1.0.0-rc.18 and agent
+v0.5.0-rc.7. Native installation, a real HTTP resource-server response,
+allocated TCP/UDP, normal SIGINT stop and a fresh restart with retained
+owner resources passed. Supported game selection does not claim that
+multiplayer synchronization for every game was exercised.
+
+Mindustry 1.0.0 is published with panel v1.0.0-rc.19 and agent
+v0.5.0-rc.8. The 160.9 JAR and Java 21 image are pinned. Its supervisor
+waits for a fresh acknowledged world save before normal exit; the next
+process loads that world. A failed save keeps the process running for
+recovery. CLI attach timing was replaced in acceptance by the real agent
+Docker attach adapter. The Windows process-argument boundary was corrected
+by selecting only the current game's launcher modules. Transfer targets
+build derived runtime images locally instead of pulling private local tags.
+
+Mindustry validation includes all Go tests and vet, 50 Linux archive/config/
+supervisor boundary tests, 40 backend Egg suites / 259 tests, 32 shared
+contract tests, 30 Egg frontend tests, production builds, the exact German
+1.2.43 ZIP against both hosts, and 267 catalog tests with two existing skips.
+The real isolated lifecycle test verifies both listeners, version/status
+commands, normal saved-world shutdown and a fresh-process load. Exact-source
+host CI, the four signed panel update assets and sixteen agent release assets
+were verified before publishing the Egg and moving its banner.
+
+The current inventory contains 111 banner groups / 116 images: 26 completed,
+20 problematic and 65 queued. All 40 official catalog entries declare the
+first supporting panel version; the nine native archive recipes are identical
+between panel contracts and the agent. The local conservative download
+checkpoint is approximately 98.92 GB, including failed attempts, separate
+artifact reviews, early/interrupted-transfer reserves and a 10% margin.
+Limbo's small official ALPHA JAR has passed a preliminary Minecraft status
+and stop probe, but remains queued until full implementation and publication.
+No existing user panel Docker, agent, service or database was changed.

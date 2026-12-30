@@ -500,3 +500,51 @@ corrected and the failed download remains in the ledger.
 
 Official references: https://www.cs2d.com/download.php and
 https://www.cs2d.com/serverhosting.php.
+
+## GTA Connected
+
+Requires panel `1.0.0-rc.18` and `service.native-archive.gtac.v1`. The original
+native Linux 1.7.3 recipe verifies the exact vendor archive before extraction.
+Select one supported game, server name, slots and private/public listing.
+Allocated UDP gameplay and TCP resource HTTP share one assigned port number
+(normally 22000); vendor CLI overrides force the allocation. RCON is disabled.
+Owner resources, CVars, XML comments and unrelated rules remain preserved.
+Duplicate managed XML nodes, DTD/entity declarations, links and malformed or
+oversized XML are rejected without overwriting the source.
+
+Actual installation, both listeners, a real resource HTTP response, normal
+SIGINT stop and a fresh restart with persistent owner resources passed. This
+is not FiveM or alt:V. Client joins, each game's synchronization, custom scripts
+and public discovery require separate target-network/client acceptance.
+
+References: https://gtaconnected.com/downloads/ and
+https://wiki.gtaconnected.com/LinuxServer.
+
+## Mindustry
+
+Requires panel `1.0.0-rc.19` and `service.native-archive.mindustry.v1`. The
+original 160.9 headless recipe pins the official JAR and Java 21 environment.
+Allocated TCP and UDP share the assigned port, conventionally 6567. Configure
+name and 1–256 slots; commas and control characters are rejected in names.
+
+The first start hosts a default survival map. Normal stop and console `exit`
+first save `config/saves/tyravex.msav`, then wait for the application's save
+acknowledgement and a fresh regular world file. The next process loads this
+slot. A corrupt existing world is preserved for recovery rather than silently
+replaced. Autosave runs every 300 seconds. Save failure leaves the process
+running for recovery; explicit Kill, power loss and host failure bypass final
+save protection. Keep service backups.
+
+Valid unrelated settings records, maps, mods and player data persist. The
+launcher disables owner `startCommands`, reapplies allocation and sanitizes
+the settings fallback. Unknown/corrupt formats, links, duplicate keys and
+oversized/compression-bomb settings are rejected. The initial settings limit
+is 128 KiB. No Java object deserialization or remote installer scripts run.
+
+Isolated acceptance covers actual verified installation, both listeners,
+application version/status input, normal save-before-exit and a fresh saved-world
+restart. Client joins, public reachability and third-party mods remain separate
+acceptance. A headless dumb-terminal warning does not disable application input.
+
+References: https://github.com/Anuken/Mindustry/releases/tag/v160.9 and
+https://mindustrygame.github.io/wiki/servers/.
