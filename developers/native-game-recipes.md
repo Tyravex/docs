@@ -592,3 +592,24 @@ This first release supports stock Co-op campaign starts No Mercy and Blood
 Harvest. Other modes need paired map validation and actual protocol tests
 before becoming options in the same Egg. No proprietary binaries or copied
 third-party Egg code are included; retain vendor notices and artwork bytes.
+
+## Project Zomboid native server
+
+First hosts: panel **1.0.0-rc.35**, agent **0.5.0-rc.24**, capability
+`service.steamcmd.project-zomboid.v1`. Official anonymous App380870 is
+explicitly installed from the public Linux branch. The current payload
+contains ProjectZomboid64 ELF64 and Azul Java25.0.5.1; the reviewed recipe
+runs the vendor main class and classpath using the bundled JVM, with60%
+maximum heap and native memory headroom. It never uses the vendor8GiB
+heap default blindly. Keep the service's `/tmp` policy unchanged; SQLite
+extracts its native library into the private `data/native-tmp` directory.
+
+Bounded flat-INI writes manage DefaultPort/UDPPort, slots, listing and pause;
+UPnP and RCON are disabled. Non-following descriptor-based atomic writes
+retain other owner values and Lua sandbox files. WORLD_NAME is a bounded
+path component. ADMIN_PASSWORD has no shipped default, is encrypted by the
+panel, delivered through the existing protected environment path and only
+is reapplied to the game's admin account at startup. The actual current
+server explicitly reports the password update through this option. Warn
+owners that a console-side password change can be replaced at next start. Both gameplay UDP ports
+are identity-mapped. Existing console RBAC applies; quit must save normally.

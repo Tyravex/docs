@@ -829,3 +829,30 @@ read-only-console stock profile before publication. Do not silently add a
 framework or describe signal termination as a confirmed saved quit. Preserve
 original artwork and vendor notices. Candidate code and isolated evidence
 are retained outside published source; existing services were untouched.
+
+## Project Zomboid native source review
+
+Official anonymous Steam App380870 public build27379959 supplied7,240,773,647
+installed bytes, ELF64 ProjectZomboid64, vendor classpath/main class and
+Azul Java25.0.5.1. Actual startup reports42.23.0; older wiki labels must not
+override observed payload identity. The first probe exposed two integration
+issues: an explicit wildcard IP caused early termination, and SQLite could
+not map its extracted library from protected `/tmp`. The recipe leaves IP
+selection to the game and uses a private native-temp directory in the game
+volume. A partial database left by a failed probe is retained as failure
+evidence; clean new test data is required for accepted first-start results.
+
+The native application acknowledged players, saved the world and quit with
+raw exit0/noOOM. Real-manager acceptance must also verify both actual UDP
+listeners, SQLite quick_check, world artifacts, correction of edited ports,
+owner-file persistence across two starts, and fresh official installation.
+Stock asset warnings are vendor output, not proof of a failed deployment;
+do not hide new exceptions or count an echoed input as command execution.
+No proprietary server distribution, Wine or third-party Egg code is included.
+Source: [PZ dedicated server](https://pzwiki.net/wiki/Dedicated_server) and
+[startup parameters](https://pzwiki.net/wiki/Startup_parameters).
+
+
+## Accepted native release evidence
+
+Fresh official manager installation: **399.95s**, **2,786,988,387 measured network bytes**. Cache validation **228.47s** and final revalidation **182.07s**. Each run passed two actual native-console, SQLite/world, bound-UDP, allocation-correction, owner-persistence and saved-exit0/noOOM cycles. Final acceptance also rejects the delivered credential in logs or Docker command metadata. The vendor wrapper printed its argv, so the accepted recipe uses bundled Java directly. No authenticated player join, Steam discovery, A2S response or production load is claimed. Four actual Linux filesystem-boundary tests, backend4016, frontend1617, isolated database372, agent/vet/types/lint, catalog307 and German/docs checks pass. No SQL or existing-service restart.

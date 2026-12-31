@@ -807,3 +807,22 @@ assigns gameplay/query UDP; TCP-RCON/SourceTV remain unpublished. Native
 terminal commands use existing RBAC; quit is the normal stop. Owner files
 persist, but back them up before Steam validation/reinstallation which can
 restore vendor files. No third-party mods or player-limit override is implicit.
+
+## Project Zomboid
+
+Requires panelrc35 /agentrc24 and4GiB RAM /16GiB disk plus player, world and
+backup headroom. One original Egg uses the official stable public Linux
+server with bundled Java. Set your own ADMIN_PASSWORD (8–128 UTF-8 bytes)
+in the panel before installation. The current game applies it to the admin account at startup, including
+existing accounts. A console-side password change can be replaced at the
+next start; manage this credential through the panel. WORLD_NAME selects
+the saved-world identity, so changing it selects a different world. Back up
+data/Server, data/db and data/Saves together before version changes.
+
+The panel assigns both consecutive UDP ports, normally16261/16262. Editing
+the INI cannot replace the allocation; UPnP and RCON remain disabled. The
+PUBLIC setting controls the in-game list, not Steam integration. Verify
+public routing and authenticated game-client joins in your own deployment.
+Owner settings and Lua sandbox files persist; no Workshop mod installation
+is implicit. Native console supports players, save and quit. Normal stop
+waits120s for saved termination; avoid forced kill except for a stuck process.
