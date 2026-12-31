@@ -961,3 +961,17 @@ adapter or Egg was added; the original supplied banner is retained under
 distribution. Do not substitute unofficial mirrors or another game's code.
 
 Source: [upstream announcement](https://rage.mp/forums/topic/26561-long-term-eco-system-integration-pt-ii-final-outreach-cd/).
+
+## Nukkit: maintained source, temporarily inaccessible artifact
+
+CloudburstMC/Nukkit is maintained. Its official download page identifies
+build1254 (December8,2026), Bedrock1.26.70, Java17+ and NetherNet, replacing
+older RakNet assumptions. The pinned official Maven download currently
+returns HTTP403 both from Windows and an isolated native Linux container.
+No payload, adapter or Egg was added. Keep this as a temporary distribution
+block, not a claim that the project is abandoned. The original banner is
+retained under `problematyczne`. Revisit a reachable official immutable
+build or an authorized local artifact; do not substitute unofficial mirrors.
+
+Sources: [official downloads](https://dl.opencollab.dev/nukkit) and
+[maintained source](https://github.com/CloudburstMC/Nukkit).
