@@ -480,3 +480,25 @@ filename stem, never a path. A changed world name preserves the previous ZIP.
 Heap is 70% of container memory; a conservative minimum is 1 GiB RAM /2 GiB
 disk. The existing permission system controls console and files. No SQL change
 or live service restart is needed to add the compiled recipe.
+
+## No More Room in Hell (Classic)
+
+First hosts: panel **1.0.0-rc.30**, agent **0.5.0-rc.19**, capability
+`service.steamcmd.no-more-room-in-hell.v1`. The original adapter installs
+anonymous official Steam App 317670, uses native 32-bit srcds_linux and bundled
+Source libraries inside the amd64 Linux runtime. Preserve upstream notices.
+No Wine, proprietary binary redistribution or copied community Egg code.
+
+One Egg covers 34 reviewed objective/survival stock maps through STARTUP_MAP.
+MAX_PLAYERS is bounded to 1–8; arbitrary map paths and launcher text fail.
+The panel owns one gameplay/query UDP allocation. Strict native port binding
+is retained; TCP RCON, SourceTV and fixed LAN-discovery/client sockets are not
+published. LAN_ONLY=1 is the conservative default; public operation is explicit
+and may require owner Steam identity, external routing and client verification.
+
+Use the application terminal. Normal stop sends fixed quit, waits without
+forced kill and is accepted only with raw exit zero and no OOM. Socket creation
+precedes completed initialization, so the tested ready contract uses the later
+Workshop marker and a bounded real A2S identity/map/slots probe. Console output
+must acknowledge commands, not merely echo typed input. Owner files persist
+through the second fresh start. No SQL change or live service restart is needed.

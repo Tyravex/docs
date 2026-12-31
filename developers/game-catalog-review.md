@@ -663,3 +663,22 @@ configuration permissions, retained owner settings, nonempty CRC-valid ZIP
 worlds and saved shutdown receipts from each current start. No user secret,
 real client join, public discovery or multiplayer load is included. Only owned
 test data is removed after signed host releases and the individual Egg tag.
+
+## No More Room in Hell readiness review
+
+Official App 317670 metadata reported 3,313,646,912 download bytes and
+6,075,846,986 installed bytes. The native ELF32 server loads its supplied Source
+libraries; no Windows compatibility layer is used. At review A2S identified
+NMRiH: Classic 1.1.5.0. Keep game versions separate from Egg 1.0.0.
+
+The initial real manager test installed successfully but queried too early
+after the Network socket marker. That timeout was not accepted as readiness.
+The later Workshop initialization marker plus bounded A2S polling passed two
+start/query/console/quit cycles on an owned disposable world in 58.30 seconds.
+Both quits had actual exit zero/no OOM and owner files survived. The original
+non-TTY CLI inspection probe did not process quit and was rejected; the manager
+uses the reviewed terminal. Fresh real manager installation subsequently passed in 175.01 seconds with two complete cycles and 4,274,541,227 measured received bytes. This includes transport overhead; do not equate it with depot metadata.
+
+The isolated tests cover the selected stock map, no real players or account
+secrets. Public listing, NAT routing, authenticated online joins and load are
+separate deployment checks. Only owned test data is removed after publication.

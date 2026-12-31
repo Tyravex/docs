@@ -725,3 +725,20 @@ The application console supports players, save and stop without a host shell.
 Normal stop must confirm the world was saved; inspect logs if the outcome is
 unconfirmed. Three banner images are artwork choices of the same Egg. Public
 routing, real player joins and production load need separate deployment checks.
+
+## No More Room in Hell
+
+Choose the Classic Egg on a node advertising its native Steam capability
+(panel rc.30 /agent rc.19). Allocate at least 1 GiB RAM and 8 GiB disk; custom
+maps and concurrent players may require more. Installation remains stopped.
+
+Choose a reviewed STARTUP_MAP: nmo_ maps use objective mode, nms_ maps survival.
+Both are choices of one Egg. MAX_PLAYERS accepts 1–8. LAN_ONLY=1 is local mode;
+choose 0 explicitly for online operation and configure your own Steam server
+identity if required. The panel allocates game/query UDP. TCP RCON, SourceTV,
+fixed LAN discovery and client sockets are not exposed by this recipe.
+
+Use nmrih/cfg/server.cfg for ordinary settings and keep custom maps under
+nmrih/maps. Existing service permissions control access to files and application
+console. Console input is not a host shell. Stop sends quit and waits for clean
+exit. Internet joins, routing and discovery must be validated on the deployment.
