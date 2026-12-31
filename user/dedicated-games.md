@@ -860,3 +860,16 @@ resource and SQLite data persist. Use Tyravex logs/history: native plaintext
 logs are disabled to avoid vendor password output. Back up the full service
 before changing resources. Verify a licensed GTA client join, public routing
 and production resource limits in your own deployment.
+
+## Clone Hero standalone server
+
+Use panel RC.38 /agent RC.27 and the dedicated server-only Egg. It requires
+one UDP port, 512 MiB RAM and 512 MiB disk plus headroom. Up to four players
+and four spectators share one lobby. No client, songs, audio or charts are
+installed; every player supplies their own lawful local content and matching
+client. The first player is host and may configure a password in game;
+this initial profile starts without a panel join password. The console is
+output-only. Stop ends the temporary lobby using SIGINT (exit130), while
+private settings.ini and other owner files persist. Redis and UDP-event
+integrations are disabled. Verify client joins and public routing in your
+own deployment; isolated acceptance does not claim gameplay load coverage.

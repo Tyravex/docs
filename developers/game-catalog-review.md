@@ -900,3 +900,26 @@ ASE listing, arbitrary resources or production player-load claim is implied.
 
 Sources: [official downloads](https://linux.multitheftauto.com/) and
 [native server guide](https://wiki.multitheftauto.com/wiki/Installing_and_Running_MTASA_Server_on_GNU_Linux).
+
+## Clone Hero review; deferred older-runtime packages
+
+The official Clone Hero standalone server v1.1.0.6169 runs natively at
+512 MiB without a client or song files. Actual tests must verify the UDP
+listener, private owner INI, disabled integrations, corrected assigned
+port and two signal-stop cycles without OOM. `--defaults` is unsuitable
+for authoritative allocation and is excluded. No playback test is needed.
+
+Two subsequent candidates remain deferred, with no published Egg or host
+adapter. CryoFall1.33.1.27 targets .NET6; an isolated .NET10 attempt failed
+its internal compiler detection and returned exit0 without a running world.
+A fixed compiler-entrypoint shim did not resolve the vendor runtime path.
+Luna Multiplayer0.29.2 explicitly rejects .NET10 and requires .NET6; its
+self-contained Linux release also bundles .NET6.0.36. The process waiting
+for a key is not readiness. Do not remove vendor guards or treat an EOL
+runtime as a supported default. Revisit with a maintained upstream runtime
+or a separately reviewed source build. Only owned test resources were
+removed; original banners are retained under `problematyczne`.
+
+Sources: [CryoFall setup](https://wiki.atomictorch.com/CryoFall/Server/Setup),
+[LMP release](https://github.com/LunaMultiplayer/LunaMultiplayer/releases/tag/0.29.2),
+and [Clone Hero guide](https://wiki.clonehero.net/books/guides-and-tutorials/page/online-multiplayer).

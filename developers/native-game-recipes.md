@@ -650,3 +650,17 @@ bounded output relay masks known credentials across chunk boundaries, with
 no delayed tail on ordinary lines. Disable native plaintext log files and
 set the child umask077 to protect its own configuration rewrites. Fixed
 shutdown requests close SQLite normally; do not silently kill on timeout.
+
+## Clone Hero standalone-server adapter
+
+Panel RC.38 /agent RC.27 introduces the original native Linux
+`service.native-archive.clone-hero.v1` adapter. Pin the official standalone
+v1.1.0.6169 archive by exact length/digest; do not install the game client
+or any songs, audio or charts. Only the Linux x64 server is executable.
+One identity UDP socket and one lobby are authoritative. Avoid vendor
+`--defaults`, which ignores explicit bind/port. Preserve private owner INI
+values while managing player/spectator limits and disabling Redis/UDP-event
+integrations. Reuse descriptor-safe bounded atomic file writes and private
+bundle extraction. The vendor does not implement operator stdin; do not
+advertise a console-command capability. SIGINT exit130 ends the ephemeral
+lobby, not a save-world command. Client joining remains a deployment check.
