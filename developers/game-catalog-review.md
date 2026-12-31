@@ -948,3 +948,16 @@ signalling, assigned media port, world persistence, private identity and
 normal stops without claiming game-client joining. The LGPL notice remains
 and acceptance is an explicit owner setting, false by default.
 [Official release](https://github.com/PowerNukkitX/PowerNukkitX/releases/tag/3.0.8).
+
+## RAGE:MP: discontinued upstream distribution
+
+Do not publish a new automated RAGE:MP Egg using old CDN instructions.
+The upstream team's announcement discontinued new community servers and
+public toolkit access and declared end-of-support on August31,2026.
+The current review is after that date. Historical wiki commands do not
+establish that a new public installation is supported. No game payload,
+adapter or Egg was added; the original supplied banner is retained under
+`problematyczne`. Revisit only if the upstream officially reopens supported
+distribution. Do not substitute unofficial mirrors or another game's code.
+
+Source: [upstream announcement](https://rage.mp/forums/topic/26561-long-term-eco-system-integration-pt-ii-final-outreach-cd/).
