@@ -613,3 +613,23 @@ containers are healthy; an exact retained-resource comparison confirmed that
 all other containers and all retained volumes remained unchanged. This
 observation supersedes the earlier snapshot that the live panel stayed rc.22.
 It does not attribute the manual request to a particular person.
+
+## Rust Standard / Auto Wipe acceptance
+
+The single Rust Egg has Standard and explicit Auto Wipe profiles. Actual
+isolated acceptance installed App 258550, started twice, queried the private
+WebRCON control, corrected an edited server port, retained owner data and
+confirmed nonempty world saves over both stops without OOM. Rust's saved quit
+may report a raw child exit 137; acceptance requires explicit current-start
+save/quit/zero-OOM receipt instead of treating arbitrary 137 as success.
+
+The real map wipe created and verified a complete safety backup before map
+removal. Blueprint and owner markers survived. Separate tests cover both
+scopes, restore from backup, missing consent, invalid paths, symlinks, backup
+budget, stale/failed shutdown and no automatic restart after wipe failure.
+This does not claim public player-join, staging or production map-load testing.
+
+The supplied rust-autowipe banner belongs only to the Auto Wipe profile;
+Standard retains its category fallback. No third-party Egg implementation is
+copied. Staging, Factorio mod-update and Purpur crossplay presets remain plans
+until separately accepted. Live panel containers are not upgraded by this work.

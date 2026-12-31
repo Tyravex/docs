@@ -390,14 +390,47 @@ select a compatible configuration or optional automation policy within it.
 Do not duplicate the Egg solely for artwork or a scheduled action. Numbered
 banners remain selectable artwork variants.
 
-Planned grouping: Rust Standard / Auto Wipe can share one base recipe, with
+Rust Standard / Auto Wipe now share one base recipe (see below), with
 map and blueprint wipes as independent, explicitly confirmed policies. A
 Staging channel requires separate branch/lifecycle acceptance and should use
 a different service from production. Factorio mod-update automation and a
 Purpur Geyser/Floodgate preset likewise require their own dependency, port and
 authentication acceptance before becoming available. These are grouping
-guidelines, not claims that those optional profiles are implemented.
+guidelines; only the separately documented Rust Standard / Auto Wipe profiles are implemented.
 
 Keep distinct engines such as Vanilla, Paper, Forge, Fabric, Quilt and Folia,
 and distinct KSP DMP/LMP implementations, identifiable as separate recipes.
 Visual categories may group them without hiding compatibility differences.
+
+## Rust profiles and destructive schedule boundary
+
+Rust Egg 1.0.0 requires panel **1.0.0-rc.27** and agent **0.5.0-rc.16** with
+`service.steamcmd.rust.v1`. The compiled App 258550 public Linux amd64 recipe
+owns Standard and Auto Wipe profiles; no remote script or arbitrary command
+can extend it. Profile selection never creates or enables a schedule. The
+Auto Wipe artwork is profile-specific. Staging remains unavailable pending
+independent branch/lifecycle acceptance.
+
+The recipe reserves two UDP ports and identity-maps the allocated game/query
+pair. WebRCON is restricted to container loopback TCP 28017. A random 0600
+credential outside the editable project is expanded only in the child process
+inside the container; child output is redacted. Rust requires a private argv
+password, so this is not secrecy from privileged host administrators. Rust+
+companion networking is disabled. User server.cfg cannot change managed ports.
+
+`rust.console` uses a fixed local WebSocket and bounded, correlated responses.
+Normal stop requires a current-start saved-world marker, quit marker, matching
+launcher exit receipt and zero cgroup/Docker OOM evidence. Raw exit 137 is not
+normalized; it is accepted only with this complete saved-quit evidence.
+
+`rust.wipe` requires the agent-owned Auto Wipe profile, stopped runtime,
+explicit scope and consent. The fixed scopes are map and map-and-blueprints.
+Before removing only reviewed top-level file families, the helper creates and
+verifies a complete project backup, rechecks selected content hashes and
+quarantines those files. Symlinks and incomplete backups block execution.
+The schedule worker persists phases, never replays uncertain destructive
+effects and never resumes after failure. Required grants include schedules,
+file write/secret access, backup view/create and stop; resume also needs start.
+
+The SQL migration only extends the schedule action check. It creates no rule
+and enables no automation. See the [complete Rust contract](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/rust).

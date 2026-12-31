@@ -671,3 +671,23 @@ tuning for Folia's intended player distribution.
 
 See [Folia administration](https://docs.papermc.io/folia/) and
 [upstream limits](https://docs.papermc.io/folia/faq/).
+
+## Rust: Standard and Auto Wipe
+
+Enable Rust Egg 1.0.0 on panel **1.0.0-rc.27** with agent **0.5.0-rc.16**.
+Use at least 12 GiB RAM and 25 GiB disk; larger worlds and backup retention
+need more space. The administrator assigns a consecutive game/query UDP pair.
+WebRCON remains private and Rust+ companion networking is disabled.
+
+Choose Standard or Auto Wipe before first installation. Both use the same
+server and persistent data. Auto Wipe selection does not delete anything.
+After installation, create an explicit schedule for map only or map plus
+blueprints. Review and confirm the scope. Each run stops the server and makes
+a fresh verified project backup before removing only the selected saves.
+Configuration, administrators, bans, Rust+ identity and unrelated files remain.
+
+Resume after success is optional. Failed or uncertain wipes leave the server
+stopped for review, with the safety backup available. Ensure backup slots and
+storage capacity remain available. Disable the schedule to stop future runs;
+selecting a profile does not override these controls. Staging is not offered
+in this release. See [Rust installation and limits](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/rust).
