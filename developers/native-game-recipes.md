@@ -225,7 +225,8 @@ not a fabricated feature of this initial Egg.
 ### Large Steam depots and ARK private control
 
 New CS2 and Black Mesa recipes are original native Linux
-candidates for panel 1.0.0-rc.22 and agent 0.5.0-rc.11. Their remote manifests
+unpublished candidates without a supported host release yet. NanoLimbo alone
+uses panel 1.0.0-rc.22 and agent 0.5.0-rc.11. Their remote manifests
 cannot select a shell, another application, additional ports or execution time.
 `installTimeoutSeconds` belongs only to compiled reviewed metadata: 30 minutes
 by default, bounded to two hours for the reviewed large-depot recipes. Agent
@@ -253,10 +254,50 @@ joins. Large download caches are task-owned test resources, not service backups.
 
 ## Host crash collectors during isolated acceptance
 
-Managed container resources include `--ulimit core=0:0` to prevent standard kernel
+An unpublished managed-container hardening candidate adds `--ulimit core=0:0`
+to prevent standard kernel
 core files from exposing process secrets or exhausting a service volume. A host
 piped collector, including WSL's crash reporter, can ignore RLIMIT_CORE and write
 outside Docker's data VHDX. Isolated game tests must therefore monitor physical
 host/temp storage as well as virtual volume capacity. Never change the shared
 host's core pattern or delete unrelated reports as test cleanup. Identify exact
 task-owned reports before removing them and retain nonsensitive failure metadata.
+
+## NanoLimbo standalone lobby
+
+NanoLimbo has its own reviewed recipe and capability, separate from LOOHP Limbo,
+Vanilla/Paper survival engines and proxies. The official 1.14.0 JAR is pinned by
+URL, 5,447,859-byte length, SHA-256 and Java main class. Entry count and unpacked
+size are bounded; downloaded installer code is never executed. The existing
+reviewed Java 21 image is reused.
+
+The original adapter preserves ordinary block-style owner YAML while reapplying
+bind address, allocated TCP port, slots and JSON-quoted MOTD. Duplicate, quoted,
+merged or ambiguous root/ping mappings, invalid UTF-8/control separators and
+unsafe file types fail without replacing the original. The shared bounded atomic
+writer rejects links/FIFOs and writes mode 0600. The supported YAML subset is
+intentional; it does not evaluate arbitrary tags or anchors.
+
+Actual acceptance of the exact publication source used 256 MiB RAM, one quarter
+CPU and cached images. It covered real manager installation, Minecraft status
+and ping, application console acknowledgement, two exit-0/no-OOM normal stops,
+fresh-start owner-data persistence and correction of an edited port. It is not
+a load or player-join benchmark. The service is left stopped after installation;
+proxy identity forwarding and public-client acceptance remain operator tasks.
+
+The matching host versions are panel 1.0.0-rc.22 and agent 0.5.0-rc.11. Their
+signed-release and catalog CI gates passed before the Egg was made installable. German
+Language Pack 1.2.46 carries the matching guidance; language, Egg and provider
+versions remain independent. Existing running services and Docker panel images
+are not upgraded by this source release.
+
+### Panel release dependency gate
+
+The rc.22 publication gate also identified two newly updated `ws` advisories.
+The direct backend requirement and vulnerable 8.x transitive resolutions now
+use 8.23.4. The production audit reports no known vulnerabilities, existing
+WebSocket/agent/console regressions pass 48 tests, and complete panel CI passed.
+This source release does not silently restart an existing deployment.
+
+- [GHSA-8862-65x6-997w](https://github.com/advisories/GHSA-8862-65x6-997w)
+- [GHSA-25qv-j4h4-x525](https://github.com/advisories/GHSA-25qv-j4h4-x525)

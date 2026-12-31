@@ -2,7 +2,7 @@
 title: "Game catalog review"
 lang: en
 version: development
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Game catalog review
@@ -26,6 +26,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 
 | Banner group | Technical reference name | Tyravex review state |
 | --- | --- | --- |
+| nanolimbo | [NanoLimbo](https://github.com/Nan1t/NanoLimbo/releases/tag/v1.14.0) | Published as Egg 1.0.0 after exact-source install/status/console/clean-stop/restart acceptance and matching signed host releases |
 | 7-days-to-die | [7 Days To Die](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/7_days_to_die/egg-7-days-to-die.json) | Existing published Egg; provider/account acceptance remains separate |
 | Abiotic Factor | [Abiotic Factor](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/abiotic_factor/egg-abiotic-factor.json) | Excluded from this scope: requires a Windows runtime |
 | Aloft | [Aloft](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/aloft/egg-aloft.json) | Excluded from this scope: requires a Windows runtime |
@@ -424,7 +425,7 @@ that result into a clean exit. CS2 also remains incomplete after the storage inc
 Black Mesa's earlier real lifecycle pass must be rechecked against the final source
 before the batch publication gate is satisfied.
 
-Managed containers now set soft/hard RLIMIT_CORE to zero, verified in a real small
+An unpublished hardening candidate sets soft/hard RLIMIT_CORE to zero, verified in a real small
 container. WSL uses a host-owned piped crash collector that can still write reports
 despite this limit. Three exact reports belonging to these isolated ARK attempts
 were identified from executable, timestamp, PID and size, then removed individually.
@@ -451,3 +452,25 @@ Egg repository's drafts directory, outside the active registry, schema recipes
 and compiled capabilities. Normal-stop exit 139 remains its concrete acceptance
 blocker. Black Mesa and CS2 remain unpublished candidates awaiting final lifecycle
 checks and matching host releases. Owned test volumes are preserved.
+
+## December 31 lightweight publication checkpoint
+
+NanoLimbo 1.0.0 is published with its original supplied banner after real, bounded
+manager installation/lifecycle acceptance and exact-commit catalog CI. It uses
+panel 1.0.0-rc.22 and agent 0.5.0-rc.11; both signed releases passed full source
+and package gates. German Language Pack 1.2.46 carries the matching guidance.
+The running Docker panel, agent and customer services were not upgraded.
+
+Paper and Purpur each receive a separate artwork-only Egg 1.0.1 release, with
+unchanged installer/runtime/network contracts, first-support panel rc.8 and the
+existing 20-icon galleries. Their supplied banners are copied unchanged and
+checked by PNG signature and SHA-256. Each exact commit passed catalog CI before
+its individual tag. These changes do not claim new game-runtime acceptance.
+
+The local inventory now records 154 banner groups / 161 images: 32 ready,
+17 concretely blocked and 105 pending. Numbered variants remain grouped. Newly
+supplied names are queued rather than automatically advertised as supported.
+Large acceptance stays paused after the unresolved Windows WHEA failures and
+near-minimum physical C: headroom. The task does not relocate shared Docker data,
+run hardware stress tests or clear unrelated resources. Only the two successful,
+labeled NanoLimbo test volumes were removed after publication.
