@@ -126,7 +126,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | ksp-lmp | [KSP - LMP](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ksp/LMP/egg-k-s-p--l-m-p.json) | Pending implementation and native acceptance |
 | lac-online-public-server | [LAC-Online Public Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/losangelescrimes/egg-l-a-c--online-public-server.json) | Pending implementation and native acceptance |
 | Los Angeles Crimes Online | No current matching reference | Pending implementation and native acceptance |
-| left-4-dead-2 | [Left 4 Dead 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead_2/egg-left4dead_2.json) | Pending implementation and native acceptance |
+| left-4-dead-2 | [Left 4 Dead 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead_2/egg-left4dead_2.json) | Published: original L4D2 Egg1.0.0, panelrc33 /agentrc22; fresh and three-mode A2S/console/clean-quit tests and signed hosts passed |
 | left-4-dead | [Left 4 Dead](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/left4dead/egg-left4dead.json) | Pending implementation and native acceptance |
 | -limbo | [Limbo](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/limbo/egg-limbo.json) | Published; isolated native lifecycle accepted |
 | levilamina | [LeviLamina](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/LeviLamina/egg-levi-lamina.json) | Pending implementation and native acceptance |
@@ -785,3 +785,20 @@ files. All stops exited zero without OOM. Final tests and the production
 recipe use no cheats or VScript. Public clients/listing/lobbies and load are
 separate deployment checks. Backend4012, frontend1617, database372,
 agent unit/vet, types, lint, catalog303, German and documentation checks passed.
+
+## Left 4 Dead native source review
+
+Official App222840 public build26742533 includes ELF32 srcds_linux, engine.so,
+server.so, and stock l4d_hospital01_apartment/l4d_farm01_hilltop BSP files.
+Anonymous explicit Linux app_update completed. Both ordinary campaign and
+distinct l4d_vs_* maps exist, so the first release deliberately exposes only
+reviewed Co-op maps. Additional mode/map contracts require separate tests.
+No Wine, account secrets, arbitrary launcher scripts or modified server
+distribution are used. Release acceptance uses an owned Docker volume on D,
+parsed real A2S, acknowledged terminal commands, retained owner files and
+raw exit0/noOOM after normal quit. Public joins/lobbies/load are separate.
+
+
+## Accepted native release evidence
+
+Fresh manager installation: **189.54s**, **7,833,869,127 measured network bytes**. Additional official-depot revalidation: **57.50s**. Both runs passed two actual A2S Co-op/map/four-slot checks, acknowledged console commands, owner-file persistence and raw exit0/noOOM after quit. The legacy engine reports its mode in the game description rather than EDF keywords. No cheats or VScript are used. Failed diagnostic assertions remain local evidence, excluded from accepted runs. Public client joins/lobbies/load require separate checks. Backend4014,frontend1617,isolatedDB372,Go/vet/types/lint,catalog305,German/docs passed. No SQL or existing-service restart.

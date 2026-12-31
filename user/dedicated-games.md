@@ -793,3 +793,17 @@ before Steam validation/reinstallation which can restore vendor files.
 Windows files used by Steam's download-platform workaround are never run;
 the actual server is verified Linux ELF. No Wine, account secrets or copied
 third-party Egg code are included.
+
+## Left 4 Dead
+
+Requires panelrc34 /agentrc23 and at least1GiB RAM /16GiB disk plus content
+and player headroom. One original Egg currently offers stock Co-op with No
+Mercy or Blood Harvest opening maps. Other modes will be options in this same
+Egg only after their compatible maps and runtime behavior are accepted.
+
+LAN_ONLY=1 is local mode. Choose0 deliberately for Internet use and verify
+routing, Steam lobbies and authenticated client joins separately. The panel
+assigns gameplay/query UDP; TCP-RCON/SourceTV remain unpublished. Native
+terminal commands use existing RBAC; quit is the normal stop. Owner files
+persist, but back them up before Steam validation/reinstallation which can
+restore vendor files. No third-party mods or player-limit override is implicit.

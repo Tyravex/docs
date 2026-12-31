@@ -576,3 +576,19 @@ and raw clean quit/no OOM. No cheats/VScript are used by the final acceptance
 or production recipe. Earlier hidden-cvar/VScript diagnostic assumptions and
 failed attempts remain in local evidence; they are not counted as successful
 mode acceptance. Original source ELF32/build26770943 metadata is recorded.
+
+## Left 4 Dead native Co-op server
+
+First hosts: panel **1.0.0-rc.34**, agent **0.5.0-rc.23**, capability
+`service.steamcmd.left-4-dead.v1`. Official anonymous App222840 exposes a
+working Linux distribution. Explicit platform selection and ELF validation
+are mandatory. Unlike L4D2 it needs no Windows download pass. The original
+compiled recipe runs srcds_linux with supplied bin/left4dead/bin libraries,
+TTY and fixed quit with60s timeout. It exposes one authoritative UDP port;
+strict binding prevents fallback. SourceTV, TCP-RCON and fixed LAN/client
+sockets stay unpublished. LAN_ONLY=1 is the default.
+
+This first release supports stock Co-op campaign starts No Mercy and Blood
+Harvest. Other modes need paired map validation and actual protocol tests
+before becoming options in the same Egg. No proprietary binaries or copied
+third-party Egg code are included; retain vendor notices and artwork bytes.
