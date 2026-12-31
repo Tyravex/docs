@@ -993,3 +993,7 @@ live file edits with the configuration loaded by the current process.
 ## Operation: Harsh Doorstop review
 
 Official dedicated App950900 public build26092802 provides native ELF64,7,006,653,395 installed bytes. Stock A2S confirms name,Test Map (AAS),Harsh Doorstop and8 slots. Default Steam transport does not expose a direct gameplay UDP socket before a client joins; do not claim otherwise from engine logs. A separate LAN experiment opened the game socket but disabled A2S and is excluded. Unreal rebuilds argv and automatically quotes a name with spaces; literal added quotes doubled them. Keep strict name validation and the actually verified argv form. SIGTERM exits143 after world/network cleanup and Game engine shut down, with no OOM or forced kill. Client joins/public listing remain deployment checks. [Official game](https://store.steampowered.com/app/736590/Operation_Harsh_Doorstop/).
+
+## OpenRA playtest-20261026 review
+
+The official source needs .NET10; using the older stable source would require a separately reviewed runtime. All three native headless variants answered actual protocol7 handshakes with matching mod/version, without original game-content installation, and survived two SIGINT130 cycles without OOM. The first SDK probe mistakenly inherited the SteamCMD entrypoint and lacked the required support directory; both were corrected before acceptance. Public listings and authenticated game-client matches remain deployment tests. [Official prerelease](https://github.com/OpenRA/OpenRA/releases/tag/playtest-20261026).
