@@ -502,3 +502,23 @@ precedes completed initialization, so the tested ready contract uses the later
 Workshop marker and a bounded real A2S identity/map/slots probe. Console output
 must acknowledge commands, not merely echo typed input. Owner files persist
 through the second fresh start. No SQL change or live service restart is needed.
+
+## Quake Live native allocation
+
+First hosts: panel **1.0.0-rc.31**, agent **0.5.0-rc.20**, capability
+`service.steamcmd.quake-live.v1`. Anonymous official Steam App 349090 provides
+qzeroded.x64 and linux64/libsteam_api.so. One original Egg chooses FFA, Duel,
+Clan Arena or TDM and a reviewed startup arena; do not duplicate the runtime
+for each game type. No minqlx/Redis installation is implicit.
+
+The upstream server.cfg overrides argv, so the trusted bounded adapter reconciles
+strict binding, authoritative UDP, slot/mode/startup choices and disabled ZMQ
+listeners on every start. Preserve ordinary owner cvars/passwords. Accept only
+single-line set/seta assignments; executable/ambiguous syntax fails unchanged.
+Use the shared non-following, 128 KiB atomic file boundary (0600), not path-based
+blind writes. Native UDP is identity-mapped; ZMQ TCP is not published.
+
+LAN mode is the default. Internet mode and real public client joins require
+separate deployment checks. The application terminal runs only game commands;
+normal stop sends fixed quit, requires actual clean exit and does not force kill.
+Preserve vendor license notices and original artwork bytes.

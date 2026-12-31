@@ -682,3 +682,34 @@ uses the reviewed terminal. Fresh real manager installation subsequently passed 
 The isolated tests cover the selected stock map, no real players or account
 secrets. Public listing, NAT routing, authenticated online joins and load are
 separate deployment checks. Only owned test data is removed after publication.
+
+## Quake Live protocol review
+
+Official anonymous Steam App 349090 contains both native x86/x64 launchers.
+The reviewed x64 SHA-256 is
+`6fd0e87811facfd81ea34e10e2f6c486e7d4951dcab3cb2fa7f48dcb164c7b2e`.
+The source of configuration semantics is the vendor server_readme.txt and
+baseq3/server.cfg, retained with upstream notices. No community Egg code is copied.
+
+The installed public depots reported 1,078,681,421 bytes. Query acceptance uses
+Steam A2S, not legacy Quake getstatus: the latter timed out on the reviewed server.
+A2S identifies campgrounds/baseq3 and the game-type label Free For All rather
+than the product name. Assert the real map, slots and mode, then acknowledged
+application-console output and clean raw quit/no OOM on both cycles. Do not
+accept an arbitrary running process or typed echo as proof of the game working.
+
+The second start must retain owner files and correct an owner-edited port and
+ZMQ switch back to the compiled allocation policy. Only owned disposable data
+is used and removed after publication. Public listing/joins/load remain separate.
+
+## Accepted release evidence
+
+A fresh real-manager installation and two A2S/console/quit cycles passed in
+85.60 seconds (1,591,102,016 measured network bytes). Additional owned-volume
+mode runs passed: Duel 29.18s, Clan Arena 30.32s, TDM 31.58s, each with two
+parsed mode/map/slots replies and two actual exit-zero/no-OOM quits. Together
+these four runs cover eight clean starts and stops. Owner settings persist
+and the second start corrects an edited port/ZMQ switch. Linux file-boundary
+tests, backend4008, frontend1617, isolated database372, agent unit/vet, types,
+lint, catalog and German/documentation checks passed. No public client join,
+matchmaking/listing or production load is claimed.

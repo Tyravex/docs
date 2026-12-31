@@ -742,3 +742,21 @@ Use nmrih/cfg/server.cfg for ordinary settings and keep custom maps under
 nmrih/maps. Existing service permissions control access to files and application
 console. Console input is not a host shell. Stop sends quit and waits for clean
 exit. Internet joins, routing and discovery must be validated on the deployment.
+
+## Quake Live
+
+Use panel rc.31 /agent rc.20 with the native Quake Live capability. Start with
+at least 512 MiB RAM and 2 GiB disk; Workshop content and production players
+need additional resources. Installation remains stopped. One Egg provides
+reviewed FFA, Duel, Clan Arena and TDM startup choices, not duplicate services.
+
+SERVER_TYPE=1 is LAN mode; select 2 explicitly for Internet use and verify public
+routing and real client joins yourself. The panel assigns gameplay/query UDP.
+ZMQ RCON/stats TCP stay disabled and unpublished. Use the service console with
+its existing permission checks. Stop sends quit and waits for clean exit.
+
+Ordinary cvars live in baseq3/server.cfg. Managed network/mode/startup fields are
+reconciled at each start, while hostname/password and other safe owner settings
+survive. Executable config chains/exec/aliases are rejected without overwriting
+the file. Keep advanced gameplay in native factory/map-pool files. Back up
+owner files before installation updates and preserve upstream notices.
