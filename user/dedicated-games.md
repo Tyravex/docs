@@ -2,7 +2,7 @@
 title: "Dedicated game servers"
 lang: en
 version: development
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Dedicated game servers
