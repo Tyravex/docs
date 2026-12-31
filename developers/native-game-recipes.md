@@ -725,3 +725,7 @@ Managed interactive containers now use the existing local Docker SDK for creatio
 ## MCGalaxy SQLite standalone adapter
 
 Panel RC.45 /agent RC.34 adds official MCGalaxy1.9.5.5 rebuilt for .NET10 with upstream SQLite-only projects and an empty offline restore feed. Compilers, old MySQL binaries and old .NET runtimes stay outside service images. Managed TCP25565, strict safe map names, mandatory official HTTPS ClassiCube identity verification (also in LAN), optional whitelist and disabled self-update/restart prevent bypassing the reviewed contract. A private umask covers upstream property replacements. Existing main maps undergo bounded native gzip/section validation before launch so corruption cannot trigger silent regeneration. Corresponding sources and original licenses are retained.
+
+## Just Cause 3 Multiplayer stdin and Steam adapter
+
+Panel RC.46 /agent RC.35 adds anonymous public Linux Steam app619960 with native ELF64 and SDK64-first library lookup. One Egg exposes game UDP4200, query UDP4201 and client-package TCP4203 (offsets0,1,3). Strict atomic private config preserves owner settings, disables vendor local-logo upload and keeps optional joining credentials out of argv and logs. A shared cancellable stdin supervisor canonicalizes exit to native quit and closes child input only after the reviewed stop command; this fixes the native console-thread shutdown without implicit Kill. Java and BeamMP defaults retain their existing signal contract. Failures propagate their real child exit status.
