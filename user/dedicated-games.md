@@ -923,3 +923,9 @@ Use the enabled OHD Egg with panel RC.42 /agent RC.31 or newer. Allocate2 GiB RA
 ## OpenRA variants
 
 Use the enabled OpenRA Egg with panel RC.43 /agent RC.32 or newer and matching playtest-20261026 clients. GAME_MOD selects ra (Red Alert), cnc (Tiberian Dawn) or d2k (Dune2000); three banners are available without duplicate Eggs. Reserve1GiB RAM/1GiB disk plus headroom, TCP1234 by default. Public discovery is off; unlisted does not mean private. Set an optional constrained12–64-character JOIN_PASSWORD for access control. Private per-mod support data persists across switches and belongs in protected backups. Console is output only. SIGINT130 is a normal process stop, not a persistent-match-save guarantee. Lobby capacity comes from maps. Test real clients/public routing/load in your deployment.
+
+## OpenRCT2 parks
+
+Use the enabled OpenRCT2 Egg with panel RC.44 /agent RC.33 or later. First source compilation takes several minutes; later installations reuse the image. Assign1GiB RAM/1GiB disk plus park/backup headroom and the panel-managed TCP11753 allocation. The initial small upstream test park is only a starter. Normal stopping saves userdata/save/managed.park; upload a compatible own park there while stopped after backup. Save failure leaves the service alive. Console is native commands, without scripting plugins or a shell. Public discovery is off; set a constrained optional JOIN_PASSWORD for privacy. Matching network version is0.5.8-0. Test actual player joins, public routing and loaded parks in deployment.
+
+For OpenRCT2, wait for a command response before sending the next command. Bulk pasted batches are not supported by its upstream line editor. Normal Stop saves and then quits; do not use Kill as a substitute for saving parks.

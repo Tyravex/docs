@@ -715,3 +715,9 @@ Panel RC.42 /agent RC.31 adds `service.steamcmd.operation-harsh-doorstop.v1`: an
 ## OpenRA headless source-build adapter
 
 Panel RC.43 /agent RC.32 adds one OpenRA Egg with ra/cnc/d2k choices. A bounded pinned-source fetch and three fixed projects use a digest-pinned .NET10 SDK with locked NuGet content hashes. The final runtime contains the corresponding sources/notices and compiled server, but no SDK/package cache or original-game audio. Service installation atomically copies the immutable image tree into an empty project. Private MiniYAML joining passwords stay outside argv/logs; the panel forces TCP allocation. No arbitrary mod paths, catalog build commands or remote content installers.
+
+## OpenRCT2 headless source-build adapter
+
+Panel RC.44 /agent RC.33 adds pinned OpenRCT2 0.5.8 source and object definitions with a serial fixed CMake build. Client audio/downloaders and scripting plugins are disabled; compilers remain outside runtime images. Corresponding sources/GPL notices and object CC-BY attribution remain available. A PTY with fixed dimensions translates stdin and requires a fresh acknowledged regular-file park save before quit. Managed TCP allocation and private joining password are reapplied to bounded unambiguous owner INI files. Existing park data is never replaced on corruption.
+
+Managed interactive containers now use the existing local Docker SDK for creation. A closed allowlist translates the compiled manager flags and preserves labels, authoritative ports, volume, private environment, sandbox and resource limits. Unknown flags fail closed. Explicit `StdinOnce=false` survives separate API attachments; Docker CLI create `-i` instead closes stdin after its first attachment. This does not recreate existing services. The OpenRCT2 terminal flushes pending input between prompts: submit commands after each response, not as bulk pasted batches.

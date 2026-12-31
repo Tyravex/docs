@@ -997,3 +997,9 @@ Official dedicated App950900 public build26092802 provides native ELF64,7,006,65
 ## OpenRA playtest-20261026 review
 
 The official source needs .NET10; using the older stable source would require a separately reviewed runtime. All three native headless variants answered actual protocol7 handshakes with matching mod/version, without original game-content installation, and survived two SIGINT130 cycles without OOM. The first SDK probe mistakenly inherited the SteamCMD entrypoint and lacked the required support directory; both were corrected before acceptance. Public listings and authenticated game-client matches remain deployment tests. [Official prerelease](https://github.com/OpenRA/OpenRA/releases/tag/playtest-20261026).
+
+## OpenRCT2 source and park lifecycle review
+
+Official 0.5.8 source and v1.8.1 object metadata were pinned and checked without original game content or audio. A small source test park loaded, answered actual TCP server-info queries and was saved/reloaded across two exit0 cycles. Outdated --console documentation, Windows docker-attach TTY rejection, TERM=dumb exit blocking, native carriage-return input and Python buffered-input finalization were reproduced before implementing an application-owned PTY and raw cancellable stdin. These unsuccessful probes are not release evidence. Full client joins and large parks remain deployment checks. [Official release](https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8).
+
+The real-manager test additionally reproduced Docker CLI `StdinOnce=true` and upstream terminal input flushing. Persistent SDK-created stdin passed three separately acknowledged commands in each of two cycles. Normal Stop uses SIGINT to request the adapter save handshake, then native quit; no forced-kill fallback is used. Unit tests cover retained limits, sandbox, ports, environment secrecy and rejection of unsupported creation flags.
