@@ -114,7 +114,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | hogwarp | [Hogwarp](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hogwarp/egg-hogwarp.json) | Pending implementation and native acceptance |
 | holdfast-naw | [Holdfast NaW](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/holdfast/egg-holdfast-na-w.json) | Pending implementation and native acceptance |
 | humanitz | [HumanitZ](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/humanitz/egg-humanit-z.json) | Pending implementation and native acceptance |
-| hurtworld | [Hurtworld](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hurtworld/egg-hurtworld.json) | Pending implementation and native acceptance |
+| hurtworld | [Hurtworld](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hurtworld/egg-hurtworld.json) | Deferred: native A2S passed at4GiB, Linux stdin ignored and saved shutdown unconfirmed; see review below |
 | icarus-dedicated | [Icarus-Dedicated](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/icarus/egg-icarus--dedicated.json) | Pending implementation and native acceptance |
 | insurgency-sandstorm | [Insurgency: Sandstorm](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/insurgency_sandstorm/egg-insurgency--sandstorm.json) | Pending implementation and native acceptance |
 | iw4x | [IW4x](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/cod/iw4x/egg-iw4x-mw2.json) | Pending implementation and native acceptance |
@@ -802,3 +802,30 @@ raw exit0/noOOM after normal quit. Public joins/lobbies/load are separate.
 ## Accepted native release evidence
 
 Fresh manager installation: **189.54s**, **7,833,869,127 measured network bytes**. Additional official-depot revalidation: **57.50s**. Both runs passed two actual A2S Co-op/map/four-slot checks, acknowledged console commands, owner-file persistence and raw exit0/noOOM after quit. The legacy engine reports its mode in the game description rather than EDF keywords. No cheats or VScript are used. Failed diagnostic assertions remain local evidence, excluded from accepted runs. Public client joins/lobbies/load require separate checks. Backend4014,frontend1617,isolatedDB372,Go/vet/types/lint,catalog305,German/docs passed. No SQL or existing-service restart.
+
+
+## Hurtworld native Linux control limitation
+
+**Deferred; not an installable published Egg.** Official anonymous App405100
+public build10796707 supplied ELF64 Hurtworld.x86_64 and matching bundled
+Steam libraries. Native A2S proved Nullius, the configured server name and
+slot count on a separately allocated UDP pair. A2S alone is not a saved
+shutdown acceptance result.
+
+A2GiB container exhausted memory loading the map (exit137/OOM). A4GiB
+container reached Hosting and answered real A2S. The official Linux server
+ignored stdin commands sent by the same agent transport that passes Source
+and Necesse acceptance. A separate Windows Docker CLI attach attempt also
+failed its local TTY requirement and is excluded from console evidence.
+SIGINT exited130 before a completed hosting/save test. After Hosting,
+SIGTERM exited143/noOOM and no autosave file was observed in the tested
+interval. The attempted autosaveinterval command was explicitly unknown.
+These observations do not prove all long-running automatic saves fail;
+they do prevent claiming a tested current-world save on normal panel stop.
+
+[The uMod project documents the Linux console limitation](https://umod.org/community/hurtworld/24079-console-not-showing-on-linux-server).
+Review an explicit, separately verified managed/uMod profile or a documented
+read-only-console stock profile before publication. Do not silently add a
+framework or describe signal termination as a confirmed saved quit. Preserve
+original artwork and vendor notices. Candidate code and isolated evidence
+are retained outside published source; existing services were untouched.
