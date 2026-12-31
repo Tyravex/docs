@@ -826,3 +826,19 @@ public routing and authenticated game-client joins in your own deployment.
 Owner settings and Lua sandbox files persist; no Workshop mod installation
 is implicit. Native console supports players, save and quit. Normal stop
 waits120s for saved termination; avoid forced kill except for a stuck process.
+
+## RimWorld Together
+
+Use panelrc36 /agentrc25 and the dedicated Together Egg; other RimWorld
+multiplayer projects are not interchangeable. Reserve512MiB RAM /1GiB disk
+plus player, world and backup headroom. Set your own JOIN_PASSWORD before
+installing; it is reapplied at start, separately from player credentials.
+The panel assigns TCP25555 or another allocated port. Private profile keeps
+public listing, UPnP, telemetry and global market sharing disabled.
+
+Join first with the matching mod and compatible licensed RimWorld game to
+initialize the planet before sharing access. Console supports getversion,
+list, backup and quit; it also exposes destructive application commands,
+so console permissions should be restricted to trusted collaborators.
+Owner settings, users/worlds and rotating native backups persist. Verify a
+real player join and production resource limits in your own deployment.

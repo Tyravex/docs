@@ -613,3 +613,21 @@ is reapplied to the game's admin account at startup. The actual current
 server explicitly reports the password update through this option. Warn
 owners that a console-side password change can be replaced at next start. Both gameplay UDP ports
 are identity-mapped. Existing console RBAC applies; quit must save normally.
+
+## RimWorld Together native archive
+
+Panel **1.0.0-rc.36**, agent **0.5.0-rc.25**, capability
+`service.native-archive.rimworld-together.v1`. Pin the official26.12.24.1
+Linux x64 ZIP (31,693,771bytes; SHA-256
+`c5d512fa983553dfc0e998302e978d67e47d99e11541c2d673cea0a80141c820`).
+The single self-contained RTServer executable runs without a downloaded
+installer or separate .NET runtime. Bundle extraction stays in a private
+service-volume directory; protected /tmp remains unchanged. One allocated
+identity TCP port, bounded owner name/slots, no public listing/UPnP/telemetry
+or global-market sharing. Preserve owner descriptions and game data.
+
+Require owner JOIN_PASSWORD before startup and write the observed vendor
+password-file schema privately. No plaintext secret in arguments or console.
+This is functional interoperability with the pinned release, not a claim
+about the vendor's credential security. Ordinary console access includes
+destructive application operations and requires trusted service RBAC.

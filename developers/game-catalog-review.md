@@ -856,3 +856,24 @@ Source: [PZ dedicated server](https://pzwiki.net/wiki/Dedicated_server) and
 ## Accepted native release evidence
 
 Fresh official manager installation: **399.95s**, **2,786,988,387 measured network bytes**. Cache validation **228.47s** and final revalidation **182.07s**. Each run passed two actual native-console, SQLite/world, bound-UDP, allocation-correction, owner-persistence and saved-exit0/noOOM cycles. Final acceptance also rejects the delivered credential in logs or Docker command metadata. The vendor wrapper printed its argv, so the accepted recipe uses bundled Java directly. No authenticated player join, Steam discovery, A2S response or production load is claimed. Four actual Linux filesystem-boundary tests, backend4016, frontend1617, isolated database372, agent/vet/types/lint, catalog307 and German/docs checks pass. No SQL or existing-service restart.
+
+## RimWorld Together source and acceptance
+
+Official26.12.24.1 Linux ZIP contains a75,336,334-byte RTServer ELF64
+(SHA-256 `7f70231ee15395ee0f8f4ed8682527e343c4ca86a7fc6de0ab25bb3274b36a61`).
+The release repository contains binaries and vendor notices; no upstream
+implementation was copied or decompiled. The original Tyravex adapter uses
+actual generated JSON and application receipts. The vendor setpassword
+command echoes input through its TTY; private startup-file delivery avoids
+that leak. Its known disposable-password output verifies file-format
+interoperability. Do not claim authenticated gameplay from TCP readiness.
+
+Real-manager acceptance must cover fresh verified download, allocated TCP
+listener, getversion/list/backup receipts, valid native backup ZIP, private
+file permissions, absence of the test secret from logs/command metadata,
+owner persistence and correction of edited managed fields across two starts.
+Quit must yield exit0 without OOM. No player-client join, generated planet,
+production load or broad mod compatibility is implied. Licensed client and
+matching Together mod are deployment prerequisites.
+
+Source: [official release26.12.24.1](https://github.com/RimWorld-Together/Rimworld-Together/releases/tag/26.12.24.1).
