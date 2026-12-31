@@ -642,3 +642,11 @@ require explicit conversion. Do not disable the application's Lua sandbox.
 The console shows logs; interactive ncurses commands are not enabled. Normal
 stop uses SIGINT and waits up to 30 seconds. Local UDP/world/restart acceptance
 passed; public client access and additional mods need deployment verification.
+
+## Minecraft Java: Quilt
+
+Enable the official Quilt Egg, assign it to the service, choose a supported Minecraft version and accept the Minecraft EULA. The node needs agent **0.5.0-rc.14** with `service.minecraft.quilt.v1`; the panel needs **1.0.0-rc.25**. The official installer is verified before execution and installation leaves the server stopped. The administrator assigns the TCP endpoint; editing game properties does not change the allocation.
+
+The extension browser offers Quilt-compatible **mods**. Do not assume every Fabric mod is compatible. Quilt modpacks are not available in this first contract. Worlds, owner files, mods and settings persist across normal restarts. Changing a version uses the existing preview, backup and approval workflow; automatic conversion of modded worlds between engines remains restricted.
+
+Normal stop sends Minecraft's `stop` command and waits for the save to finish. A timeout does not silently kill the process. Docker cold auto-restart is disabled for Quilt, while controlled panel restarts remain available. Full contract and tested versions: [Minecraft Java - Quilt](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/minecraft-java-quilt).

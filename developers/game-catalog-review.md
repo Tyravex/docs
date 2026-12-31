@@ -139,7 +139,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | modiverse | [Modiverse](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/modiverse/egg-modiverse.json) | Pending implementation and native acceptance |
 | modrinth-generic | [Modrinth Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/modrinth/egg-modrinth-generic.json) | Pending implementation and native acceptance |
 | quake-live | Quake Live | New supplied banner; queued, not accepted or published |
-| quilt | Quilt | New supplied banner; queued, not accepted or published |
+| quilt | Quilt | Published Egg 1.0.0; real manager install, TCP status, persistent worlds and two fully saved clean stops accepted |
 
 ## Current resource policy — December 30
 
@@ -550,3 +550,40 @@ Existing customer services, running agent, Docker panel and database remain
 unchanged. No migration or Docker data relocation was performed.
 
 Current inventory: 156 banner groups / 163 images; 34 ready, 17 blocked, 105 pending.
+
+## Quilt acceptance boundary
+
+Quilt Egg **1.0.0** requires panel **1.0.0-rc.25** and agent **0.5.0-rc.14** (`service.minecraft.quilt.v1`). Egg, game, loader, installer and host versions remain independent. Capability validation covers both installation readiness and direct software-plan requests.
+
+Real isolated acceptance uses Minecraft **1.21.8**, Quilt Loader **0.30.2**, official installer **0.15.1**, Java 21, 1536 MiB RAM and one CPU. It proves manager installation, detected engine identity, actual Minecraft TCP status, persistent world/owner data, assigned-port correction and two completely saved exit-0/no-OOM stops. Negative tests reject hostile installer coordinates, interrupted library ZIPs, escaping launcher paths and altered generated bindings. No public client join or arbitrary third-party mod compatibility is implied. Quilt modpacks and automatic cross-engine world conversion remain unaccepted. See the [reviewed contract](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/minecraft-java-quilt).
+
+## December 31 Docker relocation and Quilt publication
+
+This checkpoint supersedes the earlier C: storage and queued-Quilt notes.
+The operator authorized Docker Desktop's native data relocation to
+`D:\DockerDesktopWSL`. Both active WSL disks and the effective setting were
+verified. The obsolete 180.4 GiB offline migration backup was removed only
+after retained-resource, database/backend health, volume I/O and DNS checks.
+Two audited abandoned acceptance stacks were retired: 12 containers, eight
+volumes and four networks. Customer services, panel/database volumes and
+image identities were preserved. No live panel/agent upgrade or SQL migration
+was performed. The prior Windows WHEA fault remains unresolved; relocation
+does not establish that the hardware problem is repaired.
+
+Quilt Egg 1.0.0 is published as `tyravex.minecraft.java.quilt-v1.0.0`. All six exact-commit panel CI
+jobs, Linux/Windows agent checks, signed host releases and trusted-key
+continuity passed before catalog publication. The actual committed catalog
+passed 287 tests with two existing Windows skips. Exact-source local tests
+passed 469 backend suites / 3980 tests and 335 frontend suites / 1612 tests.
+The supplied banner is byte-identical to the source and is now in `gotowe`.
+
+Real acceptance exposed an upstream installer returning success with a
+truncated library and SIGTERM failing to confirm world saving. Bounded JAR
+integrity checks now retry the same verified installer once; normal Quilt
+stop sends the application's stop command and verifies saved dimensions,
+exit 0 and no OOM. Two full cycles passed with persistent owner/world data.
+
+Inventory at this checkpoint: 171 banner groups / 178
+images; 35 ready-folder groups, 17 blocked
+and 119 pending. Folder placement alone is not release acceptance.
+New artwork continues to arrive, so these numbers are a dated snapshot.

@@ -355,3 +355,9 @@ does not replace ongoing provider/runtime security review.
 See the [server setup](https://docs.luanti.org/for-server-hosts/setup/linux/),
 [headless provider](https://github.com/rollerozxa/luantiserver/releases/tag/5.18.0)
 and [upstream changelog](https://docs.luanti.org/about/changelog/#5180--5181).
+
+## Quilt uses the Minecraft installer pipeline
+
+Quilt is a Java Minecraft engine, not a native-archive or Steam recipe. Its first supported hosts are panel **1.0.0-rc.25** and agent **0.5.0-rc.14**, advertising `service.minecraft.quilt.v1`. The panel resolves stable official installer coordinates; the isolated helper verifies the pinned download and bounded library ZIP/CRC integrity. Only an interrupted library transfer permits one retry of the same installer.
+
+The generated launcher is normalized to `server.jar`; the base game is retained under `libraries/tyravex/quilt/minecraft-server.jar`. The fixed launcher binding is published through the existing software staging and full-volume recovery path. Normal shutdown sends the fixed Minecraft `stop` command and waits for saves without implicit SIGKILL. Docker cold auto-restart is disabled for this recipe to avoid racing that exit. See the [Egg contract](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/minecraft-java-quilt).
