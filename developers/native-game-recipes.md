@@ -678,3 +678,17 @@ Backend/Steam connectivity remains required. Vendor UPnP attempts do not
 replace explicit Docker allocation and routing. Console output only;
 SIGINT verified exit0/noOOM, empty-match cancellation and closed listeners.
 Client joins and production player load remain deployment acceptance.
+
+## PowerNukkitX Bedrock adapter
+
+Panel RC.40 /agent RC.29 pins PowerNukkitX3.0.8 on Java21 with a game-specific
+Ubuntu PyYAML runtime layer. The bounded safe loader rejects aliases, tags,
+duplicate keys and deep YAML before atomic descriptor-safe transforms.
+The application rewrites pnx.yml at startup; preserve unrelated owner
+settings and worlds while reapplying TCP signalling/UDP media allocation.
+NetherNet peers are lazy, so test native TCP HTTP plus assigned UDP config;
+never call this proof of authenticated client or NAT-media operation.
+Require explicit ACCEPT_LICENSE=true before the upstream LGPLv3 flag.
+Preserve private keys/identity.pem and disable bStats, Query, external
+NXS/STUN defaults. Native list/save-all/stop receipts and exit0/world unload
+are required. Do not enable Java-edition Minecraft Tools for this Bedrock Egg.

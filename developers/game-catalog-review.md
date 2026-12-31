@@ -935,3 +935,16 @@ being offered; no audio/client music downloads or playback are added.
 Password support is deferred because the application prints config into
 logs. Fresh real-manager acceptance passed in43.40s with two actual
 TCP/UDP, owner-persistence and clean SIGINT cycles. [Official game](https://store.steampowered.com/app/2994020/Puck/).
+
+## PowerNukkitX3.0.8 review
+
+The official JAR runs on Java21 with native Bedrock1.26.70/protocol2259.
+Old server.properties and classic RakNet assumptions are invalid: this
+release uses pnx.yml and NetherNet. A first isolated world ran list/save-all
+and stop with exit0. Vendor startup rewrites config; JSON-only transforms
+would fail on restart. A separate bounded PyYAML runtime preserves the
+owner configuration. Native UDP peers open on demand; test actual HTTP
+signalling, assigned media port, world persistence, private identity and
+normal stops without claiming game-client joining. The LGPL notice remains
+and acceptance is an explicit owner setting, false by default.
+[Official release](https://github.com/PowerNukkitX/PowerNukkitX/releases/tag/3.0.8).

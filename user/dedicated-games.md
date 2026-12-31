@@ -885,3 +885,16 @@ owner password before startup because the vendor logs config verbatim.
 Other owner rules/game-mode JSON remain. Console is output only; normal
 Stop sends SIGINT. Verify client joins, public routing and match load in
 your own deployment. Back up files before Steam validation/reinstallation.
+
+## PowerNukkitX (Bedrock)
+
+Use panel RC.40 /agent RC.29 or newer and reserve1GiB RAM/1GiB disk plus
+world/backup headroom. This is Bedrock1.26.70/protocol2259 via NetherNet,
+not Minecraft Java or classic RakNet. TCP signalling and on-demand UDP
+media share the assigned port (default19132). Explicitly review the upstream
+LGPLv3 software license before setting ACCEPT_LICENSE=true. Own worlds,
+player/gameplay settings and private keys/identity.pem persist. Back up the
+identity privately. Xbox authentication and auto-save remain enabled;
+bStats/Query/external NXS/STUN defaults are disabled. Console supports
+list/save-all/stop. Client authentication, public/NAT routing and media
+connectivity require deployment tests; no plugins/mods are bundled.
