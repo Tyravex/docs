@@ -104,7 +104,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | foundry-vtt | [Foundry VTT](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/foundry_vtt/egg-FoundryVTT.json) | Pending implementation and native acceptance |
 | frozen-flame | [Frozen Flame](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/frozen_flame/egg-frozen-flame.json) | Pending implementation and native acceptance |
 | ftb-server | [FTB Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/ftb/egg-ftb-installer.json) | Pending implementation and native acceptance |
-| garrys-mod | [Garrys Mod](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gmod/egg-garry-s-mod.json) | Pending implementation and native acceptance |
+| garrys-mod | [Garrys Mod](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gmod/egg-garry-s-mod.json) | Published: original stable Sandbox Egg1.0.0, panelrc32 /agentrc21; fresh A2S/console/clean-quit acceptance and matching signed hosts passed |
 | glowstone | [Glowstone](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/glowstone/egg-glowstone.json) | Pending implementation and native acceptance |
 | gomint | [GoMint](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/gomint/egg-go-mint.json) | Pending implementation and native acceptance |
 | grand-theft-auto-connected | [Grand Theft Auto Connected](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/gtac/egg-grand-theft-auto-connected.json) | Published; isolated native lifecycle accepted |
@@ -743,3 +743,45 @@ actual A2S readiness. Installation explicitly selects -beta public because
 Steam remembers prior beta selections. Backend4010, frontend1617, isolated
 database372, agent unit/vet, types, lint, catalog301 and German/docs passed.
 No SQL migration, live panel update or existing service restart was performed.
+
+## Left 4 Dead 2 native source review
+
+Official App222860 metadata exposes Linux depot222863 and shared depot222861.
+The initial anonymous Linux-only request returned Missing configuration.
+[Upstream SteamCMD issue11522](https://github.com/ValveSoftware/steam-for-linux/issues/11522)
+documents the platform-selection problem. The original compiled installer
+uses only official anonymous app_update commands: Windows first, Linux validate
+second, then a mandatory Linux ELF check. No Windows program is launched.
+
+The slow NTFS-bind inspection was stopped during preallocation; that is not
+an application acceptance result. Real manager acceptance uses a separately
+owned Docker volume on D. An early helper retained the previous GMod key;
+its completed GMod cycles are explicitly excluded from L4D2 evidence. The
+corrected helper checks App222860, the Egg key and resulting game marker.
+Release gates require native A2S map/game/mode slots, acknowledged console,
+owner-file persistence, two actual clean exits/no OOM and all shared checks.
+No SQL migration or existing-service restart is required.
+
+
+### Left 4 Dead 2 mode-selection acceptance correction
+
+A real Realism attempt exposed fallback to Co-op despite +sv_gametypes and a
+mode argument to +map. The original compiled startup now sets +mp_gamemode
+before +map. Final acceptance reads the selected mode in real A2S EDF tags
+and checks the stock 4/8 slot counts, acknowledged console output, owner files
+and raw clean quit/no OOM. No cheats/VScript are used by the final acceptance
+or production recipe. Earlier hidden-cvar/VScript diagnostic assumptions and
+failed attempts remain in local evidence; they are not counted as successful
+mode acceptance. Original source ELF32/build26770943 metadata is recorded.
+
+## Accepted Left 4 Dead 2 release evidence
+
+Final fresh manager installation passed in **207.40s**, with **5,951,499,964
+measured network bytes**. Additional two-cycle mode runs passed: Co-op
+53.66s, Realism 48.95s, Versus 46.43s.
+Together these final runs cover eight clean starts and stops, real selected
+mode/map/slot responses, acknowledged native console output and retained owner
+files. All stops exited zero without OOM. Final tests and the production
+recipe use no cheats or VScript. Public clients/listing/lobbies and load are
+separate deployment checks. Backend4012, frontend1617, database372,
+agent unit/vet, types, lint, catalog303, German and documentation checks passed.

@@ -543,3 +543,36 @@ support log or borrowed host account. Existing service permissions gate files
 and application console; Garrys Mod console/Lua is powerful and can access
 application files. Normal stop sends quit and must pass raw exit-zero/no-OOM
 checks, never a hidden force kill. Public joins/listing and load remain separate.
+
+## Left 4 Dead 2 native campaign server
+
+First hosts: panel **1.0.0-rc.33**, agent **0.5.0-rc.22**, capability
+`service.steamcmd.left-4-dead-2.v1`. App222860 installs the official native
+Linux srcds_linux and its supplied libraries. One Egg selects stock Co-op,
+Realism or Versus on c1m1_hotel/c2m1_highway. Startup must set +mp_gamemode before +map; the map also receives the mode.
+stock slot limits belong to the game, not a fictional editable MAX_PLAYERS.
+No SourceMod, Metamod, Workshop or player-limit modification is implicit.
+
+Steam's documented free-to-download platform-selection issue11522 requires
+an official Windows download pass before Linux validation. Windows files are
+never executed; an ELF header check is required before accepting installation.
+No account password, modified distribution, Wine or copied community Egg code
+is used. Preserve upstream license notices and original artwork bytes.
+
+Only one authoritative identity-mapped gameplay/query UDP port is exposed.
+Strict binding prevents fallback; RCON TCP, SourceTV, fixed LAN/client sockets
+remain unpublished. Default LAN mode uses no secret. Public reachability,
+Steam lobbies, authenticated client joins and load require separate checks.
+The application terminal uses existing RBAC; normal quit must exit zero/no OOM.
+
+
+### Left 4 Dead 2 mode-selection acceptance correction
+
+A real Realism attempt exposed fallback to Co-op despite +sv_gametypes and a
+mode argument to +map. The original compiled startup now sets +mp_gamemode
+before +map. Final acceptance reads the selected mode in real A2S EDF tags
+and checks the stock 4/8 slot counts, acknowledged console output, owner files
+and raw clean quit/no OOM. No cheats/VScript are used by the final acceptance
+or production recipe. Earlier hidden-cvar/VScript diagnostic assumptions and
+failed attempts remain in local evidence; they are not counted as successful
+mode acceptance. Original source ELF32/build26770943 metadata is recorded.

@@ -777,3 +777,19 @@ clean exit. Back up owner files before reinstallation/Steam validation.
 
 [Official setup and accounts](https://wiki.facepunch.com/gmod/Downloading_a_Dedicated_Server).
 Actual public routing, joins, custom add-ons and load require separate deployment tests.
+
+## Left 4 Dead 2
+
+Use panel rc.33 /agent rc.22 and at least 1 GiB RAM /16 GiB disk for an empty
+native server, plus player/content headroom. One Egg offers Co-op, Realism
+and Versus, with Dead Center or Dark Carnival opening maps. Stock slots are
+4 in Co-op/Realism and 8 in Versus; no extra-slot mod is installed.
+
+LAN_ONLY=1 is local mode. Choose 0 deliberately for Internet use and verify
+routing and Steam lobby/client behavior separately. The panel assigns game
+and query UDP. TCP RCON and SourceTV are unpublished. Use existing file/console
+permissions; quit is the normal stop. Owner files persist, but back them up
+before Steam validation/reinstallation which can restore vendor files.
+Windows files used by Steam's download-platform workaround are never run;
+the actual server is verified Linux ELF. No Wine, account secrets or copied
+third-party Egg code are included.
