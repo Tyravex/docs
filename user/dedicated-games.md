@@ -610,3 +610,35 @@ allocated address/port, both listeners, normal exit, retained owner data and a
 fresh restart passed. Real client joins, third-party mods and public HTTPS/network
 reachability remain separate deployment acceptance. No Among Us client/game
 assets or secrets were downloaded for these tests.
+
+## open.mp for GTA San Andreas
+
+Requires panel 1.0.0-rc.23 and agent 0.5.0-rc.12 with capability
+`service.native-archive.openmp.v1`. Assign one UDP port, conventionally 7777,
+256 MiB RAM and 512 MiB disk. Official open.mp 1.6.7.3218 uses native i386 code
+inside the reviewed Linux amd64 compatibility runtime. Pawn scripts and valid
+JSON gameplay settings persist; the assigned bind/port, name and slots are
+reapplied at each start. Convert a competing legacy `Server/server.cfg` to
+`Server/config.json` before starting. Network RCON and custom-model HTTP remain
+disabled. The panel's authenticated application stdin supports commands and
+clean stop. Third-party plugins depending on dynamic OpenSSL need separate
+review. LAN_ONLY controls listing, not firewall access. Real UDP, console,
+normal exit and restart persistence passed; public player joins remain a
+deployment check.
+
+## Luanti / Minetest Game
+
+Requires panel 1.0.0-rc.24 and agent 0.5.0-rc.13 with capability
+`service.native-archive.luanti.v1`. Assign one UDP port, conventionally 30000,
+256 MiB RAM and 512 MiB disk. The engine is the ROllerozxa 5.18.0 headless build
+linked by official Luanti documentation; official Minetest Game is separately
+pinned. No client is installed. This is Luanti/Minetest, not Minecraft Java.
+
+The first installation leaves the service stopped. Configure its name, slots
+and LAN_ONLY listing policy, then start it. Worlds, player databases, owner
+mods and simple `luanti/minetest.conf` settings persist. Managed network fields
+always follow the administrator's allocation; complex nested/multiline settings
+require explicit conversion. Do not disable the application's Lua sandbox.
+The console shows logs; interactive ncurses commands are not enabled. Normal
+stop uses SIGINT and waits up to 30 seconds. Local UDP/world/restart acceptance
+passed; public client access and additional mods need deployment verification.

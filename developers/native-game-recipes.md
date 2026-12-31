@@ -327,3 +327,31 @@ third-party dynamic OpenSSL components need separate compatibility review.
 
 First support is panel 1.0.0-rc.23 and agent 0.5.0-rc.12. The supplied banner is
 unchanged. Publication does not update an existing deployment automatically.
+
+## Luanti with Minetest Game
+
+The compiled Luanti recipe uses two independently pinned small packages. A
+fresh private staging tree validates and installs the headless engine and
+official game before one atomic project rename. An exact unused upstream
+compatibility alias is omitted; all other links and unexpected file types fail.
+Neither downloaded installer code nor package-maintainer scripts execute.
+
+The existing native runtime is reused. The bounded owner-config writer preserves
+simple settings while reapplying UDP allocation, bind, name, slots and listing.
+Duplicate/nested/multiline settings, unsafe file types, invalid UTF-8/control
+separators and names that could change parser context fail before replacement.
+The CLI fixes the allocation too. Owner worlds, SQLite/player data and mods
+persist; game Lua runs only in the application's normal sandbox.
+
+Minimum resources are 256 MiB RAM and 512 MiB service disk, not a player-load
+guarantee. Actual acceptance uses 0.25 CPU, real UDP, world files, two clean
+SIGINT stops and restart persistence. The console exposes logs, not ncurses
+input. Public listing is separate from network access controls. First support:
+panel 1.0.0-rc.24, agent 0.5.0-rc.13. No running deployment is updated by source
+publication. The current client 5.18.1 security fixes concern client audiovisual
+processing; the selected headless server excludes that client. This distinction
+does not replace ongoing provider/runtime security review.
+
+See the [server setup](https://docs.luanti.org/for-server-hosts/setup/linux/),
+[headless provider](https://github.com/rollerozxa/luantiserver/releases/tag/5.18.0)
+and [upstream changelog](https://docs.luanti.org/about/changelog/#5180--5181).

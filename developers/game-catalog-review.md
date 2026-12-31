@@ -135,9 +135,11 @@ does not allow substituting Wine or Proton for a Windows executable.
 | magma | [Magma](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/magma/egg-magma.json) | Pending implementation and native acceptance |
 | midnight-ghost-hunt | [Midnight Ghost Hunt](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/midnight_ghost_hunt/egg-midnight-ghost-hunt.json) | Pending implementation and native acceptance |
 | mindustry | [Mindustry](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/mindustry/egg-mindustry.json) | Published; isolated native lifecycle accepted |
-| minetest | [Minetest](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minetest/egg-minetest.json) | Pending implementation and native acceptance |
+| minetest | Minetest / Luanti | Published Luanti 1.0.0; exact manager installation and UDP/world/lifecycle accepted |
 | modiverse | [Modiverse](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/modiverse/egg-modiverse.json) | Pending implementation and native acceptance |
 | modrinth-generic | [Modrinth Generic](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/modrinth/egg-modrinth-generic.json) | Pending implementation and native acceptance |
+| quake-live | Quake Live | New supplied banner; queued, not accepted or published |
+| quilt | Quilt | New supplied banner; queued, not accepted or published |
 
 ## Current resource policy — December 30
 
@@ -507,3 +509,44 @@ its current upstream uses NetherNet rather than the old RakNet status protocol.
 It requires dedicated TCP signaling/UDP media validation with online
 authentication retained. Heavy server tests remain paused because the Windows
 WHEA fault is unresolved and physical C: storage remains near its reserve.
+
+## Luanti / Minetest Game publication checkpoint
+
+Luanti Egg 1.0.0 is published with the unchanged supplied Minetest banner. It
+requires panel 1.0.0-rc.24 and agent 0.5.0-rc.13. Full exact-source CI and signed
+release checks passed before the Egg push; exact catalog CI passed before its
+individual tag. German Language Pack 1.2.48 carries the corresponding guidance.
+
+The recipe uses the ROllerozxa 5.18.0 headless build linked by official Luanti
+documentation, separately identified from an official binary release, plus
+official Minetest Game commit 2617ea9081882955f16a98bb0298fab656e351eb. Their two
+immutable packages total 6,030,670 bytes. No client/music package is downloaded.
+The known unused compatibility symlink is omitted, never followed or created.
+
+Real manager installation and two lifecycle cycles passed in 17 seconds under
+256 MiB RAM and 0.25 CPU: real UDP replies, world/SQLite files, complete port
+mapping, exit 0/no OOM, preserved owner files and port reapplication. A review
+found that a server name could open a nested/multiline settings context; the
+same rejection now applies in panel types, agent variables and the file writer.
+Ten Linux boundary/package tests, 32 shared contracts, 13 API/tag tests and
+286 catalog tests passed, with two existing Windows skips. One initial broad
+installer test container exceeded its 128 MiB memory limit; the bounded new
+regressions passed separately, and complete Linux source CI passed remotely.
+
+Nukkit 1.26.70 now answers real NetherNet GET /v1/join with online authentication
+enabled, acknowledges console input and cleanly stops/restarts with preserved
+worlds and operator identity. Its UDP media socket is lazy and needs an
+authenticated client session. It remains a prototype outside released recipes;
+no authentication check was disabled and a legacy RakNet response is not used
+as a false readiness gate. Luanti log output is supported; interactive ncurses
+input is not advertised.
+
+Quake Live and Quilt banners arrived during the batch and are queued. New
+container downloads pause near the physical C: reserve; neither deleting a
+Docker volume nor free space on D: proves host C: space was recovered. The
+unresolved Windows WHEA fault remains separate from idle sleep prevention.
+Only labeled, unattached resources belonging to these light tests were removed.
+Existing customer services, running agent, Docker panel and database remain
+unchanged. No migration or Docker data relocation was performed.
+
+Current inventory: 156 banner groups / 163 images; 34 ready, 17 blocked, 105 pending.
