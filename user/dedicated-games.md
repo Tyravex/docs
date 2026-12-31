@@ -898,3 +898,20 @@ identity privately. Xbox authentication and auto-save remain enabled;
 bStats/Query/external NXS/STUN defaults are disabled. Console supports
 list/save-all/stop. Client authentication, public/NAT routing and media
 connectivity require deployment tests; no plugins/mods are bundled.
+
+## Insurgency: Sandstorm stock service
+
+Use the enabled Sandstorm Egg with panel RC.41 /agent RC.30 or newer.
+Allocate2 GiB RAM /8 GiB disk plus headroom and adjacent UDP game/query
+ports (normally27102/27103). First reviewed profile: Farmhouse Checkpoint
+Security, 1–8 human slots, no automatic mods, GSLT/stats credentials,
+join-password option, RCON or voice. Other gameplay INI fields remain;
+repeated array/duplicate keys are rejected instead of silently rewritten.
+Normal Stop uses SIGTERM and native match cleanup; console output only.
+Keep Steam/vendor connectivity and verify authenticated client joins,
+firewall/NAT, listing and player load in your deployment. Back up before
+Steam validation or reinstalling. Never re-enable SDK diagnostic payloads
+with production credentials merely to obtain verbose logs.
+
+Edit native Unreal INI only while stopped; its shutdown writer can replace
+live file edits with the configuration loaded by the current process.

@@ -975,3 +975,17 @@ build or an authorized local artifact; do not substitute unofficial mirrors.
 
 Sources: [official downloads](https://dl.opencollab.dev/nukkit) and
 [maintained source](https://github.com/CloudburstMC/Nukkit).
+
+## Insurgency: Sandstorm review
+
+Official dedicated App581330 public build27218373 provides native ELF64,
+5,023,629,250 installed bytes. Actual A2S confirmed Farmhouse, stock game,
+configured name and8 human slots; the SDK heartbeat's MaxPlayerCount28
+was not the effective human limit. Early SIGINT shutdown
+intermittently crashed in vendor SDK teardown, including with voice off.
+SIGTERM instead invokes native cleanup and exits143 without OOM or forced
+kill; publication requires two real-manager cycles. Voice remains off. No client joins, Internet listing or voice
+support is claimed. [Official guide](https://mod.io/g/insurgencysandstorm/r/server-admin-guide).
+
+Edit native Unreal INI only while stopped; its shutdown writer can replace
+live file edits with the configuration loaded by the current process.

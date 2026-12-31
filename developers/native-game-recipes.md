@@ -692,3 +692,18 @@ Require explicit ACCEPT_LICENSE=true before the upstream LGPLv3 flag.
 Preserve private keys/identity.pem and disable bStats, Query, external
 NXS/STUN defaults. Native list/save-all/stop receipts and exit0/world unload
 are required. Do not enable Java-edition Minecraft Tools for this Bedrock Egg.
+
+## Insurgency: Sandstorm native adapter
+
+Panel RC.41 /agent RC.30 adds `service.steamcmd.insurgency-sandstorm.v1`:
+anonymous Linux dedicated App581330, ELF64 and stable public branch.
+Farmhouse Checkpoint Security, 1–8 human slots, 2 GiB RAM /8 GiB disk plus
+headroom. Adjacent allocated UDP gameplay/query (27102/27103 by default)
+are enforced in trusted launch args and private bounded INI. Owner gameplay
+sections remain; ambiguous duplicate Unreal arrays are rejected losslessly.
+RCON/voice disabled, stale RCON credentials removed, SDK backend-context
+logging disabled while engine/game errors remain. Output-only console;
+SIGTERM native cleanup exit143/noOOM, not a persistent-world save guarantee.
+
+Edit native Unreal INI only while stopped; its shutdown writer can replace
+live file edits with the configuration loaded by the current process.
