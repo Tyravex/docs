@@ -633,3 +633,17 @@ The supplied rust-autowipe banner belongs only to the Auto Wipe profile;
 Standard retains its category fallback. No third-party Egg implementation is
 copied. Staging, Factorio mod-update and Purpur crossplay presets remain plans
 until separately accepted. Live panel containers are not upgraded by this work.
+
+## Sauerbraten re-review after the old batch limit
+
+The earlier 0.1.0 draft was blocked by the old download budget, not by an absent
+Linux server. A new exact-source manager test completed in 131 seconds:
+official archive installation, real parsed query responses, two SIGINT stops
+with raw exit 130/no OOM, allocated-port correction and owner persistence.
+Measured network reception was 3,478,588,279 bytes, including transport traffic;
+the verified archive itself is 985,823,440 bytes. Keep these measures distinct.
+
+The ready Egg requires panel rc.28 and agent rc.17; the original draft remains
+historical evidence, not an alternative executable profile. Its banner moves
+to gotowe only after matching signed host releases and the individual Egg tag.
+No live services are restarted and no SQL migration is required by this recipe.

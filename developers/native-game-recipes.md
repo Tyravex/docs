@@ -434,3 +434,26 @@ file write/secret access, backup view/create and stop; resume also needs start.
 
 The SQL migration only extends the schedule action check. It creates no rule
 and enables no automation. See the [complete Rust contract](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/rust).
+
+## Cube 2: Sauerbraten
+
+First hosts: panel **1.0.0-rc.28**, agent **0.5.0-rc.17**, capability
+`service.native-archive.sauerbraten.v1`. The original adapter pins the official
+Collect Edition Linux bundle (985,823,440 bytes) and validates its digest before
+bounded extraction. HTTPS SourceForge redirects permit one mirror label only;
+lookalikes, nested labels, credentials and unexpected ports are rejected.
+
+Upstream reads server-init.cfg after CLI flags. A restricted owner-command
+adapter therefore reapplies allocated game/query UDP, name, slots, listing
+policy and administration in a private mode-0600 configuration at the end.
+Only the exact shipped sample is replaced with an original simple rotation.
+Owner CubeScript blocks, substitution and foreign exec fail explicitly;
+unsupported parser contexts are never silently repaired. Passwords never enter
+Docker/process arguments. Docker init forwards SIGINT; actual exit 130 remains
+visible and is distinct from a saved-quit protocol. OOM/SIGKILL is not accepted.
+
+The protocol acceptance parses a real query response, confirms both allocated
+sockets, preserves owner data and corrects edited ports over two start/stop
+cycles. Public discovery, player joins and load require separate deployment
+checks. The fixed LAN-discovery socket is not published. See the
+[complete Egg contract](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/sauerbraten).

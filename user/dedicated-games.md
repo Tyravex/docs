@@ -691,3 +691,19 @@ stopped for review, with the safety backup available. Ensure backup slots and
 storage capacity remain available. Disable the schedule to stop future runs;
 selecting a profile does not override these controls. Staging is not offered
 in this release. See [Rust installation and limits](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/rust).
+
+## Cube 2: Sauerbraten
+
+Choose the Sauerbraten Egg on a node advertising its native-archive capability
+(panel rc.28 / agent rc.17). Allocate at least **512 MiB RAM** and **3 GiB disk**.
+The panel owns UDP game/query ports, normally 28785/28786. LAN_ONLY disables
+public-list announcement only; it is not a firewall. Name and slots are
+configured in the service. An optional private admin password must contain
+16–64 letters, digits or `. _ ~ + / -`.
+
+Simple owner settings and custom maps persist. Complex CubeScript blocks,
+aliases, substitutions and foreign exec must be converted explicitly. The
+console displays output only. Stop uses SIGINT and shows actual exit 130;
+this server does not expose a reviewed save/quit command. Installation does
+not start the service or announce it publicly. Real Internet routing, joins
+and public discovery should be tested separately on the deployment network.
