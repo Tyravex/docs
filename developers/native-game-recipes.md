@@ -361,3 +361,43 @@ and [upstream changelog](https://docs.luanti.org/about/changelog/#5180--5181).
 Quilt is a Java Minecraft engine, not a native-archive or Steam recipe. Its first supported hosts are panel **1.0.0-rc.25** and agent **0.5.0-rc.14**, advertising `service.minecraft.quilt.v1`. The panel resolves stable official installer coordinates; the isolated helper verifies the pinned download and bounded library ZIP/CRC integrity. Only an interrupted library transfer permits one retry of the same installer.
 
 The generated launcher is normalized to `server.jar`; the base game is retained under `libraries/tyravex/quilt/minecraft-server.jar`. The fixed launcher binding is published through the existing software staging and full-volume recovery path. Normal shutdown sends the fixed Minecraft `stop` command and waits for saves without implicit SIGKILL. Docker cold auto-restart is disabled for this recipe to avoid racing that exit. See the [Egg contract](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/minecraft-java-quilt).
+
+## Folia
+
+Minimum Tyravex Panel: **1.0.0-rc.26**, agent **0.5.0-rc.15** and capability
+`service.minecraft.folia.v1`. The official Folia project supplies a stable,
+checksum- and size-pinned build; the server does not silently become Paper.
+Choose the game version, accept its EULA and use the administrator's TCP
+allocation. Installation leaves it stopped. The normal stop command waits for
+Folia to save every region and world before exiting. Keep backups before
+changing an existing world's software or game version.
+
+Folia is a distinct engine with regionized ticking. Its plugins must explicitly
+declare Folia compatibility; this release does not expose the ordinary Paper
+extension catalog. Some Minecraft commands (including SaveAll and Restart) are
+disabled upstream. Use the panel's lifecycle controls instead. The small test
+fixture is a flat world under one CPU / 1536 MiB RAM, not a production sizing
+recommendation; upstream recommends a many-core host and explicit thread
+tuning for Folia's intended player distribution.
+
+See [Folia administration](https://docs.papermc.io/folia/) and
+[upstream limits](https://docs.papermc.io/folia/faq/).
+
+### Egg profiles versus separate recipes
+
+An Egg identifies a reviewed installer/runtime/network contract; a profile can
+select a compatible configuration or optional automation policy within it.
+Do not duplicate the Egg solely for artwork or a scheduled action. Numbered
+banners remain selectable artwork variants.
+
+Planned grouping: Rust Standard / Auto Wipe can share one base recipe, with
+map and blueprint wipes as independent, explicitly confirmed policies. A
+Staging channel requires separate branch/lifecycle acceptance and should use
+a different service from production. Factorio mod-update automation and a
+Purpur Geyser/Floodgate preset likewise require their own dependency, port and
+authentication acceptance before becoming available. These are grouping
+guidelines, not claims that those optional profiles are implemented.
+
+Keep distinct engines such as Vanilla, Paper, Forge, Fabric, Quilt and Folia,
+and distinct KSP DMP/LMP implementations, identifiable as separate recipes.
+Visual categories may group them without hiding compatibility differences.

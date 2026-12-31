@@ -650,3 +650,24 @@ Enable the official Quilt Egg, assign it to the service, choose a supported Mine
 The extension browser offers Quilt-compatible **mods**. Do not assume every Fabric mod is compatible. Quilt modpacks are not available in this first contract. Worlds, owner files, mods and settings persist across normal restarts. Changing a version uses the existing preview, backup and approval workflow; automatic conversion of modded worlds between engines remains restricted.
 
 Normal stop sends Minecraft's `stop` command and waits for the save to finish. A timeout does not silently kill the process. Docker cold auto-restart is disabled for Quilt, while controlled panel restarts remain available. Full contract and tested versions: [Minecraft Java - Quilt](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/minecraft-java-quilt).
+
+## Folia
+
+Minimum Tyravex Panel: **1.0.0-rc.26**, agent **0.5.0-rc.15** and capability
+`service.minecraft.folia.v1`. The official Folia project supplies a stable,
+checksum- and size-pinned build; the server does not silently become Paper.
+Choose the game version, accept its EULA and use the administrator's TCP
+allocation. Installation leaves it stopped. The normal stop command waits for
+Folia to save every region and world before exiting. Keep backups before
+changing an existing world's software or game version.
+
+Folia is a distinct engine with regionized ticking. Its plugins must explicitly
+declare Folia compatibility; this release does not expose the ordinary Paper
+extension catalog. Some Minecraft commands (including SaveAll and Restart) are
+disabled upstream. Use the panel's lifecycle controls instead. The small test
+fixture is a flat world under one CPU / 1536 MiB RAM, not a production sizing
+recommendation; upstream recommends a many-core host and explicit thread
+tuning for Folia's intended player distribution.
+
+See [Folia administration](https://docs.papermc.io/folia/) and
+[upstream limits](https://docs.papermc.io/folia/faq/).

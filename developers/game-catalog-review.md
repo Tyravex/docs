@@ -98,7 +98,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | galactic-survival | [Empyrion: Galactic Survival](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/empyrion/egg-empyrion--galactic-survival.json) | Excluded from this scope: requires a Windows runtime |
 | Fistful of Frags | [Fof](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/fof/egg-fof.json) | Published; isolated native lifecycle accepted |
 | fivem | [FiveM](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/fivem/egg-five-m.json) | Pending implementation and native acceptance |
-| folia | [Folia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/folia/egg-folia.json) | Pending implementation and native acceptance |
+| folia | Folia | Published Egg 1.0.0; exact manager installation, TCP status, persistent owner/world files and two fully saved clean lifecycle cycles accepted |
 | fortresscraft-evolved | [Fortresscraft Evolved](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/fortresscraft_evolved/egg-fortresscraft-evolved.json) | Pending implementation and native acceptance |
 | foundry | [Foundry](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/foundry/egg-foundry.json) | Excluded from this scope: requires a Windows runtime |
 | foundry-vtt | [Foundry VTT](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/foundry_vtt/egg-FoundryVTT.json) | Pending implementation and native acceptance |
@@ -587,3 +587,29 @@ Inventory at this checkpoint: 171 banner groups / 178
 images; 35 ready-folder groups, 17 blocked
 and 119 pending. Folder placement alone is not release acceptance.
 New artwork continues to arrive, so these numbers are a dated snapshot.
+
+## Folia acceptance boundary
+
+Folia is a separate official Minecraft engine, not a Paper configuration profile.
+The reviewed build is 1.21.8 / 6 from PaperMC's v3 API; a dedicated capability
+blocks installation and direct software plans on older agents. The Paperclip
+bootstrap is shared, so bounded identity inspection must recognize the bundled
+Folia API before Paper markers. Unreviewed Paper plugin installs are not exposed.
+Real acceptance uses a small flat world; its result is not a production load or
+third-party plugin compatibility claim.
+
+Folia Egg 1.0.0 is now published after exact-source host CI, signed-release
+verification, trusted-key continuity and committed-catalog checks. Its real
+acceptance confirms TCP status, assigned-port correction, persistent owner
+files and all three saved dimensions over two exit-0/no-OOM cycles. The
+normal shutdown marker is `Saved all worlds`, distinct from Quilt's marker.
+Shared wire/save test helpers are extracted into a dedicated Minecraft module.
+The original Folia banner moved to `gotowe` only after the individual Egg tag.
+No live deployment command or SQL migration was issued by this work.
+
+During testing, the existing independent host updater processed a manually
+requested (`automatic: false`) panel update to rc.25. Its resulting panel
+containers are healthy; an exact retained-resource comparison confirmed that
+all other containers and all retained volumes remained unchanged. This
+observation supersedes the earlier snapshot that the live panel stayed rc.22.
+It does not attribute the manual request to a particular person.
