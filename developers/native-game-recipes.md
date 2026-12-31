@@ -631,3 +631,22 @@ password-file schema privately. No plaintext secret in arguments or console.
 This is functional interoperability with the pinned release, not a claim
 about the vendor's credential security. Ordinary console access includes
 destructive application operations and requires trusted service RBAC.
+
+## Multi Theft Auto native server
+
+Panel **1.0.0-rc.37**, agent **0.5.0-rc.26**, capability
+`service.native-archive.multi-theft-auto.v1`. The original adapter pins three
+official packages: MTA:SA1.6.0 build24159 Linux x64, baseconfig and stock
+resources. Bounded extraction commits one private staging tree atomically;
+third-package failure leaves no partial project and never replaces an owner
+world. Rolling vendor URLs are digest/length pinned and fail closed on drift.
+No downloaded installer executes. Vendor LICENSE/NOTICE stay with downloads.
+
+Descriptor-safe XML enforces gameplay UDP, resource HTTP TCP at+2, ASE UDP
+at+123, slots, bind address, listing and optional join password. The default
+sample omits webadministration resource startup; owner resources/ACL/SQLite
+remain. Native application startup prints the join secret, so an independent
+bounded output relay masks known credentials across chunk boundaries, with
+no delayed tail on ordinary lines. Disable native plaintext log files and
+set the child umask077 to protect its own configuration rewrites. Fixed
+shutdown requests close SQLite normally; do not silently kill on timeout.

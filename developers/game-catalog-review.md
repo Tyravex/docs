@@ -877,3 +877,26 @@ production load or broad mod compatibility is implied. Licensed client and
 matching Together mod are deployment prerequisites.
 
 Source: [official release26.12.24.1](https://github.com/RimWorld-Together/Rimworld-Together/releases/tag/26.12.24.1).
+
+## Multi Theft Auto review and acceptance
+
+Official Linux distribution recommends MTA:SA1.6.0 build24159. Reviewed
+server/baseconfig/resources sizes are12,777,771 /11,372 /6,228,354bytes;
+the Egg guide records each digest. The current native payload starts at
+512MiB with stock play/Freeroam resources. A native probe exposed ncurses
+output unsuitable for the web console; reviewed -n -t -u arguments provide
+plain immediate output. Actual Stop command is shutdown, not quit.
+
+Security acceptance exposed two vendor behaviors: startup logs print the
+join password, and the game rewrites configuration using its own file mode.
+The reviewed supervisor masks the secret before Docker logs, disables the
+second native log copy and applies child umask077. Test redaction across
+every chunk boundary and large lines, immediate public-line delivery,
+discarded oversized stdin, atomic three-package failure, XML entities,
+duplicate keys, symlink/FIFO rejection, allocation correction and actual
+SQLite integrity. Real manager acceptance requires two normal shutdown
+receipts, exit0/noOOM and persistent owner data. No GTA-client join, public
+ASE listing, arbitrary resources or production player-load claim is implied.
+
+Sources: [official downloads](https://linux.multitheftauto.com/) and
+[native server guide](https://wiki.multitheftauto.com/wiki/Installing_and_Running_MTASA_Server_on_GNU_Linux).

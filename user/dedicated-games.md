@@ -842,3 +842,21 @@ list, backup and quit; it also exposes destructive application commands,
 so console permissions should be restricted to trusted collaborators.
 Owner settings, users/worlds and rotating native backups persist. Verify a
 real player join and production resource limits in your own deployment.
+
+## Multi Theft Auto: San Andreas
+
+Use panel RC.37 /agent RC.26 with the native MTA Egg. One service starts
+stock play/Freeroam; custom resources and game modes belong in the same Egg.
+Reserve512MiB RAM /1GiB disk plus player, resources and backup headroom.
+The panel assigns gameplay UDP, HTTP resource TCP at+2 and ASE UDP at+123.
+LAN_ONLY disables ASE listing/query, not network access. Default browser
+and webadministration resources are not started; no administrator account
+or password is supplied. Create your own account through trusted console
+access and upstream ACL guidance. Use optional SERVER_PASSWORD in the panel
+for private game joins; never type credentials into the console.
+
+Native console uses sver, resource commands and shutdown. Owner XML, ACL,
+resource and SQLite data persist. Use Tyravex logs/history: native plaintext
+logs are disabled to avoid vendor password output. Back up the full service
+before changing resources. Verify a licensed GTA client join, public routing
+and production resource limits in your own deployment.
