@@ -301,3 +301,29 @@ This source release does not silently restart an existing deployment.
 
 - [GHSA-8862-65x6-997w](https://github.com/advisories/GHSA-8862-65x6-997w)
 - [GHSA-25qv-j4h4-x525](https://github.com/advisories/GHSA-25qv-j4h4-x525)
+
+## open.mp dedicated server
+
+open.mp has a dedicated compiled recipe, independently written from the
+upstream installation requirements. Version 1.6.7.3218 uses the official
+32,109,734-byte Linux i386 archive, pinned by SHA-256, with bounded extraction.
+The cached Linux amd64 Steam runtime receives a small, separately pinned
+Ubuntu i386 libatomic package through a dedicated derived image. Package
+maintainer scripts are not executed, and upstream copyright files remain.
+
+The JSON adapter preserves Pawn scripts and ordinary owner gameplay settings
+while reapplying the allocated UDP port, bind address, name and capacity.
+Duplicate or dotted keys, malformed section types, non-finite numbers, invalid
+UTF-8, links, special files and a competing legacy `server.cfg` fail before
+replacement. The shared bounded atomic writer persists mode 0600. RCON and
+custom-model HTTP are disabled; the one published listener is gameplay/query
+UDP. `LAN_ONLY` controls master-list announcement, not firewall access.
+
+The accepted recipe uses terminal stdin, `exit`, SIGINT and a 30-second normal
+stop deadline. Real manager acceptance covered two query/console/exit-0 cycles,
+preserved owner state and port reapplication. It is not a load benchmark or
+public-player acceptance. Static SSL supports the stock reviewed components;
+third-party dynamic OpenSSL components need separate compatibility review.
+
+First support is panel 1.0.0-rc.23 and agent 0.5.0-rc.12. The supplied banner is
+unchanged. Publication does not update an existing deployment automatically.

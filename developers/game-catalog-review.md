@@ -474,3 +474,36 @@ Large acceptance stays paused after the unresolved Windows WHEA failures and
 near-minimum physical C: headroom. The task does not relocate shared Docker data,
 run hardware stress tests or clear unrelated resources. Only the two successful,
 labeled NanoLimbo test volumes were removed after publication.
+
+## open.mp lightweight publication checkpoint
+
+The original open.mp Egg 1.0.0 is published at `tyravex.openmp.vanilla-v1.0.0`
+(`e2f02c0ec56d3bbe95783e383363df85087e3444`), with its supplied GTA San Andreas banner unchanged.
+Exact-commit catalog CI passed: 284 tests passed and two existing Windows-only
+skips. The catalog now contains 38 v2 entries and six legacy entries.
+
+Real manager installation and two lifecycle cycles passed in 21 seconds under
+256 MiB RAM and 0.25 CPU. Checks covered actual SA:MP UDP status, capacity,
+console acknowledgement, exit-0/no-OOM normal stops, preserved owner files and
+settings, and correction of a manually edited port. This does not claim public
+discovery or a real player join. A first non-TTY prototype exposed Docker stdin
+reattachment behavior; the accepted recipe uses the existing terminal supervisor.
+
+Signed panel 1.0.0-rc.23 and agent 0.5.0-rc.12 passed their full source and release
+gates. Their signatures, continuity with the prior trusted public keys, source
+identity where present, and published asset digest/size metadata were verified
+before publishing the Egg. German Language Pack 1.2.47 passed all five checks.
+The initial panel CI run caught only formatting in the new regression test;
+the corrected exact commit passed every job before tagging. No gate was bypassed.
+
+Only the successful, labeled and unattached open.mp test volume was removed
+after publication. Existing panel containers, agent and customer services were
+not upgraded. No database migration was necessary.
+
+The inventory is now 154 groups / 161 images:
+33 ready, 17 blocked and 104 pending.
+Nukkit is still a compatibility prototype, not an accepted or published Egg:
+its current upstream uses NetherNet rather than the old RakNet status protocol.
+It requires dedicated TCP signaling/UDP media validation with online
+authentication retained. Heavy server tests remain paused because the Windows
+WHEA fault is unresolved and physical C: storage remains near its reserve.
