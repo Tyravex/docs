@@ -760,3 +760,20 @@ reconciled at each start, while hostname/password and other safe owner settings
 survive. Executable config chains/exec/aliases are rejected without overwriting
 the file. Keep advanced gameplay in native factory/map-pool files. Back up
 owner files before installation updates and preserve upstream notices.
+
+## Garry's Mod
+
+Use panel rc.32 /agent rc.21 with the stable native Sandbox Egg. Allocate at
+least 1 GiB RAM and 8 GiB disk for an empty server; add headroom for players
+and content. Select gm_construct or gm_flatgrass and 1–32 slots. Installation
+remains stopped. Do not expect DarkRP/TTT/Prop Hunt content to be installed.
+
+LAN_ONLY=1 is local mode. For Internet use select 0 and configure your own GSLT
+according to Facepunch in garrysmod/cfg/server.cfg. Keep tokens out of support
+logs. The panel assigns game/query UDP; TCP RCON and SourceTV stay unpublished.
+Use existing service file/console permissions carefully: native console/Lua
+commands can access application files. Normal stop sends quit and waits for
+clean exit. Back up owner files before reinstallation/Steam validation.
+
+[Official setup and accounts](https://wiki.facepunch.com/gmod/Downloading_a_Dedicated_Server).
+Actual public routing, joins, custom add-ons and load require separate deployment tests.

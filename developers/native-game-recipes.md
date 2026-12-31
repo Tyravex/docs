@@ -522,3 +522,24 @@ LAN mode is the default. Internet mode and real public client joins require
 separate deployment checks. The application terminal runs only game commands;
 normal stop sends fixed quit, requires actual clean exit and does not force kill.
 Preserve vendor license notices and original artwork bytes.
+
+## Garry's Mod stable Sandbox
+
+First hosts: panel **1.0.0-rc.32**, agent **0.5.0-rc.21**, capability
+`service.steamcmd.garrys-mod.v1`. Official anonymous Steam App 4020 installs
+stable public Linux srcds_linux and matching bin/garrysmod/bin libraries.
+Retain ThirdPartyLegalNotices.txt. No Wine, proprietary binary redistribution
+or copied community Egg code. Beta/x86-64/dev branches are not selected implicitly.
+
+One Egg provides native Sandbox and reviewed gm_construct/gm_flatgrass choices,
+with bounded 1–32 player slots. Third-party modes, Workshop collections and
+external game content are not installed or advertised as tested. The panel
+assigns one strict identity-mapped gameplay/query UDP port; TCP RCON, SourceTV,
+fixed LAN discovery/client sockets and peer-to-peer launcher modes stay unpublished.
+
+LAN mode is the conservative default. Facepunch requires owner-controlled GSLT
+for public deployments; keep it in the native protected configuration, not a
+support log or borrowed host account. Existing service permissions gate files
+and application console; Garrys Mod console/Lua is powerful and can access
+application files. Normal stop sends quit and must pass raw exit-zero/no-OOM
+checks, never a hidden force kill. Public joins/listing and load remain separate.

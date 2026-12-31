@@ -713,3 +713,33 @@ and the second start corrects an edited port/ZMQ switch. Linux file-boundary
 tests, backend4008, frontend1617, isolated database372, agent unit/vet, types,
 lint, catalog and German/documentation checks passed. No public client join,
 matchmaking/listing or production load is claimed.
+
+## Garry's Mod native source review
+
+Official stable Linux App 4020 reported 6,886,933,903 installed bytes.
+The reviewed ELF32 srcds_linux SHA-256 is
+`d7d2848378044d793b3786e508ba6d87fca352e31d9ed4de1a854ec89b7d04ba`.
+Standard maps gm_construct/gm_flatgrass and upstream ThirdPartyLegalNotices.txt
+are verified in the official payload; they are not redistributed in the Egg.
+Source: Facepunch dedicated-server/server-account documentation and Steam metadata.
+
+Release acceptance requires actual manager installation, native A2S map/mode/slots,
+acknowledged application console output, correct allocated UDP, two fresh starts,
+two clean quit exits/no OOM and owner-file persistence. Default local acceptance
+uses no account secret and proves no public server ranking, authenticated joins,
+Workshop content compatibility or production concurrency. Keep failed attempts
+as evidence and remove only owned test data after publication.
+
+
+### Garry's Mod accepted local evidence
+
+Fresh real-manager installation passed in 175.44 seconds with 4,609,204,509
+measured network bytes. Both cycles parsed gm_construct / garrysmod / Sandbox
+and 16 slots from real A2S, acknowledged a native console command, preserved
+owner files and exited zero without OOM after quit. Reused-volume acceptance
+passed in 43.10 seconds. An earlier Internet-log readiness assumption failed
+for LAN mode; it was stopped cleanly, retained as evidence and replaced with
+actual A2S readiness. Installation explicitly selects -beta public because
+Steam remembers prior beta selections. Backend4010, frontend1617, isolated
+database372, agent unit/vet, types, lint, catalog301 and German/docs passed.
+No SQL migration, live panel update or existing service restart was performed.
