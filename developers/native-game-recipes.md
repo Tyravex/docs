@@ -707,3 +707,7 @@ SIGTERM native cleanup exit143/noOOM, not a persistent-world save guarantee.
 
 Edit native Unreal INI only while stopped; its shutdown writer can replace
 live file edits with the configuration loaded by the current process.
+
+## Operation: Harsh Doorstop native adapter
+
+Panel RC.42 /agent RC.31 adds `service.steamcmd.operation-harsh-doorstop.v1`: anonymous Linux dedicated App950900, public branch, ELF64. Stock AAS-TestMap,1–8 slots,2 GiB RAM /10 GiB disk plus headroom. Authoritative adjacent UDP game/query allocations7777/7778 replace the vendor query default27005. SteamNetDriver owns gameplay; query A2S and engine allocation are tested independently, not misrepresented as proof of direct-IP transport or client authentication. Safe ASCII name validation prevents Unreal argument injection; no literal double quoting. Owner INI/arrays stay untouched. Output-only console, SIGTERM143 with native engine shutdown/noOOM, no persistent-world-save claim.

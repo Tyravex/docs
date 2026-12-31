@@ -915,3 +915,7 @@ with production credentials merely to obtain verbose logs.
 
 Edit native Unreal INI only while stopped; its shutdown writer can replace
 live file edits with the configuration loaded by the current process.
+
+## Operation: Harsh Doorstop stock service
+
+Use the enabled OHD Egg with panel RC.42 /agent RC.31 or newer. Allocate2 GiB RAM /10 GiB disk plus headroom and authoritative adjacent UDP game/query ports, normally7777/7778. First profile: stock AAS Test Map,1–8 slots, native Steam transport. A2S verifies the query endpoint; authenticated client joins, Steam listing, firewall/NAT and player load need deployment checks. A separate direct-IP LAN transport is not included. Names are limited to safe ASCII characters; do not add manual quotes. Owner INI files/arrays are not rewritten; edit only while stopped. No RCON activation, automatic Workshop, join password or client payload. Normal Stop sends SIGTERM and verifies native engine exit143 without OOM or forced kill. Back up before Steam validation/reinstall.

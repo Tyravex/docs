@@ -989,3 +989,7 @@ support is claimed. [Official guide](https://mod.io/g/insurgencysandstorm/r/serv
 
 Edit native Unreal INI only while stopped; its shutdown writer can replace
 live file edits with the configuration loaded by the current process.
+
+## Operation: Harsh Doorstop review
+
+Official dedicated App950900 public build26092802 provides native ELF64,7,006,653,395 installed bytes. Stock A2S confirms name,Test Map (AAS),Harsh Doorstop and8 slots. Default Steam transport does not expose a direct gameplay UDP socket before a client joins; do not claim otherwise from engine logs. A separate LAN experiment opened the game socket but disabled A2S and is excluded. Unreal rebuilds argv and automatically quotes a name with spaces; literal added quotes doubled them. Keep strict name validation and the actually verified argv form. SIGTERM exits143 after world/network cleanup and Game engine shut down, with no OOM or forced kill. Client joins/public listing remain deployment checks. [Official game](https://store.steampowered.com/app/736590/Operation_Harsh_Doorstop/).
