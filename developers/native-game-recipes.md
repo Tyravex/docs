@@ -457,3 +457,26 @@ sockets, preserves owner data and corrects edited ports over two start/stop
 cycles. Public discovery, player joins and load require separate deployment
 checks. The fixed LAN-discovery socket is not published. See the
 [complete Egg contract](https://github.com/Tyravex/tyravex-eggs/tree/main/eggs-v2/games/sauerbraten).
+
+## Necesse
+
+First hosts: panel **1.0.0-rc.29**, agent **0.5.0-rc.18**, capability
+`service.steamcmd.necesse.v1`. The original Linux amd64 adapter uses anonymous
+Steam App 1169370 and its bundled Java 17 runtime. At acceptance this was
+Necesse 1.4.1 /Temurin 17.0.21.1+2. Steam branch updates and Egg versions are
+separate. Vendor files and notices remain unchanged.
+
+Use the reviewed application stdin terminal: detached non-TTY Java input only
+processed the first command in the initial test. The accepted recipe sets TTY,
+keeps stdin open and confirms players/save/stop independently. Stop is fixed
+to `stop`; require current-start world-save and SERVER_STOPPED receipts, exit
+zero and no OOM. A zero exit alone is insufficient. No forced kill is used by
+normal stop. A random LAN-discovery socket remains unpublished.
+
+The compiled arguments and a bounded flat SaveData adapter reapply the panel's
+game UDP allocation. Owner settings persist at mode 0600; linked, special,
+oversized and ambiguous nested input fails unchanged. WORLD_NAME is a safe
+filename stem, never a path. A changed world name preserves the previous ZIP.
+Heap is 70% of container memory; a conservative minimum is 1 GiB RAM /2 GiB
+disk. The existing permission system controls console and files. No SQL change
+or live service restart is needed to add the compiled recipe.

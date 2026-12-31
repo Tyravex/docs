@@ -647,3 +647,19 @@ The ready Egg requires panel rc.28 and agent rc.17; the original draft remains
 historical evidence, not an alternative executable profile. Its banner moves
 to gotowe only after matching signed host releases and the individual Egg tag.
 No live services are restarted and no SQL migration is required by this recipe.
+
+## Necesse native acceptance
+
+One Egg covers three original banner variants. Public Steam depot metadata
+reported 114,521,136 download bytes /304,230,157 installed bytes. These figures
+are metadata, not network-transport totals. A fresh real manager installation
+and two complete start/players/save/stop cycles passed in 66.39 seconds with
+267,004,428 measured received bytes. Initial non-TTY console attempts failed;
+they were not accepted as working support. TTY processing passed both a reused
+test world and a fresh installation.
+
+Evidence checks the actual bound game UDP, allocated-port correction, private
+configuration permissions, retained owner settings, nonempty CRC-valid ZIP
+worlds and saved shutdown receipts from each current start. No user secret,
+real client join, public discovery or multiplayer load is included. Only owned
+test data is removed after signed host releases and the individual Egg tag.

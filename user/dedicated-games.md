@@ -707,3 +707,21 @@ console displays output only. Stop uses SIGINT and shows actual exit 130;
 this server does not expose a reviewed save/quit command. Installation does
 not start the service or announce it publicly. Real Internet routing, joins
 and public discovery should be tested separately on the deployment network.
+
+## Necesse
+
+Use a node advertising `service.steamcmd.necesse.v1` (panel rc.29 /agent rc.18).
+Allocate at least 1 GiB RAM and 2 GiB disk; populated worlds may require more.
+The panel allocates one game UDP port, normally 14159, and reapplies it at each
+start. Extra LAN-discovery sockets are not published. Installation stays stopped.
+
+WORLD_NAME selects or creates a ZIP world. Choose 1–32 ASCII letters/digits,
+hyphens or underscores, starting with a letter/digit. A changed name does not
+delete the previous world. MAX_PLAYERS accepts 1–32; PAUSE_WHEN_EMPTY defaults
+to true. Owner settings, including an optional join password, remain in
+cfg/server.cfg. Keep that file and saves/worlds in service backups.
+
+The application console supports players, save and stop without a host shell.
+Normal stop must confirm the world was saved; inspect logs if the outcome is
+unconfirmed. Three banner images are artwork choices of the same Egg. Public
+routing, real player joins and production load need separate deployment checks.
