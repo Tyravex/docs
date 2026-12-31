@@ -873,3 +873,15 @@ output-only. Stop ends the temporary lobby using SIGINT (exit130), while
 private settings.ini and other owner files persist. Redis and UDP-event
 integrations are disabled. Verify client joins and public routing in your
 own deployment; isolated acceptance does not claim gameplay load coverage.
+
+## Puck stock service
+
+Select the enabled Puck Egg on panel RC.39 /agent RC.28 or newer. Allocate
+512 MiB RAM /1 GiB disk plus headroom, one TCP+UDP identity port (30609 by
+default), and working Steam/vendor connectivity. The initial profile uses
+the stock public mode, up to12 slots, no mods/voice/password or music library.
+PUBLIC=false means unlisted, not access-restricted. The adapter clears an
+owner password before startup because the vendor logs config verbatim.
+Other owner rules/game-mode JSON remain. Console is output only; normal
+Stop sends SIGINT. Verify client joins, public routing and match load in
+your own deployment. Back up files before Steam validation/reinstallation.

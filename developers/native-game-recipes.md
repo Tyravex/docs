@@ -664,3 +664,17 @@ integrations. Reuse descriptor-safe bounded atomic file writes and private
 bundle extraction. The vendor does not implement operator stdin; do not
 advertise a console-command capability. SIGINT exit130 ends the ephemeral
 lobby, not a save-world command. Client joining remains a deployment check.
+
+## Puck stock native adapter
+
+Panel RC.39 /agent RC.28 adds `service.steamcmd.puck.v1`: official Linux
+App3481440 stable public, ELF Puck, one identity port shared by UDP gameplay
+and TCP browser. Do not reuse older 7777/7778-only assumptions. Bounded
+atomic JSON preserves owner rules but manages allocation/name/slots/listing;
+no mods, voice, join password or music library in the first tested profile.
+The vendor prints config verbatim, so owner password is cleared deliberately.
+Use network restrictions for private deployments; unlisted is not private.
+Backend/Steam connectivity remains required. Vendor UPnP attempts do not
+replace explicit Docker allocation and routing. Console output only;
+SIGINT verified exit0/noOOM, empty-match cancellation and closed listeners.
+Client joins and production player load remain deployment acceptance.

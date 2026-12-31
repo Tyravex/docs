@@ -923,3 +923,15 @@ removed; original banners are retained under `problematyczne`.
 Sources: [CryoFall setup](https://wiki.atomictorch.com/CryoFall/Server/Setup),
 [LMP release](https://github.com/LunaMultiplayer/LunaMultiplayer/releases/tag/0.29.2),
 and [Clone Hero guide](https://wiki.clonehero.net/books/guides-and-tutorials/page/online-multiplayer).
+
+## Puck current-build review
+
+Official App3481440 provides a small native Linux dedicated server. Actual
+startup requires Steam and vendor backend authentication; a network-none
+process did not become ready. With connectivity, stock public mode loaded
+and both TCP/UDP bound the same assigned port. SIGINT exited0/noOOM.
+The selected empty music path prevents the stock metadata library from
+being offered; no audio/client music downloads or playback are added.
+Password support is deferred because the application prints config into
+logs. Fresh real-manager acceptance passed in43.40s with two actual
+TCP/UDP, owner-persistence and clean SIGINT cycles. [Official game](https://store.steampowered.com/app/2994020/Puck/).
