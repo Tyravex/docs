@@ -1311,3 +1311,35 @@ reports app ID 0, so that field is not used as a readiness identity claim.
 [Publisher hosting](https://wiki.holdfastgame.com/Server_Hosting) and
 [configuration](https://wiki.holdfastgame.com/Server_Configuration) are references,
 not copied installer/launcher code. Minimum panel RC.56 / agent RC.45.
+
+## FortressCraft Evolved: native lifecycle remains unverified
+
+On 2027-01-01, official Steam App 443600 branch `linux_server_headless`, build
+4522334, installed anonymously: 8,161 files / 4,338,380,074 bytes. The native
+ELF64 `FC_Linux_Universal.x86_64` has SHA-256
+`b78a04208b6c0b346651a8ed65e4ab4cc1e3567e007fd45a761816e4dd489568`.
+Linked dependencies resolved; no loose audio files were present. Vendor launch
+scripts were not copied or executed. Installed example INIs informed the original
+isolated test configuration; all vendor notices remain untouched.
+
+Four bounded 1-CPU / 8-GiB probes used private fixture credentials, no published
+host ports, assigned UDP 32690 and private RCON TCP 32691. Fresh-world starts
+reached the native ready marker and positive RCON authentication. Explicit quit
+acknowledgements did not lead to normal process exit within the test deadline.
+All four containers required test cleanup and ended 137 without OOM; this is a
+failed lifecycle acceptance, not a successful shutdown. Reloads after forced
+cleanup also produced null-reference errors and did not prove world readiness.
+RCON responsiveness alone is not a running-world or save-integrity assertion.
+
+The legacy Mono XML serializer initially failed to find `gmcs`. The documented
+`MONO_XMLSERIALIZER_THS=no` mode removed those compiler exceptions on a fresh
+volume, but did not solve normal shutdown. No binaries were patched, no
+authentication was bypassed, and no forced-kill fallback is advertised as Stop.
+The Windows available-memory reserve stayed above 30 GiB throughout these probes.
+
+No ready Egg, minimum host version or release tag is published. The original
+banner remains checksum-tracked in the problematic queue. Reconsider only after
+two normal authenticated save/shutdown/reload cycles and owner-data preservation
+pass on a maintained native distribution. Player joins, public networking and
+gameplay were not tested. See the [community dedicated-server reference](https://steamcommunity.com/sharedfiles/filedetails/?id=788739671)
+and [Mono runtime option reference](https://manpages.debian.org/experimental/mono-runtime-common/mono.1.en.html).
