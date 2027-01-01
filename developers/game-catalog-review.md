@@ -105,7 +105,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | frozen-flame | [Frozen Flame](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/frozen_flame/egg-frozen-flame.json) | Pending implementation and native acceptance |
 | ftb-server | [FTB Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/ftb/egg-ftb-installer.json) | Pending implementation and native acceptance |
 | garrys-mod | [Garrys Mod](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gmod/egg-garry-s-mod.json) | Published: original stable Sandbox Egg1.0.0, panelrc32 /agentrc21; fresh A2S/console/clean-quit acceptance and matching signed hosts passed |
-| glowstone | [Glowstone](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/glowstone/egg-glowstone.json) | Pending implementation and native acceptance |
+| glowstone | [Glowstone](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/glowstone/egg-glowstone.json) | Deferred pending dependency maintenance: native stable lifecycle passes, but both official channels contain affected dependencies |
 | gomint | [GoMint](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/gomint/egg-go-mint.json) | Deferred: both official downloadable packages bundle affected Log4j Core 2.13.3; no executable acceptance claimed |
 | grand-theft-auto-connected | [Grand Theft Auto Connected](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/gtac/egg-grand-theft-auto-connected.json) | Published; isolated native lifecycle accepted |
 | ground-branch | [Ground Branch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ground_branch/egg-ground-branch.json) | Pending implementation and native acceptance |
@@ -1506,3 +1506,42 @@ References: [upstream project](https://github.com/gomint/gomint),
 [RC6 release](https://github.com/gomint/gomint/releases/tag/1.0.0-RC6),
 [official latest package](https://gomint-artifacts.s3.amazonaws.com/latest.zip) and
 [Apache security advisory](https://logging.apache.org/security.html).
+
+## Glowstone distribution and dependency review
+
+Reviewed official stable 2021.8.0 and the development artifact currently selected
+by the upstream download page on 2027-01-01. The moving links resolve to older
+artifacts; repository activity alone does not establish a newer binary.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 2021.8.0 / Minecraft 1.12.2 | 23977310 | `825b38efc340c1489ce91f31a50e3a632438dde92e5770f2d84486314d42cbbd` |
+| 2022.6.1-SNAPSHOT / ff895ec / Minecraft 1.19 | 49319715 | `1e042b7b5d6885c20eb0cb1c1b499faf3f39d1aee9a1439e39f848f03b123fe2` |
+
+Both packages generated configuration successfully on Java 21. The stable package
+additionally passed two loopback Minecraft status requests, two ordinary `stop`
+operations with exit 0/no OOM, persistent worlds/world/level.dat and an owner file.
+The development server also bound its game listener and stopped/saved with exit 0,
+but its fixture expected the stable readiness text rather than its `Done!` marker;
+that attempt is retained as a failed readiness assertion, not a server crash or
+a completed acceptance test. Neither test joined players or loaded owner plugins.
+
+Offline Maven inventory and OSV matching covered 159 package/version records
+across both artifacts, with 40 affected records. For example, bundled SnakeYAML
+1.19 (stable) and 1.30 (development) match the reviewed high-severity
+CVE-2022-25857 advisory; both also bundle Netty 4.1.65.Final with published
+advisories. These are dependency findings: some affected features such as HTTP/2
+or administrative YAML parsing may not be remotely reachable in this deployment.
+No exploit or remote-reachability claim is made. The development server also
+reported an unavailable LibraryLoader during the empty-server fixture.
+
+The official site explicitly limits production suitability, including survival.
+Do not present a bootable legacy package as a fully maintained production recipe.
+An identifiable rebuilt distribution, dependency review and corrected native
+manager acceptance are required before publication. No ready Egg, minimum host
+version or Egg tag is created. The original banner stays in the problematic queue.
+
+References: [official downloads and limitations](https://glowstone.net/),
+[stable release](https://github.com/GlowstoneMC/Glowstone/releases/tag/2021.8.0),
+[OSV batch API](https://google.github.io/osv.dev/api/#osvquerybatch) and
+[reviewed SnakeYAML advisory](https://github.com/advisories/GHSA-3mc7-4q67-w48m).
