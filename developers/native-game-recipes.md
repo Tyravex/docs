@@ -755,3 +755,7 @@ Renown normal shutdown rewrites its INI cache and strips unknown owner sections.
 ## HumanitZ compiled Linux branch
 
 Panel RC.52 / agent RC.41 adds App 2728330, linuxbranch build 26602664. Branch selection is compiled and bound to this exact app and recipe; no remote beta, password or launch flags are accepted. Verify ELF64 before execution. Private mode-0600 settings preserve owner comments, world rules, search identity, save interval and GVAS files. Installed reference data seeds only missing configuration. One Egg selects PvE/PvP; blank SAVE_NAME preserves the owner world or uses DedicatedSaveMP. RCON and VoIP are disabled. Normal SIGINT cleanup returns 130 without OOM. Linux CI now runs the focused Renown parser/process and HumanitZ file-boundary suites.
+
+## Plains of Pain native JSON
+
+Panel RC.53 / agent RC.42 adds Steam App 2227360, public installed build 27790895. Start the verified native ELF64 directly with a compiled config path; do not execute vendor scripts. Private bounded JSON retains owner world/seed/size and safe data paths. Require mapId 1024; older maps fail closed rather than silently resetting. Reapply allocated game/query UDP and ttr=0 before launch. Precreate descriptor-anchored data directories before native logging. Never deserialize native binary save files. Linux CI adds ten boundary cases; actual-agent acceptance requires two A2S-positive cycles, retained owner data and SIGINT exit zero without OOM.

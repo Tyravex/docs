@@ -963,3 +963,7 @@ Requires panel RC.51 / agent RC.40. Native Linux stock Survival Egg with two adj
 ## HumanitZ
 
 Requires panel RC.52 / agent RC.41. One native Linux Egg selects PvE/PvP, uses the reviewed linuxbranch, defaults to 6 GiB RAM / 4 GiB disk, retains owner settings and GVAS worlds, and reserves two adjacent UDP ports. Blank SAVE_NAME preserves the existing world. Joining and administrator passwords remain private; blank administrator input preserves a valid owner value or generates a random one. Console is output only; Stop sends SIGINT and verifies native cleanup. Back up the entire stopped service. RCON and VoIP are disabled. A2S, public discovery, authenticated player joins, mods, pending-player-state flush and load need deployment tests.
+
+## Plains of Pain
+
+Requires panel RC.53 / agent RC.42. One native Linux Egg exposes world identifier, seed, size and difficulty. Blank world/seed/size retains valid owner configuration; first defaults are 1/777/11. Only mapId 1024 is reviewed; plan an older-map migration separately. Default 3 GiB RAM / 2 GiB disk needs world and backup headroom. Two adjacent UDP allocations provide game and A2S query. Optional joining password stays in private JSON, outside native argv/logs. Stop sends SIGINT and verifies exit 0 without OOM. Console is output only. Back up the complete stopped service, including configs/tyravex.json and userdir. Player joins, public routing, pending-player-state flush, mods and load capacity require deployment tests.
