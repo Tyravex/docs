@@ -1212,3 +1212,41 @@ The supplied San Andreas Multiplayer banner is a selectable gallery choice in th
 ## Plains of Pain native review
 
 App 2227360 installed build 27790895 (metadata API snapshot 26641755): 308 files / 741,017,154 bytes. ELF64 SHA-256 ae532b760121fb2d4141db6be425f433a56ee5a2c83d6a4d503c36d9a5361a13. No audio files were found. Two native probes verified game/query UDP 32650/32651, positive A2S name, native world/profile files, owner configuration and SIGINT exit 0 without OOM. The initial vendor log directory exception is addressed by creating the bounded private data directory before startup. Empty native memory peaked around 1.61 GB, not a player-capacity claim. Tests use mapId 1024 and small world size 11. Public routing, authenticated client joins, pending-player-state flush, mods and larger-world load remain deployment checks. [Publisher announcement](https://steamcommunity.com/app/2218970/discussions/0/4336482437895967889/).
+
+## Frozen Flame: readiness and configuration retention deferred
+
+Steam dedicated App1348640/public build27709206 supplies a native Linux ELF64
+server. The server-only install contains55files /2,221,067,979bytes; the main
+binary SHA-256 is05ca846277778c3e2f50f79164a398f649e29ea7036f4210547750eeea5b02fd.
+All linked dependencies resolved and no separate audio files were downloaded.
+Vendor notices remain intact; reference launch scripts were not copied or run.
+
+Three isolated, unpublished12GiB/one-CPU runs generated GVAS world data and
+stopped on SIGINT with exit130, without OOM or signal11. This is not sufficient
+application-readiness or authenticated player-join evidence. The stock library
+at FrozenFlame/Binaries/Linux/steamclient.so lacks SteamClient023 requested by
+the native executable. A separately reviewed ELF64 redistributable from the
+same installed app's linux64 directory removed that mismatch and opened both
+assigned game and query UDP ports. A2S queries still timed out on loopback and
+the container's own IPv4 address. The game TCP listener did not answer the
+limited HTTP status probes; its protocol must not be assumed to be HTTP.
+Client-interface SteamUser/SteamFriends warnings remain inconclusive for a
+dedicated server. No Steam/EOS authorization, TLS check or anti-cheat protection
+was disabled and no proprietary executable was patched.
+
+The native process also removes Game.ini and Engine.ini during shutdown.
+Private owner settings and world files survived while running, but a future
+integration must retain the latest safe INI configuration across clean stops
+and restarts. SDK compatibility, safe large-library replacement, real network
+readiness and two complete managed lifecycle cycles must all be proven before
+publishing this Egg. Save generation alone must not be labeled healthy.
+
+No ready Egg, minimum host version or release tag is created from this review.
+The original supplied banner is checksum-tracked in the problematic queue;
+this denotes an unresolved acceptance requirement, not a disk-size limit.
+The raw test logs remain private. Current reference guidance recommends about
+10GiB for small servers; the test process used about7GiB even with no players.
+Do not advertise that observation as a player-capacity guarantee.
+
+Sources: [publisher server repository](https://github.com/misterialgames/FrozenFlameServer)
+and [publisher settings reference](https://github.com/misterialgames/FrozenFlameServer/blob/main/docs/SETTINGS.md).
