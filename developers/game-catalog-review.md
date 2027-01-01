@@ -1203,3 +1203,8 @@ Renown follow-up: the initial configuration-only tick setting did not change the
 ## HumanitZ native review
 
 App 2728330 linuxbranch build 26602664: 39 files / 1,551,596,669 bytes. ELF64 SHA-256 f1cca8317f8f4423cfd9caecc04303ce5d0cc0ff2320c065dcb6543e743aaca6. No audio files were found. Two native probes retained private owner configuration and GVAS saves, verified game/query UDP 32630/32631, and exited 130 after SIGINT engine cleanup without OOM or signal 11. The second probe measured about 3.24 GB anonymous memory plus 662 MB file cache, with 4.48 GB peak. Default 6 GiB RAM / 4 GiB disk is not a player-capacity guarantee. A2S replies were not verified. Vendor guidance mentions RCON for ping and some client connections; this contract does not publish plaintext RCON. Public discovery, authenticated game joins, mods, pending-player-state flush and load remain deployment checks. [Official Linux guide](https://humanitz.wiki.gg/wiki/Dedicated_Linux_Server:_Manual_Install).
+
+
+## SA-MP artwork in open.mp 1.0.1
+
+The supplied San Andreas Multiplayer banner is a selectable gallery choice in the existing open.mp Egg, preserving its original default banner. No duplicate legacy runtime or game-client assets are added. Official open.mp 1.6.7.3218 and archive SHA-256 remain unchanged. Real manager acceptance was repeated on agent RC.41 source with native installation, two lifecycle cycles, actual SA-MP UDP status, console acknowledgement, exit-0/no-OOM stops, owner-data preservation and allocation correction. The full catalog and exact-commit CI passed before the Egg artwork patch tag. Minimum panel RC.23 / agent RC.12 is unchanged. No live service was upgraded. Public routing and real GTA client joins remain deployment checks.
