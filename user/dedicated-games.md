@@ -990,3 +990,20 @@ credential. Console is output only. Native SIGINT stops the tested server with
 exit 0; back up stopped configurations and moderation `state` files. Rounds are
 temporary, not saved worlds. Native probes are not client-join/public-routing or
 player-load certification. See the Egg guide for the full verification limits.
+
+## Satisfactory
+
+Requires panel RC.57 / agent RC.46. Allocate primary UDP/TCP and reliable TCP at
+primary + 1, reserve 8 GiB RAM / 16 GiB disk by default, and use 1–4 slots.
+Provide a separate administrator password before the first start. Initial
+ownership/world creation completes privately before public startup. Join password
+is optional. Stock Grass Fields is tested; other starting regions and public
+client joining need deployment checks. Region/world settings do not replace an
+existing save. Console is output only.
+
+Stop explicitly saves and uses authenticated API shutdown. Back up the entire
+stopped volume, including hidden home, server settings, private control state and
+certificates. The in-game Server Manager may ask you to trust the service-owned
+certificate. Check the fingerprint; do not disable TLS validation. If initialization
+was interrupted or application tokens were revoked, reconcile the integration
+state instead of blindly reinstalling or recreating a world.

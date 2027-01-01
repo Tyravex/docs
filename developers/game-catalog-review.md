@@ -1343,3 +1343,39 @@ two normal authenticated save/shutdown/reload cycles and owner-data preservation
 pass on a maintained native distribution. Player joins, public networking and
 gameplay were not tested. See the [community dedicated-server reference](https://steamcommunity.com/sharedfiles/filedetails/?id=788739671)
 and [Mono runtime option reference](https://manpages.debian.org/experimental/mono-runtime-common/mono.1.en.html).
+
+## Satisfactory native lifecycle review
+
+Reviewed official App 1690800 public build 27395949 on 2027-01-01. The dedicated
+Linux payload has 1,182 files / 2,908,548,599 bytes; no loose audio files were found.
+ELF64 Engine/Binaries/Linux/FactoryServer-Linux-Shipping SHA-256
+046f1eacec5431292ee3460360b55fe9b75886efd24de3e32d61b10d442084b4. Linked dependencies resolve in the reviewed native runtime.
+
+Private native probes verify local certificate/hostname validation, initial owner
+claim, issued application token, explicit save, reload of the same four-slot world
+and authenticated API Shutdown exit 0 without OOM. Proposed-launcher probes also
+verify loopback-first initialization, switch to the assigned public bind address
+only after ownership, retained world and controlled name/password updates. Initial
+test-client schema/timeout mistakes are retained as failed attempts, not passed
+native acceptance. Current request fields include mapName, bSkipOnboarding and
+gameModeSettings; API availability pauses while a world loads.
+
+Two distinct port numbers are required: primary UDP/TCP and reliable TCP at +1.
+The official default reliable port 8888 is replaced by the service allocation.
+The native client protocol, authenticated player joins, external routing, other
+starting regions, modded factories and sustained load remain deployment checks.
+Closed manifest, filesystem/API boundaries, type/build regressions and full real
+agent-manager install/start/stop/restart are publication gates. Minimum panel
+RC.57 / agent RC.46. No existing live service is upgraded by this catalog change.
+
+[Dedicated server reference](https://satisfactory.wiki.gg/wiki/Dedicated_servers)
+and [API reference](https://satisfactory.wiki.gg/wiki/Dedicated_servers/HTTPS_API).
+
+Full isolated agent-manager acceptance completed in 104.70 seconds: installation,
+two starts, the same saved session, four-player allocation, verified local TLS,
+all assigned sockets and an owner-created file retained across the restart.
+Both API stops exited 0 without OOM. A fresh initialization-time stop test also
+saved and exited 0 before public startup. The installed binary/build were then
+checked independently through a read-only volume mount. Twenty-one new Linux
+boundary cases cover private filesystem targets, native field validation and
+bounded authenticated HTTPS; they run in the normal Linux agent test suite.

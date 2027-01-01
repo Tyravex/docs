@@ -784,3 +784,25 @@ has output-only console and SIGINT/0 shutdown. Linux configuration tests include
 duplicate directives, malformed rotation scopes, oversized files and symlink/FIFO
 targets. Real manager acceptance must verify selected profile, private configuration,
 native A2S, assigned sockets, owner retention and exit-zero shutdown across two starts.
+
+## Satisfactory: private bootstrap and native API supervision
+
+Panel RC.57 / agent RC.46 adds official Steam App 1690800, public Linux branch.
+The recipe owns game UDP/TCP and reliable TCP at primary + 1. The native path is
+Engine/Binaries/Linux/FactoryServer-Linux-Shipping; vendor wrappers are not run.
+Initial ownership and world creation use an unpublished loopback-only process.
+Actual assigned listeners must be verified before sending credentials. A saved,
+stopped initial world is required before public startup. A durable creating marker
+prevents repeating an uncertain world creation after a crash.
+
+The local API client uses the service certificate with peer and hostname checking,
+bounded replies, no redirects and a closed function allowlist. It does not enable
+the native insecure-local-access option. Application tokens remain private and
+are checked after password changes; the native returned player token must not be
+mistaken for a new administrator token. Revoked integration tokens fail closed.
+
+SIGTERM becomes explicit SaveGame plus authenticated Shutdown, accepted only on
+native exit 0. Output redacts known credentials and token-shaped strings and drops
+oversized lines rather than printing split credentials. The entire persistent
+volume is the backup boundary, including hidden home, server settings, private
+control state and TLS files. Initial region/world fields never erase owner saves.
