@@ -1737,3 +1737,58 @@ References: [Geyser supported versions](https://geysermc.org/wiki/geyser/support
 [Purpur build API](https://api.purpurmc.org/v2/purpur/26.3/2662),
 [Guava advisory](https://github.com/advisories/GHSA-xxph-c9ww-hj94) and
 [OSV API](https://google.github.io/osv.dev/api/#osvquerybatch).
+
+## Magma Neo: native probes pass, publication deferred
+
+Reviewed on 2027-01-01. The official Maven distribution selected by this review
+is Magma Neo 21.1.70-beta for Minecraft 1.21.1, with NeoForge 21.1.228 and Java 21.
+The upstream website explicitly describes 1.21.1 as early development. The
+18,705,295-byte launcher matches the publisher's SHA-256:
+`c7c6b50cc406a31fd845f101a53b935175b2d33fafccc942d247fb5749096eb8`.
+The separately reviewed source HEAD is
+`709546f58373c593efbb9e4834b076c595cfc0a0`; this does not establish that it is
+the exact source commit used for the published Maven binary.
+
+Two isolated, native Linux Java 21 cycles pass in 96.12 and 29.70 seconds.
+The server answers Java status, executes ordinary application-console commands,
+saves a test block and retains it across restart. Both normal `stop` operations
+exit 0 without OOM, and the world and owner fixture remain present. A separate
+fresh-volume installation-only probe completes in 60.54 seconds, exits 0 and
+verifies generated installation metadata and server libraries without creating
+a world or EULA file. Its original small Java adapter invokes public upstream
+installation APIs and does not invoke game bootstrap. The ordinary launcher
+does not provide this separation: `--help` and `--installServer` are not
+recognized installation-only commands in the reviewed implementation.
+
+Publication is nevertheless deferred. An inventory of installed Maven-path
+identities and embedded launcher metadata finds 144 package/version pairs,
+including 16 versions with published OSV advisory matches. Runtime launch
+arguments reference affected versions of Guava, protobuf-java, Netty,
+commons-lang3, Log4j, jline-reader, plexus-utils, junit and lz4-java. Other
+findings concern installation tools or libraries absent from the final runtime
+argument file. An argument-file reference does not prove that an affected
+feature is reachable, and no exploitation or authentication bypass is tested.
+The inventory is not a complete SBOM or a claim that every reported issue is
+remotely exploitable.
+
+The launcher pins and verifies its dependency list. Arbitrarily changing JARs
+in the installation is therefore not a supported maintenance solution: normal
+launch may restore the old files, and library/API/module compatibility would
+need a separately maintained, explicitly identified distribution with its own
+acceptance tests. No vendor binary is silently repacked, no signatures or
+hash checks are disabled, and no authentication or client verification is
+changed to make the probe pass. Vendor license notices remain intact.
+
+No ready Magma Egg, minimum host version or release tag is assigned. Resume
+after a reviewed maintained distribution or an explicitly supported dependency
+baseline is available; then add compiled installer policy, bounded installation
+postconditions, private controls, administrator-owned ports, software detection,
+and full agent-manager lifecycle/backup/restore acceptance. Existing Minecraft
+engines and services remain unchanged. Actual client joins, third-party
+mods/plugins, private RCON, public routing and player load were not tested.
+
+References: [official downloads and beta warning](https://magmafoundation.org/downloads),
+[installation documentation](https://magmafoundation.org/docs/installation),
+[official Maven repository](https://repo.magmafoundation.org/),
+[Magma Neo source](https://github.com/magmafoundation/Magma-Neo),
+and [OSV query API](https://google.github.io/osv.dev/api/#osvquerybatch).
