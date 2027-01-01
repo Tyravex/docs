@@ -1616,3 +1616,29 @@ file retention, port correction and refusal of Staging wipe. Game-client joins,
 public routing, player load and cross-branch world conversion are not certified.
 
 Final Rust Staging acceptance: native build 27807961, complete matching Steam BetaKey/installation receipt, two real-manager saved-world cycles in 64.41 seconds, private console, managed UDP, owner files and refused automatic wipe. Minimum available Windows RAM: 29059846144 bytes. Ten selected Linux boundary tests, 513 backend suites / 4102 tests, 337 frontend files / 1619 tests, 39 public-type tests and 70 isolated PostgreSQL/Redis suites / 375 tests passed. No live panel, agent or existing service was changed. Player joins, public routing, load and production-world conversion remain deployment-specific.
+
+## RimWorld Open World: unsupported runtime
+
+Reviewed on 2027-01-01. The official D12-Dev/OpenWorld latest release remains
+v1.0.4 (2023-05-05). Its official linux-x64.zip is 329,666 bytes, SHA-256
+dba0571b82ea2df2762d1b7640d58ee64be1290d0b22248d606c729ac1347d22.
+Static ZIP inspection found six entries and no audio assets. The shipped
+OpenWorldServer.runtimeconfig.json explicitly targets netcoreapp3.1 and
+Microsoft.NETCore.App 3.1.0; this is artifact evidence, not an inference from age.
+
+The upstream installation guide still requires .NET Core 3.1. Microsoft ended
+support for that runtime on 2022-12-13. No unsupported runtime was installed,
+no server code was executed, and no broad runtime roll-forward was forced.
+No exploit or remote reachability claim is made. This old Open World project
+is distinct from the already reviewed RimWorld Together adapter.
+
+Do not publish an installable Egg, invent a minimum host version or create a
+release tag for this unresolved runtime. Revisit when upstream publishes a
+supported-runtime build, then repeat native save/stop/restart and port tests.
+The unchanged supplied rimworld-open-world banner is classified as problematic.
+
+Sources:
+
+- https://github.com/D12-Dev/OpenWorld
+- https://github.com/D12-Dev/OpenWorld/releases/tag/v1.0.4
+- https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
