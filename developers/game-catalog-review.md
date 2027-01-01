@@ -1642,3 +1642,29 @@ Sources:
 - https://github.com/D12-Dev/OpenWorld
 - https://github.com/D12-Dev/OpenWorld/releases/tag/v1.0.4
 - https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
+
+## Clusterio Standalone: pinned local stack
+
+Reviewed on 2027-01-01. Clusterio 2.1.2 requires Node ^22.18.0 or >=24.2.0.
+The original adapter pins Node 24.24.0 LTS and Factorio Headless 2.1.28,
+uses a SHA-512 npm lock with lifecycle scripts disabled and retains vendor notices.
+The dependency audit reports zero advisories at review time; it does not certify
+absence of vulnerabilities. One controller, one loopback-approved host and one
+managed Factorio instance form one service. Viewer permissions deny native power actions, console input, private logs,
+instance creation, allocation/configuration changes, host administration and
+remote code installation. Native instance configs and all bootstrap/RCON/Factorio
+credentials remain outside the editable project. Only a fixed relative link
+from private runtime state projects saved worlds into the public Files tree;
+ordinary project backups include worlds without exposing native config secrets. HTTPS uses a private per-service certificate verified
+by internal clients; public access needs an administrator-maintained trusted
+reverse proxy/certificate. RCON is loopback-only, with native --rcon-bind IP:PORT.
+Two direct offline cycles preserve a saved Lua marker. Publication additionally
+requires real-manager lifecycle, role/port guards and repository regression gates.
+No player-capacity, client-join, public-routing, external-cluster or mod compatibility
+claim is made. Full stopped-volume backups must include hidden controller/TLS state.
+
+Sources: https://github.com/clusterio/clusterio/releases/tag/v2.1.2 ;
+https://nodejs.org/dist/v24.24.0/SHASUMS256.txt ;
+https://factorio.com/get-download/2.1.28/headless/linux64
+
+Final acceptance: two real-manager cycles in 49.77 seconds preserve a saved Lua marker, assigned UDP/HTTPS and private RCON. Native viewer management denials, private administrator Stop followed by panel Stop and stack exit 0 without Docker OOM passed. Minimum available Windows RAM: 34572103680 bytes. Twenty-four Linux boundary tests, 4105 backend tests, 1619 frontend tests, 39 public-type tests and 375 isolated PostgreSQL/Redis tests passed. Client joins, public routing, external clusters, mods and player load remain deployment-specific. The live Docker panel and existing agents/services were not upgraded or restarted.
