@@ -733,3 +733,7 @@ Panel RC.46 /agent RC.35 adds anonymous public Linux Steam app619960 with native
 ## Los Angeles Crimes Online native Unity adapter
 
 Panel RC.47 /agent RC.36 adds pinned official Linux2.0.1 server ZIP with fixed digest/size and one assigned UDP port. The modular adapter preserves owner settings and private Unity HOME/XDG state while enforcing allocation, admin lockdown, anti-cheat and panel-owned restart timing. Empty administrator/roleplay secrets generate persistent private credentials without argv/log exposure. Strict bounded atomic parsing rejects duplicate global keys, misplaced managed settings and special files. No native input console or host IPv6 modification is required.
+
+## Nuclear Option native Steam adapter
+
+Panel RC.48 /agent RC.37 adds App3930080 Linux/public with ELF64 validation and fixed headless arguments. Bounded atomic private JSON rejects duplicate keys, special files, oversized content and nonfinite numbers. Allocation overrides both adjacent UDP ports at every launch. Owner mission rotation, staff, bans, timing and unknown settings survive restarts. Descriptor-anchored mission/telemetry/XDG directories reject symlinks. No input console or optional remote-command TCP interface is enabled.

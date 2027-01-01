@@ -1095,3 +1095,7 @@ The supplied original onset.png is checksum-tracked in the problematic queue.
 Only the owned cache volume is removed; evidence and shared runtime images stay.
 Sources: [official server guide](https://dev.playonset.com/wiki/DedicatedServer)
 and [official configuration](https://dev.playonset.com/wiki/server_config).
+
+## Nuclear Option native review
+
+Reviewed App3930080 build27636054 /version0.35.4: 240 files, 1,291,010,485 bytes. Native ELF64 SHA-25661c388a1cd661a6230c857fd66de0cec86a1ec497d5f6df1b7f1d585263be19f. No audio files were present; all native dependencies resolved in the reviewed runtime. Two native probes reached Steam login and waiting-for-players readiness, preserved private owner state and ended SIGINT exit0/noOOM. Assigned query UDP32581 was bound, but A2S replies and a direct game UDP listener were not confirmed. Real client joins, routing, active missions and capacity remain deployment checks. [Official guide](https://github.com/Shockfront-Studios/Nuclear-Option-Server-Tools/blob/main/DedicatedServerGuide.md).
