@@ -1250,3 +1250,24 @@ Do not advertise that observation as a player-capacity guarantee.
 
 Sources: [publisher server repository](https://github.com/misterialgames/FrozenFlameServer)
 and [publisher settings reference](https://github.com/misterialgames/FrozenFlameServer/blob/main/docs/SETTINGS.md).
+
+
+## Arma 3: anonymous entitlement failure deferred
+
+The current App233780 distribution includes Linux-specific depot233783 as
+well as common server data. This is not a Windows/Wine limitation. However,
+the isolated official SteamCMD installation, with Linux selected and anonymous
+login, failed with `No subscription` (exit8). No game payload or live server
+test was accepted. Some public setup guides claim anonymous access; this batch
+records the actual failure rather than relying on that claim.
+
+Continue only after the owner supplies an authorized account-based installation
+method or Valve restores anonymous access. Never copy a Steam session, invent
+credentials or work around entitlement checks. A future configuration must
+keep join/admin credentials in private files, preserve scenarios and profiles,
+validate assigned UDP ports including BattlEye and test graceful shutdown.
+No ready Egg, minimum host version or release tag is published. The supplied
+Arma3 banner remains checksum-tracked in the problematic queue.
+
+Sources: [Bohemia dedicated-server reference](https://community.bistudio.com/wiki/Arma_3:_Dedicated_Server)
+and [official server branches](https://community.bistudio.com/wiki/Arma_3:_Steam_Branches).
