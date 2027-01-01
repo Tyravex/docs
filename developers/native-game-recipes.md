@@ -741,3 +741,7 @@ Panel RC.48 /agent RC.37 adds App3930080 Linux/public with ELF64 validation and 
 ## Longvinter native INI restoration
 
 Panel RC.49 /agent RC.38 adds App1639880 Linux/public with ELF64 validation and a fixed allocated game UDP port. The native engine removes generated INI files on shutdown: restore owner Game.ini from its native backup and keep private vendor/owner Engine.ini bytes under .tyravex-longvinter. No integration values are embedded in source or diagnostics. Bounded descriptor-anchored writes reject special files, symlinks, oversized content and ambiguous managed keys; retain unrelated owner comments, arrays and rules. Disable native daily restart; panel schedules own restart timing.
+
+## Mordhau private native configuration
+
+Panel RC.50 / agent RC.39 adds native Linux Steam App 629800. The ordinary public installation syntax is checked with a mandatory ELF64 guard. One Egg offers FFA_ThePit, TDM_Camp and SKM_Grad; preserve existing owner map rotations instead of replacing their arrays. The modular bounded Unreal INI renderer updates only compiled scalar fields and retains owner comments, repeated arrays and moderation settings. It rejects symlinks, special files, oversized content, malformed sections, duplicate or misplaced fields and array directives on managed scalars. Game.ini and Engine.ini remain mode 0600. A blank administrator field retains a valid owner password or generates a private random value; no shared default is embedded. No credentials enter argv or diagnostic output.

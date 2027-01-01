@@ -1181,3 +1181,13 @@ Wine fallback under this scope.
 Sources: [official Linux note](https://exiles-enhanced.inflexion.io/servers/linux/),
 [official region configuration](https://exiles-enhanced.inflexion.io/servers/regions/)
 and [official server settings](https://exiles-enhanced.inflexion.io/servers/settings/).
+
+## Mordhau native lifecycle review
+
+Reviewed App 629800 public build 16147292: 122 files / 5,520,680,514 bytes. Native ELF64 SHA-256: e6193acda23b9740da040f5ca763c002e053fca0b0491583a4de5efb09234276. No audio files were present in the dedicated-server depot. An initial request combining forced-Linux and explicit beta-public options failed; ordinary public syntax succeeded. The two removed options were not isolated separately, so the failing option is not conclusively identified.
+
+Isolated Linux probes used 4 GiB RAM and one CPU; the first empty-server peak was approximately 1.37 GB. FFA_ThePit, TDM_Camp and SKM_Grad each loaded the expected map. Game UDP 32610 and beacon UDP 32611 were verified. Query UDP 32612 and A2S were not confirmed despite successful native online GameSession creation. Do not equate the reserved query allocation with a working player query.
+
+All three native stops performed engine cleanup and returned SIGINT status 130 without OOM or signal 11. Actual agent acceptance additionally exercises two complete start/stop cycles with private configuration and retained owner data. Numeric 130 alone is insufficient proof of a safe stop. Authenticated player joins, public listing, administrator commands, live-player state flush and load capacity remain deployment checks. [Dedicated-server guide](https://mordhaucommunity.org/docs/en/dedicated-server-guide/), [native Steam metadata](https://steamdb.info/app/629800/config/).
+
+The supplied native Mordhau banner is retained unchanged. A separate Wine-labelled image is excluded from native-only publication, rather than misleadingly describing a Linux-native server as Wine-based.
