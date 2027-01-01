@@ -1676,3 +1676,64 @@ DarkMultiPlayer **1.0.0** requires panel **1.0.0-rc.64** / agent **0.5.0-rc.53**
 The runtime retains original MIT notices and corresponding source archives. It retargets the five framework-only projects to .NET 10, replaces unsupported thread abort, bounds native input allocations, redirects whitelist persistence to project Config and keeps only derived allocation settings private. Native server plugins and HTTP status are disabled. Original KSP client/game assets are not fetched. The first unpatched normal Stop failed with PlatformNotSupportedException; corrected isolated cycles exit 0 without OOM. A cold-runtime test also verifies the .NET base is built before derived DMP and MCGalaxy images. The live Docker panel and existing agents/services remain unchanged. No panel database migration is required.
 
 Final acceptance: six real-manager start/stop cycles cover Sandbox, Science and Career, preserving native universe-time markers, whitelist/admin data, assigned TCP/UDP and private allocation settings. Each normal shutdown reaches native goodbye and exit 0 without Docker OOM. Sixteen Linux file/configuration boundary tests, 55 C# parser checks, 4108 backend tests, 1619 frontend tests, 39 public-type tests and 375 isolated PostgreSQL/Redis tests passed. Actual KSP client joins, public routing, mods and sustained player load are not certified. No live Docker panel upgrade or existing agent/service restart was performed.
+
+## Purpur with Geyser and Floodgate: publication deferred
+
+Reviewed on 2027-01-01. The crossplay banner is a proposed profile of the
+existing Purpur Egg, not a second unrelated Minecraft engine. No executable
+crossplay profile, new minimum host version or Egg tag is published by this review;
+existing standard Purpur services and their allocations remain unchanged.
+
+The official Geyser 2.13.0 build 1360 source commit is
+`2dd80243a92db52f0255fc763478f1555e2d096a`; Floodgate 2.2.5 build 143 is
+`d7c92f13c36817e6d742cee7b06e48ff8d1fd0db`. Stock Floodgate embeds SnakeYAML
+1.27 and Guava 31.0.1-jre with published advisories. A private source probe
+updates those dependencies to SnakeYAML 2.5 and Guava 33.8.0-jre and uses the
+2.x YAML constructor without relaxing its default tag policy. It includes the
+exact upstream language submodule. Authentication and client verification are
+not patched or bypassed. Geyser's server-only source probe uses an original
+manifest-only resource-pack placeholder with the integrated pack disabled.
+Its 426 upstream core tests in 51 suites pass. Floodgate's selected core test
+task has no test sources; a successful compile is not a unit-test claim.
+
+Purpur 26.4.1 build 2670 starts the Java server and Geyser, but Floodgate fails
+initialization with `startClientVerification cannot be null`. The container
+stops normally with exit 0/no OOM; that is a plugin compatibility failure,
+not an accepted crossplay installation or a host crash.
+
+A separate probe of Purpur 26.3 build 2662 with ViaVersion 5.13.2 and the
+source-built plugins passes two native saved start/stop cycles, 35.32 and
+38.27 seconds. Both expose the expected Java status, initialize both plugins,
+bind built-in Bedrock signaling, execute normal server commands, save a test
+block and retain it across restart. The Floodgate identity and owner fixture
+hashes remain unchanged. Both cycles exit 0 without OOM; minimum observed
+Windows available memory is 35089039360 bytes. Initial fixture failures
+(missing root uid.dat and an unloaded test chunk) are retained separately;
+the corrected fixture explicitly loads one chunk before changing the block.
+No Bedrock client joins, Microsoft account authentication, NAT/public routing,
+player load or gameplay compatibility are claimed.
+
+The compatible older stack still matches ten affected dependency versions
+across 140 embedded Maven identities/library declarations, including Guava
+33.6.0-jre, Netty HTTP/handler 4.2.16.Final and lz4-java 1.10.1 in the Purpur
+distribution. Matches identify maintenance work, not proof that every affected
+feature is remotely reachable. No exploit is attempted. The two rebuilt
+plugins have no OSV matches in their embedded Maven metadata, which does not
+establish complete dependency coverage or make the whole server stack safe.
+
+Publication remains deferred until a reviewed supported base and Floodgate
+combination passes dependency review and full manager acceptance. Do not solve
+the compatibility error by disabling client verification, changing Java online
+mode, silently downgrading an existing service or exposing its Floodgate key.
+The future profile must preserve the administrator-owned Java allocation and
+atomically reserve a separate Bedrock TCP/UDP pair. Current NetherNet signaling
+needs both protocols; a legacy UDP-only recipe is insufficient. Production
+signaling also needs an explicit trusted HTTPS/public-address deployment review.
+
+References: [Geyser supported versions](https://geysermc.org/wiki/geyser/supported-versions/),
+[Geyser setup](https://geysermc.org/wiki/geyser/setup/),
+[Floodgate setup and key handling](https://geysermc.org/wiki/floodgate/setup/),
+[ViaVersion 5.13.2](https://github.com/ViaVersion/ViaVersion/releases/tag/5.13.2),
+[Purpur build API](https://api.purpurmc.org/v2/purpur/26.3/2662),
+[Guava advisory](https://github.com/advisories/GHSA-xxph-c9ww-hj94) and
+[OSV API](https://google.github.io/osv.dev/api/#osvquerybatch).
