@@ -970,6 +970,23 @@ Requires panel RC.53 / agent RC.42. One native Linux Egg exposes world identifie
 
 ## Rising World Unity
 
-Requires panel RC.54 / agent RC.43. One native Linux Egg offers PvE/PvP, optional private joining password and retained SQLite worlds. Default4GiB RAM /4GiB disk requires world and backup headroom. Allocate game UDP/TCP and the immediately lower HTTP TCP query port; minimum game port1025. Blank world/seed keeps existing values. Port settings are restored before every start. The server remains unlisted; RCON/native restarts are disabled, with first-install plugins off. SIGTERM stops normally with exit0. Console is output only. Native code normalizes comments; edit settings while stopped. Back up the complete stopped service, especially server.properties and Worlds. Authenticated clients, public networking, pending player-state flush, gameplay TCP with clients, plugins and load require deployment tests.
+Requires panel RC.55 / agent RC.44. One native Linux Egg offers PvE/PvP, optional private joining password and retained SQLite worlds. Default4GiB RAM /4GiB disk requires world and backup headroom. Allocate game UDP/TCP and the immediately lower HTTP TCP query port; minimum game port1025. Blank world/seed keeps existing values. Port settings are restored before every start. The server remains unlisted; RCON/native restarts are disabled, with first-install plugins off. SIGTERM stops normally with exit0. Console is output only. Native code normalizes comments; edit settings while stopped. Back up the complete stopped service, especially server.properties and Worlds. Authenticated clients, public networking, pending player-state flush, gameplay TCP with clients, plugins and load require deployment tests.
 
 World names with leading or trailing whitespace are rejected rather than silently trimmed. Internal spaces remain supported. This keeps the panel, launcher and native directory selection consistent.
+
+## Holdfast: Nations At War / Frontlines
+
+Requires panel RC.56 / agent RC.45. Select Nations At War or Frontlines before
+the first installation; both belong to one native Linux Egg. Default resources
+are 4 GiB RAM / 16 GiB disk / 8 slots (allowed 1–16); reserve backup/update headroom.
+The panel assigns game UDP (1024–65534) and query UDP at game + 1.
+Profile files under `configs` retain their own rotations. The panel restores ports,
+slot limits and era at each start. Edit while stopped; imported configuration and
+native scheduled restarts cannot override panel policy.
+
+Optional join/admin credentials stay private, not in command arguments. Blank
+join input opens the service; blank admin input retains or creates a random private
+credential. Console is output only. Native SIGINT stops the tested server with
+exit 0; back up stopped configurations and moderation `state` files. Rounds are
+temporary, not saved worlds. Native probes are not client-join/public-routing or
+player-load certification. See the Egg guide for the full verification limits.

@@ -763,3 +763,24 @@ Panel RC.53 / agent RC.42 adds Steam App 2227360, public installed build 2779089
 ## Rising World Unity private properties and lower query ports
 
 Panel RC.54 / agent RC.43 adds native App339010/public Unity0.9.4.5. Private bounded server.properties retains world selection and recognized owner settings. Reapply game UDP/TCP and lower-by-one HTTP TCP query; explicit identity primary bounds1025..65535 prevent underflow. Negative auxiliary offsets require bounds and cannot affect the primary slot. Transaction tests cover query/game TCP collisions, exclusions and the65535 boundary. Stop uses SIGTERM exit0; console remains output only. Linux CI adds ten properties/filesystem cases to the existing42. Never claim console input, authenticated joins or game TCP readiness from an empty world.
+
+## Holdfast: profile metadata and space-containing native executable
+
+Panel RC.56 / agent RC.45 adds the compiled Holdfast recipe (Steam App 1424230).
+One Egg has two closed profiles: Nations At War and Frontlines. Profile selection
+travels in the validated catalog descriptor and launch metadata, never arbitrary
+environment values. Compiled profile-ID substitution chooses an isolated
+profile configuration file. Recipes without profiles retain identical launch JSON.
+
+The executable `Holdfast NaW` has a reviewed, exact-name exception in the Steam
+descriptor/schema only. The installer quotes the complete compiled binary path;
+POSIX tests exercise spaces, apostrophes and command-substitution-like filenames.
+No general shell or arbitrary spaced executable is admitted.
+
+Private no-follow configuration preserves owner rotations, pins game/query UDP
+and slot limits in every rotation, rejects imports and disables native automation.
+Blank admin input retains a valid private credential or generates one. The service
+has output-only console and SIGINT/0 shutdown. Linux configuration tests include
+duplicate directives, malformed rotation scopes, oversized files and symlink/FIFO
+targets. Real manager acceptance must verify selected profile, private configuration,
+native A2S, assigned sockets, owner retention and exit-zero shutdown across two starts.

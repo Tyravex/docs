@@ -1288,3 +1288,26 @@ Distribution metadata reviewed on 2027-01-01 does not establish a native Linux d
 - **Risk of Rain 2**, app 1180760 / public build 20243729: Windows-only launch metadata and a public game depot with zero declared content bytes. [Current hosting documentation](https://zap-hosting.com/en/help/articles/riskofrain2-vps-installation) also reports an empty public server payload. Historical Wine wrappers and client patching do not establish native support. Re-review an official populated Linux server distribution before enabling installation.
 
 The supplied banners are retained unchanged in the pending/problematic group. A future native server release can be reviewed independently without changing the existing accepted Eggs.
+
+## Holdfast native server and profile review
+
+App 1424230 / public build 27264240: 577 files, 10,354,442,530 bytes. Native
+ELF64 `Holdfast NaW` SHA-256
+`2f4534b3534d61c843a7f20cbd5df7c2deef9fb0211d60ea362cda7bdecdeabc`;
+linked libraries resolve and no loose audio payloads were found. The supplied
+banner bytes are retained. The official hosting reference describes two UDP ports.
+An initial legacy three-port test was rejected: the third communications listener
+was not present. Final native probes for Nations/PalisadeArena and
+Frontlines/Countryside verified game UDP plus query UDP at game + 1, A2S name,
+map, private-joining flag and 8 slots, private retained owner configuration,
+SIGINT exit 0 and no OOM. No public admin socket is allocated.
+
+Round/match state is ephemeral; this is not a persistent-world contract.
+Authenticated clients, external networking, connected-player moderation,
+custom mods/maps, pending player-state flush and sustained load are unverified.
+Do not advertise those as passed from empty native probes. The native A2S payload
+reports app ID 0, so that field is not used as a readiness identity claim.
+
+[Publisher hosting](https://wiki.holdfastgame.com/Server_Hosting) and
+[configuration](https://wiki.holdfastgame.com/Server_Configuration) are references,
+not copied installer/launcher code. Minimum panel RC.56 / agent RC.45.
