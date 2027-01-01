@@ -1792,3 +1792,41 @@ References: [official downloads and beta warning](https://magmafoundation.org/do
 [official Maven repository](https://repo.magmafoundation.org/),
 [Magma Neo source](https://github.com/magmafoundation/Magma-Neo),
 and [OSV query API](https://google.github.io/osv.dev/api/#osvquerybatch).
+
+## Romestead: runtime maintenance prerequisite
+
+Reviewed on 2027-01-01. Steam App 4763510 publishes a native-capable dedicated
+server, public build 25755522, shared depot 4763511 manifest
+7943665940894839636: 82,721,768 installed bytes / 26,332,624 compressed bytes.
+Anonymous manifest access succeeds. That is not a full installation claim or
+proof that all account/subscription paths are supported.
+
+Only `Server.runtimeconfig.json`, `Server.deps.json` and `config.json` were
+downloaded: 124,998 bytes, each verified against its exact manifest size and
+SHA-1. The actual runtime configuration targets `net8.0`, requests
+Microsoft.NETCore.App 8.0.0, and agrees with the official setup guide. .NET 8
+support ended on 2026-11-10, before this review. No old runtime is installed,
+game code executed or major runtime roll-forward enabled. Microsoft's host
+supports explicit major roll-forward but warns of behavioral incompatibility;
+its availability alone does not establish support for this closed application.
+
+The dependency file declares 153 NuGet package identities, five of which match
+published OSV advisories. Several are legacy framework references that can be
+superseded by actual runtime assemblies; the declaration list is not proof
+that each affected implementation is loaded or exploitable. It also declares
+SQLitePCLRaw.lib.e_sqlite3 2.0.2. A future acceptance review must inventory the
+actual runtime/native files rather than equate every old framework reference
+with the active host. No exploit is attempted and no vendor binary is patched.
+
+Publication is deferred until a maintained supported runtime/distribution is
+available and saved native/manager lifecycle tests pass. No ready Egg, minimum
+host version or tag is assigned. The official guide documents UDP 8050,
+`saved_worlds/` persistence and a saving `stop` command; these remain design
+inputs, not tested behavior. Never use `quickstop` as a successful saved stop.
+One future Egg may offer world-size profiles; large world generation needs
+separate higher-memory acceptance, not an untested default.
+
+References: [official dedicated-server guide](https://romestead.wiki.gg/wiki/Romestead_Dedicated_Server_Setup_Guide),
+[Microsoft runtime support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core),
+[runtime selection and roll-forward](https://learn.microsoft.com/dotnet/core/versions/selection),
+and [OSV query API](https://google.github.io/osv.dev/api/#osvquerybatch).
