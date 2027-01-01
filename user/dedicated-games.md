@@ -1110,3 +1110,22 @@ volume, retaining the native .eco world and matching SQLite database together,
 as well as Configs, hidden home and .NET data. Never share SLG_TOKEN in logs.
 
 Final exact-source agent-manager acceptance passed in 559.08 seconds: official Steam installation, two HTTP-ready starts, two normal SIGTERM exits 0 without OOM or forced kill, stopped SQLite quick_check, persistent owner files and reapplication of assigned ports. Minimum available host RAM was 29,073,047,552 bytes (27.08 GiB). Backend 512 suites / 4,097 tests, frontend 337 files / 1,619 tests, isolated PostgreSQL/Redis 70 suites / 375 tests, 14 Linux boundary tests, 37 shared-type tests, Go/vet, builds/lint, catalog and PL/EN/DE checks passed. These results cover explicit offline mode; owner SLG login and authenticated player joins remain untested. Signed host releases and exact-commit catalog CI remain publication gates, separate from runtime acceptance.
+
+## Neverwinter Nights: Enhanced Edition
+
+Requires panel RC.61 / agent RC.50. Install the environment, then upload your own
+authorized module under user/modules/NAME.mod and dependencies under user/hak or
+user/tlk. Set MODULE_NAME without the extension; missing modules block startup.
+No campaigns/client assets are bundled. Default allocation is 2 GiB RAM/2 GiB disk
+plus module/save/backup headroom. The administrator assigns one gameplay UDP port.
+Public listing is off initially. Optional joining/DM passwords are private.
+
+Stop first saves to managed slot 2 and waits for confirmation, then quits. Restart
+loads this saved world; changing the module while retaining another checkpoint is
+blocked. A missing/mismatched save needs explicit recovery, not a fresh world.
+Native console status commands work without exposing a host shell. Back up the
+entire stopped volume, including modules, world saves, HAK/TLK, native identity,
+servervault and .native-nwn metadata. Kill can lose data. Client joins, public
+routing and your own module dependencies require deployment validation.
+
+Final NWN gates: 513 backend suites / 4,100 tests; 337 frontend files / 1,619 tests; 38 public-type tests; 14 selected Linux boundary tests; 50 installer/archive boundary tests; actual and curated Go/vet and type compilation; builds/lint, catalog and PL/EN/DE documentation checks. Isolated PostgreSQL/Redis tests passed 70 suites / 375 cases and removed only their own temporary resources. Matching signed host releases and exact-commit catalog CI remain publication gates. No existing service or panel deployment is changed.

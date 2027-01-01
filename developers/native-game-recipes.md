@@ -869,3 +869,23 @@ World names are path-bounded; full stopped-volume backups retain matching .eco,
 SQLite, owner settings, private home and native extraction state.
 
 Final exact-source agent-manager acceptance passed in 559.08 seconds: official Steam installation, two HTTP-ready starts, two normal SIGTERM exits 0 without OOM or forced kill, stopped SQLite quick_check, persistent owner files and reapplication of assigned ports. Minimum available host RAM was 29,073,047,552 bytes (27.08 GiB). Backend 512 suites / 4,097 tests, frontend 337 files / 1,619 tests, isolated PostgreSQL/Redis 70 suites / 375 tests, 14 Linux boundary tests, 37 shared-type tests, Go/vet, builds/lint, catalog and PL/EN/DE checks passed. These results cover explicit offline mode; owner SLG login and authenticated player joins remain untested. Signed host releases and exact-commit catalog CI remain publication gates, separate from runtime acceptance.
+
+## NWN: owner modules and acknowledged managed checkpoints
+
+Panel RC.61 / agent RC.50 adds the immutable official Beamdog 8193.37-17 native
+Linux environment. One allocated UDP port, a genuine child PTY and a private user
+directory are compiled capabilities. Owner modules/HAK/TLK files are required;
+no campaign or silent test fixture is shipped. Slot 2 is bound to the selected
+module in descriptor-anchored private metadata. Stop forces a fresh save, checks
+native acknowledgement and changed SAV metadata, commits the marker, then quits.
+Missing/mismatched state requires recovery; no implicit new world is permitted.
+
+The adapter preserves opaque native identity and unrelated preferences, reapplies
+managed aliases/ports, rejects unsafe files, redacts configured secrets and omits
+oversized output lines. Native INI delimiter whitespace is significant. The
+reserved 0/1 slots remain quick/autosaves. No shell is exposed through console
+input. Backups must contain the complete stopped volume and matching checkpoint.
+Original silent module tests cover native status, UDP, two normal exit-0/no-OOM
+save/reload cycles and owner-state retention; client joins/NWNX remain untested.
+
+Final NWN gates: 513 backend suites / 4,100 tests; 337 frontend files / 1,619 tests; 38 public-type tests; 14 selected Linux boundary tests; 50 installer/archive boundary tests; actual and curated Go/vet and type compilation; builds/lint, catalog and PL/EN/DE documentation checks. Isolated PostgreSQL/Redis tests passed 70 suites / 375 cases and removed only their own temporary resources. Matching signed host releases and exact-commit catalog CI remain publication gates. No existing service or panel deployment is changed.

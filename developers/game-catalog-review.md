@@ -1577,3 +1577,23 @@ client joining, public routing, mods and sustained load remain deployment checks
 [vendor authentication explanation](https://steamcommunity.com/app/382310/discussions/10/4701287772393058894/).
 
 Final exact-source agent-manager acceptance passed in 559.08 seconds: official Steam installation, two HTTP-ready starts, two normal SIGTERM exits 0 without OOM or forced kill, stopped SQLite quick_check, persistent owner files and reapplication of assigned ports. Minimum available host RAM was 29,073,047,552 bytes (27.08 GiB). Backend 512 suites / 4,097 tests, frontend 337 files / 1,619 tests, isolated PostgreSQL/Redis 70 suites / 375 tests, 14 Linux boundary tests, 37 shared-type tests, Go/vet, builds/lint, catalog and PL/EN/DE checks passed. These results cover explicit offline mode; owner SLG login and authenticated player joins remain untested. Signed host releases and exact-commit catalog CI remain publication gates, separate from runtime acceptance.
+
+## Neverwinter Nights: Enhanced Edition native lifecycle review
+
+Reviewed official Beamdog dedicated 8193.37-17 ZIP (64,780,418 bytes), SHA-256
+e46444749cbd1f8238802b8c6d603ba8ed9252e6f1f835f2b5bd4933db6b96f3.
+Linux binary is ELF64 despite its linux-x86 directory name. Its shared libraries
+resolve in the existing reviewed runtime; no Wine or legacy SSL layer is needed.
+The dedicated archive and its 99,857-entry KEY index contain no campaign module
+or WAV/BMU audio. Only the server distribution is downloaded, not client content.
+
+An original silent 2x2 test module proved native module load, actual UDP and status,
+slot-2 forcesave acknowledgement, quit exit 0/no OOM and saved-world load after
+removing the original module. Exact-source real-manager acceptance passed two
+cycles in 22.40 seconds. Initial fixture field-case and reserved-slot errors are
+retained as negative fixture evidence. A genuine adapter INI delimiter issue was
+found on first restart, corrected and retested. Console pipe buffering required a
+real PTY; terminal echo is disabled. Slot 2 checkpoint mismatch is fail-closed.
+Public routing, owner modules, game-client authentication and load are not certified.
+
+Final NWN gates: 513 backend suites / 4,100 tests; 337 frontend files / 1,619 tests; 38 public-type tests; 14 selected Linux boundary tests; 50 installer/archive boundary tests; actual and curated Go/vet and type compilation; builds/lint, catalog and PL/EN/DE documentation checks. Isolated PostgreSQL/Redis tests passed 70 suites / 375 cases and removed only their own temporary resources. Matching signed host releases and exact-commit catalog CI remain publication gates. No existing service or panel deployment is changed.
