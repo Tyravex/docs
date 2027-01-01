@@ -1137,3 +1137,47 @@ data retention before publication. A Linux label alone is insufficient proof
 that authenticated hosting works.
 
 Source: [official hosting and Linux/authentication guide](https://moddocs.bannerlord.com/multiplayer/hosting_server/).
+
+## Conan Exiles Enhanced: native shutdown failure deferred
+
+App443030 public build27518758 contains a real Linux server, not a Wine wrapper.
+The reviewed server-only install has232files /4,557,133,304bytes; native ELF64
+ConanSandbox/Binaries/Linux/ConanSandboxServer-Linux-Shipping has SHA-256
+42caa4dfd5d8107a21b63692ada63b193716c43a87485a7e863de72ea9a30a76.
+No separate audio files were present and all native linked dependencies resolved.
+The vendor-distributed launch script was read as reference, not executed or
+copied into Tyravex code; vendor notices remain intact.
+
+The isolated Ubuntu24 runtime reached game readiness with Isle of Siptah
+excluded, used around5GiB of an enforced12GiB cap, and opened assigned
+UDP32600/32601/32602. A real A2S response confirmed the test name, 0/8players
+and password-protected state. A stopped read-only SQLite integrity check passed
+for game_0.db with29tables, private INI permissions and owner markers preserved.
+None of these readiness checks is an authenticated player-join or load test.
+
+Normal SIGINT and SIGTERM shutdown both proceeded through native engine cleanup,
+then caught signal11 and ended139 without OOM. A separately bounded run using the
+native-advertised ansimalloc option also ended139. Do not mask the crash as a
+successful stop because SQLite currently happens to be readable. No native
+binary/library was patched, no Steam/EOS authorization or TLS check was disabled,
+and no forced-kill fallback is promoted to normal shutdown.
+
+An isolated RCON probe opened a private, unpublished listener, but its test
+client did not validate the authentication response and no application shutdown
+was confirmed; do not claim a tested RCON lifecycle. In particular, adding an
+unrecognized listen-address setting did not bind it to loopback: the native log
+reported0.0.0.0. Any future integration must prove authorization, avoid public
+publication of that port and verify its actual binding behavior.
+
+No ready Egg or minimum-panel requirement is published from this failed
+acceptance. Both supplied Conan banners remain checksum-tracked in the
+problematic queue. Reconsider after an official native server fix or another
+reviewed, supported shutdown path passes two start/stop cycles, SQLite recovery
+and owner-data preservation. Enhanced combines Exiled Lands/Siptah as regions;
+when reconsidered they belong in one Egg with a region choice, not duplicate
+runtime definitions. The legacy branch has no Linux payload and is not a
+Wine fallback under this scope.
+
+Sources: [official Linux note](https://exiles-enhanced.inflexion.io/servers/linux/),
+[official region configuration](https://exiles-enhanced.inflexion.io/servers/regions/)
+and [official server settings](https://exiles-enhanced.inflexion.io/servers/settings/).
