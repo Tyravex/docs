@@ -759,3 +759,7 @@ Panel RC.52 / agent RC.41 adds App 2728330, linuxbranch build 26602664. Branch s
 ## Plains of Pain native JSON
 
 Panel RC.53 / agent RC.42 adds Steam App 2227360, public installed build 27790895. Start the verified native ELF64 directly with a compiled config path; do not execute vendor scripts. Private bounded JSON retains owner world/seed/size and safe data paths. Require mapId 1024; older maps fail closed rather than silently resetting. Reapply allocated game/query UDP and ttr=0 before launch. Precreate descriptor-anchored data directories before native logging. Never deserialize native binary save files. Linux CI adds ten boundary cases; actual-agent acceptance requires two A2S-positive cycles, retained owner data and SIGINT exit zero without OOM.
+
+## Rising World Unity private properties and lower query ports
+
+Panel RC.54 / agent RC.43 adds native App339010/public Unity0.9.4.5. Private bounded server.properties retains world selection and recognized owner settings. Reapply game UDP/TCP and lower-by-one HTTP TCP query; explicit identity primary bounds1025..65535 prevent underflow. Negative auxiliary offsets require bounds and cannot affect the primary slot. Transaction tests cover query/game TCP collisions, exclusions and the65535 boundary. Stop uses SIGTERM exit0; console remains output only. Linux CI adds ten properties/filesystem cases to the existing42. Never claim console input, authenticated joins or game TCP readiness from an empty world.
