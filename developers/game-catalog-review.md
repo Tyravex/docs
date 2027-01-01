@@ -57,7 +57,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | Black Mesa | [Black Mesa](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/black_mesa/egg-black-mesa.json) | Unpublished candidate; prior complete lifecycle passed, but final-source recheck was interrupted by a Windows WHEA restart |
 | blightfall | [Blightfall](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/blightfall/egg-blightfall.json) | Pending implementation and native acceptance |
 | brickadia | [Brickadia](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/brickadia/egg-brickadia.json) | Pending implementation and native acceptance |
-| canvasmc | [CanvasMC](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/canvas-mc/egg-canvas-mc.json) | Pending implementation and native acceptance |
+| canvasmc | [CanvasMC](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/canvas-mc/egg-canvas-mc.json) | Published Egg 1.0.0; stable 26.3 / 1070, Java 25, TCP and two fully saved normal manager lifecycle cycles accepted |
 | carrier-command-2 | [Carrier Command 2](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/carrier_command_2/egg-carrier-command2.json) | Excluded from this scope: requires a Windows runtime |
 | citadel-forged-with-fire | [Citadel: Forged with Fire](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/citadel/egg-citadel-forged-with-fire.json) | Published; isolated native lifecycle accepted |
 | classicube-mgc | [ClassiCube(MGC)](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/classicube/mcgalaxy/egg-classi-cube--m-g-c.json) | Pending implementation and native acceptance |
@@ -112,7 +112,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | half-life-2-deathmatch | [Half-Life 2: Deathmatch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/half_life_2_deathmatch/egg-half--life2--deathmatch.json) | Published; isolated native lifecycle accepted |
 | hexxit | [Hexxit](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/technic/hexxit/egg-hexxit.json) | Pending implementation and native acceptance |
 | hogwarp | [Hogwarp](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hogwarp/egg-hogwarp.json) | Pending implementation and native acceptance |
-| holdfast-naw | [Holdfast NaW](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/holdfast/egg-holdfast-na-w.json) | Pending implementation and native acceptance |
+| holdfast-naw | [Holdfast NaW](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/holdfast/egg-holdfast-na-w.json) | Published Egg 1.0.0; Nations At War / Frontlines profiles and two native saved lifecycle cycles accepted |
 | humanitz | [HumanitZ](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/humanitz/egg-humanit-z.json) | Pending implementation and native acceptance |
 | hurtworld | [Hurtworld](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/hurtworld/egg-hurtworld.json) | Deferred: native A2S passed at4GiB, Linux stdin ignored and saved shutdown unconfirmed; see review below |
 | icarus-dedicated | [Icarus-Dedicated](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/icarus/egg-icarus--dedicated.json) | Pending implementation and native acceptance |
@@ -1403,3 +1403,38 @@ claimed. No license/authentication bypass is attempted.
 References: [official distribution metadata](https://api.steamcmd.net/v1/info/293030),
 [Steam depot summary](https://steamdb.info/app/293030/depots/) and
 [current hosting notes](https://www.tcadmin.com/games/contagion/).
+
+## CanvasMC stable build review
+
+Reviewed official Canvas v2 metadata on 2027-01-01. Stable successful build 1070
+targets Minecraft 26.3 and Java 25; experimental builds are excluded. The exact
+official Jenkins artifact has 56,545,687 bytes and SHA-256
+`f73b14965b411b75fd9de54c502af1d74178ffcb56d3a344fb43bb17cfb15276`.
+The JAR declares the Canvas API separately from its shared Paperclip bootstrap.
+No Pterodactyl installer, launcher or artwork code is copied.
+
+Two bounded direct native cycles reached readiness, saved and exited 0 without
+OOM, retaining an owner-created file and world. Manager acceptance additionally
+checks TCP status and assigned-port reapplication. Its initial failed assertion
+expected older Folia dimension directories; read-only inspection proved the 26.3
+layout under world/dimensions/minecraft. That failed attempt is retained as a
+test failure, not reported as passed. Publication requires the corrected manager
+test, full host/catalog regressions and signed exact-source host releases.
+
+Minimum host releases are panel 1.0.0-rc.58 / agent 0.5.0-rc.47. No live service or
+Docker panel is upgraded. Player joins, public routing, third-party plugins and
+sustained region-thread load remain deployment checks.
+
+References: [installation](https://docs.canvasmc.io/canvas/getting-started/installation/),
+[official API](https://docs.canvasmc.io/canvas/developers/rest-api/) and
+[upstream project](https://github.com/CraftCanvasMC/Canvas).
+
+CanvasMC Egg 1.0.0 is published after exact-source host CI and verification of
+signed panel RC.58 / agent RC.47 packages with trusted-key continuity. The corrected
+real manager test completed in 57.82 seconds: two TCP-ready starts, two complete
+world saves and normal exit 0 without OOM, persistent owner data, and managed-port
+reapplication. Full regressions passed: backend 507 suites / 4077 tests, frontend
+1618 tests, isolated database 375 tests, catalog 333 passing / two optional skips,
+Go/vet and shared contracts. No live installation or local database was changed.
+The original banner moves to the completed queue only after the individual Egg
+tag; temporary native containers and volumes are removed after final verification.

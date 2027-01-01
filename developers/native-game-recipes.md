@@ -806,3 +806,20 @@ native exit 0. Output redacts known credentials and token-shaped strings and dro
 oversized lines rather than printing split credentials. The entire persistent
 volume is the backup boundary, including hidden home, server settings, private
 control state and TLS files. Initial region/world fields never erase owner saves.
+
+## CanvasMC Java-25 engine boundary
+
+Canvas uses the existing bounded Minecraft installer and a distinct
+`service.minecraft.canvas.v1` capability. The original modular provider accepts
+only successful, non-experimental Canvas v2 builds with an exact official Jenkins
+URL, game/build binding, SHA-256 and byte count. Shared API and Go validators reject
+older game versions, URL substitutions and missing hashes. Java 25 and 4096 MiB RAM
+are checked independently before dispatch and agent installation. The initial Egg
+allowlist is Minecraft 26.3. No new database migration is required.
+
+Identity detection checks the bundled Canvas API before shared Folia/Paperclip
+markers. Automatic generic Paper plugin installation stays unavailable. The fixed
+vector JVM module and application `stop` are reviewed runtime behavior, not
+user-supplied shell fragments. Dimensions in 26.3 use the shared world directory;
+the acceptance fixture must inspect the observed layout rather than weakening
+save and normal-exit assertions to accommodate an outdated test expectation.
