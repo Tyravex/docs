@@ -1275,3 +1275,7 @@ and [official server branches](https://community.bistudio.com/wiki/Arma_3:_Steam
 ## Rising World Unity native review
 
 App339010, Unity0.9.4.5, public payload473files /2,697,334,100bytes. Native ELF64 RisingWorldServer.x64 SHA-256 f08a43608b0307776dbc82c8d15340fb088c959d87e6053e3b2af71161fd4e93. No separate audio files; linked native dependencies resolve. Dedicated HTTP status positively confirmed name, world, version, password protection, assigned game port and PvE/PvP. Two final output-only cycles stop with SIGTERM/0, no OOM, preserved private settings and15SQLite databases passing integrity_check. A terminal/console experiment did not prove command delivery; no console-input capability is advertised. Native normalization removes comments, but recognized owner description/rules and world data persist. TCP gameplay with connected clients, public routing, player joins/flush, plugins and load remain deployment checks. [Publisher reference](https://forum.rising-world.net/thread/11490-dedicated-server-setup-new-version/).
+
+### Rising World canonical world-name follow-up
+
+Before the first catalog publication, review found that an explicit trailing-space world name could differ from the native properties parser selection. Panel and agent now reject surrounding whitespace and the Linux regression suite checks a symlink at the trimmed path. Valid internal-space names retain their behavior. The first published Egg therefore requires panel 1.0.0-rc.55 and agent 0.5.0-rc.44; previous tags are preserved. No existing service or live deployment was changed.

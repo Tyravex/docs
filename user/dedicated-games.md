@@ -971,3 +971,5 @@ Requires panel RC.53 / agent RC.42. One native Linux Egg exposes world identifie
 ## Rising World Unity
 
 Requires panel RC.54 / agent RC.43. One native Linux Egg offers PvE/PvP, optional private joining password and retained SQLite worlds. Default4GiB RAM /4GiB disk requires world and backup headroom. Allocate game UDP/TCP and the immediately lower HTTP TCP query port; minimum game port1025. Blank world/seed keeps existing values. Port settings are restored before every start. The server remains unlisted; RCON/native restarts are disabled, with first-install plugins off. SIGTERM stops normally with exit0. Console is output only. Native code normalizes comments; edit settings while stopped. Back up the complete stopped service, especially server.properties and Worlds. Authenticated clients, public networking, pending player-state flush, gameplay TCP with clients, plugins and load require deployment tests.
+
+World names with leading or trailing whitespace are rejected rather than silently trimmed. Internal spaces remain supported. This keeps the panel, launcher and native directory selection consistent.
