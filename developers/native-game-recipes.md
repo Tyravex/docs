@@ -843,3 +843,29 @@ Arclight identity is checked before bundled loader/Bukkit class markers. Generic
 extension installation remains unavailable: hybrid compatibility is not inferred
 from standalone loader support. Switching profiles requires a reset plan when
 data would otherwise be retained; the original backup/approval flow remains.
+
+## Eco: .NET image, explicit owner authentication and native HTTP
+
+Panel RC.60 / agent RC.49 adds compiled Steam App 739590. Its native .NET 10
+server needs a game-specific libgdiplus layer and measured 512-thread ceiling;
+other recipes keep their image and 256 bound. No user/catalog value can select
+the process ceiling. Steam remains anonymous for installation. Online startup
+requires the owner's SLG_TOKEN; LAN_ONLY is an explicit vendor offline choice,
+never an authentication fallback. Public listing is prohibited offline.
+
+The native supervisor constructs the required token argument inside the container,
+redacts literal/URL-encoded credentials, drops oversized output lines and forwards
+normal signals as world-saving SIGTERM. Docker receives a private environment
+file. Trusted host administrators/service owners can inspect their own native
+process; console redaction does not isolate a token from those administrators.
+
+Gameplay uses assigned UDP and web TCP at +1. Legacy Steam query and RCON are
+disabled rather than advertising an unverified A2S feature. Readiness uses /info
+identity, version, joining-password flag and web port together with actual game
+listeners. Offline test identity is not proof of SLG login or authenticated joins.
+Network/Storage JSON updates are descriptor-anchored, bounded, atomic and reject
+duplicate keys/non-finite values/excessive nesting. Unmanaged fields persist.
+World names are path-bounded; full stopped-volume backups retain matching .eco,
+SQLite, owner settings, private home and native extraction state.
+
+Final exact-source agent-manager acceptance passed in 559.08 seconds: official Steam installation, two HTTP-ready starts, two normal SIGTERM exits 0 without OOM or forced kill, stopped SQLite quick_check, persistent owner files and reapplication of assigned ports. Minimum available host RAM was 29,073,047,552 bytes (27.08 GiB). Backend 512 suites / 4,097 tests, frontend 337 files / 1,619 tests, isolated PostgreSQL/Redis 70 suites / 375 tests, 14 Linux boundary tests, 37 shared-type tests, Go/vet, builds/lint, catalog and PL/EN/DE checks passed. These results cover explicit offline mode; owner SLG login and authenticated player joins remain untested. Signed host releases and exact-commit catalog CI remain publication gates, separate from runtime acceptance.

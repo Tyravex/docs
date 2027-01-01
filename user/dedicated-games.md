@@ -1092,3 +1092,21 @@ contains original Tyravex integration metadata, not copied Pterodactyl recipes.
 References: [official release](https://github.com/IzzelAliz/Arclight/releases/tag/FeudalKings%2F1.0.1),
 [upstream project](https://github.com/IzzelAliz/Arclight) and
 [version support](https://wiki.izzel.io/s/arclight-docs/doc/versions-and-its-supporting-status-NCKYxXI3mt).
+
+## Eco
+
+Requires panel RC.60 / agent RC.49. Start with8GiB RAM/8GiB disk plus headroom,
+and reserve UDP gameplay plus TCP web at game+1. RCON, UPnP and unverified Steam
+query are not exposed. Online operation requires your own SLG server token from
+play.eco/account. LAN_ONLY=true explicitly chooses offline mode; online clients
+cannot join it and public listing is disabled. Authentication errors never switch
+the service into offline mode. Native offline operation is tested; your account
+and public client connections need deployment validation.
+
+Keep the initial built-in Small world. WORLD_NAME selects a save without deleting
+others. Owner world-generation settings remain in Configs. Normal Stop saves via
+SIGTERM; Kill may lose changes. Console is output only. Back up the full stopped
+volume, retaining the native .eco world and matching SQLite database together,
+as well as Configs, hidden home and .NET data. Never share SLG_TOKEN in logs.
+
+Final exact-source agent-manager acceptance passed in 559.08 seconds: official Steam installation, two HTTP-ready starts, two normal SIGTERM exits 0 without OOM or forced kill, stopped SQLite quick_check, persistent owner files and reapplication of assigned ports. Minimum available host RAM was 29,073,047,552 bytes (27.08 GiB). Backend 512 suites / 4,097 tests, frontend 337 files / 1,619 tests, isolated PostgreSQL/Redis 70 suites / 375 tests, 14 Linux boundary tests, 37 shared-type tests, Go/vet, builds/lint, catalog and PL/EN/DE checks passed. These results cover explicit offline mode; owner SLG login and authenticated player joins remain untested. Signed host releases and exact-commit catalog CI remain publication gates, separate from runtime acceptance.

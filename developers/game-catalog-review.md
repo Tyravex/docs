@@ -88,7 +88,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | ddracenetwork | [DDRaceNetwork](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddracenetwork/egg-d-d-race-network.json) | Published; isolated native lifecycle accepted |
 | dead-matter | [Dead Matter](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dead_matter/egg-dead-matter.json) | Pending implementation and native acceptance |
 | don-t-starve-together | [Don't Starve Together](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/dont_starve/egg-don-t-starve-together.json) | Published; isolated native lifecycle accepted |
-| eco | [Eco](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/eco/egg-eco.json) | Pending implementation and native acceptance |
+| eco | [Eco](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/eco/egg-eco.json) | Native Eco: two exact-source manager cycles and complete regression gates passed; online owner login remains a deployment check |
 | enshrouded | [Enshrouded](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/enshrouded/egg-enshrouded.json) | Excluded from this scope: requires a Windows runtime |
 | et-legacy | [ET Legacy](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/wolfenstein_enemy_territory/etlegacy/egg-e-t-legacy.json) | Pending implementation and native acceptance |
 | euro-truck-simulator-2 | [Euro Truck Simulator 2 Dedicated server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/truck-simulator/euro-truck-simulator2/egg-euro-truck-simulator2-dedicated-server.json) | Pending implementation and native acceptance |
@@ -1545,3 +1545,35 @@ References: [official downloads and limitations](https://glowstone.net/),
 [stable release](https://github.com/GlowstoneMC/Glowstone/releases/tag/2021.8.0),
 [OSV batch API](https://google.github.io/osv.dev/api/#osvquerybatch) and
 [reviewed SnakeYAML advisory](https://github.com/advisories/GHSA-3mc7-4q67-w48m).
+
+## Eco native distribution and lifecycle review
+
+Reviewed official anonymous Linux App 739590 public build 27573072 on 2027-01-01,
+Eco 0.14.3.3 beta release-1139. Depot 739595 manifest 1072418497405817618 has
+2,950 files / 460,719,118 installed bytes. EcoServer ELF64 is376,208,870bytes,
+SHA-256450b570502a02d83fb179bd88e0d318a466f0d11a7c0eacecb932f251dcb4c54.
+No audio/music filenames were found in the dedicated manifest. Vendor shell
+installers were not executed; bundled .NET runtime is10.0.10.
+
+A first 256-thread fixture failed Thread.StartCore without Docker OOM. Raising
+only the test limit to512 reached a missing libgdiplus dependency. The separate
+reviewed native-image layer resolved it. Two offline starts then completed with
+normal SIGTERM exit0, no OOM or forced cleanup; a third start positively checked
+/info version/password/port/player fields, UDP gameplay and real saved files.
+Standard A2S did not respond and its expected port was not bound; no query port
+is exposed or successful A2S test claimed. The runtime keeps only gameUDP and
+webTCP at primary+1. Initial failures and the negative A2S result remain evidence.
+
+The fixture's Small world reported0.52km². Defaults are8GiB RAM/8GiB disk plus
+headroom. The1–32 slot range is not tested player capacity. Online mode needs
+an owner-generated SLG token. Offline is a separate explicit choice and does not
+accept online clients; no authentication bypass or silent fallback is introduced.
+Actual manager installation, two saved-world/SQLite cycles, allocation correction
+and full regression gates are required before publication. SLG login, authenticated
+client joining, public routing, mods and sustained load remain deployment checks.
+
+[Linux prerequisites and stop semantics](https://wiki.play.eco/en/Server_on_Linux),
+[network contract](https://wiki.play.eco/en/Server_Configuration/Network.eco),
+[vendor authentication explanation](https://steamcommunity.com/app/382310/discussions/10/4701287772393058894/).
+
+Final exact-source agent-manager acceptance passed in 559.08 seconds: official Steam installation, two HTTP-ready starts, two normal SIGTERM exits 0 without OOM or forced kill, stopped SQLite quick_check, persistent owner files and reapplication of assigned ports. Minimum available host RAM was 29,073,047,552 bytes (27.08 GiB). Backend 512 suites / 4,097 tests, frontend 337 files / 1,619 tests, isolated PostgreSQL/Redis 70 suites / 375 tests, 14 Linux boundary tests, 37 shared-type tests, Go/vet, builds/lint, catalog and PL/EN/DE checks passed. These results cover explicit offline mode; owner SLG login and authenticated player joins remain untested. Signed host releases and exact-commit catalog CI remain publication gates, separate from runtime acceptance.
