@@ -1011,3 +1011,27 @@ Official MCGalaxy1.9.5.5 was built from checksum-pinned sources with only the st
 ## JC3MP native public build review
 
 Official anonymous Linux app619960 public build24903375 installed355,877,366 bytes/291 files. Initial SDK32 and disconnected/direct-input probes were rejected. Correct SDK64 lookup and stable child stdin plus quit/EOF produced two native exit0/no-OOM cycles through the actual agent manager. All allocated listeners, HTTP package endpoint, native perf output, private modes and owner data were checked. Standard A2S_INFO remained unconfirmed despite a bound query socket; readiness requires native Steam connection plus HTTP, console and real listeners. Do not claim real client joins or persistent stock freeroam worlds. Preserve EULA and third-party notices. [Official server documentation](https://just-cause.mp/docs/hosting/linux-server-setup).
+
+## BetterCrewLink server: deferred dependency review
+
+The official server source remains at commit
+`0e1d4b12e7a7201cda4db723d08d57baa5549432` (June28,2022), package1.0.1.
+The maintained client does not imply a maintained dedicated-server dependency
+stack. A fresh metadata-only production lock review on January1,2027 reported
+13 npm advisories:6 high,4 moderate and3 low. In particular node-turn0.0.6
+and its logging/dependency chain have no automatic fixed upgrade in this stack.
+The pinned Socket.IO2.4.1 also requires a reviewed compatibility update.
+
+The review used npm install --package-lock-only --ignore-scripts --no-audit,
+then npm audit --json --omit=dev. It installed no node_modules, ran no package
+lifecycle script, exposed no public listener and did not process voice audio.
+These are dependency advisory findings, not claims that an exploit was executed.
+No ready Egg or release tag is published from this source in its current state.
+The unchanged supplied banner is tracked as problematic, pending a maintained
+signalling/TURN stack, bounded relay-port allocation and current-client tests.
+
+Reconsider after a reviewed maintained upstream release or a separately tested
+compatible fork. Do not silently force a Socket.IO major upgrade or publish a
+public TURN relay with unverified authentication, relay limits or port coverage.
+Sources: [official server](https://github.com/OhMyGuus/BetterCrewLink-server)
+and [official client](https://github.com/OhMyGuus/BetterCrewLink).
