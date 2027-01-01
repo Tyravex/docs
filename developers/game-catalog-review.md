@@ -1039,3 +1039,34 @@ and [official client](https://github.com/OhMyGuus/BetterCrewLink).
 ## LAC Online native stock-map review
 
 Official LAC_Linux_v2.0.1.zip is153,601,536bytes, SHA-256430033ebf3abaae7557f3354cb948864eaed84ce5191e6681f3d9159ae29e21c. Eight stock maps reached their exact native scene with private owner settings and ended SIGINT exit0/noOOM. City has no round-start marker; use scene-change readiness. Native dual-mode UDP honors assigned32570 and an IPv4 open/closed-port control passed. This is not a KCP handshake or real player join. No music/client package was fetched. Upstream geometry/resource and offline DNS warnings were recorded separately; do not claim remote roleplay persistence, public listing or player-load capacity. Real agent-manager acceptance is required before publication. [Official server downloads](https://lacrimesonline.com/builds/).
+
+## Platform/lifecycle deferrals: alt:V and Bedrock Windows loaders
+
+The January1,2027 review does not publish new ready Eggs for these supplied
+banners. This batch supports native Linux server processes only.
+
+- **LeviLamina**: the current official installation guide explicitly uses Wine
+  for its Windows Bedrock server on Linux/macOS. The lip installer having a Linux
+  build does not make the game/loader native Linux. Do not silently introduce
+  Wine or replace this loader with unmodified Bedrock and claim equivalent mods.
+  [Official installation guide](https://levimc.org/LeviLamina/install/).
+- **LiteLoaderBDS**: the official repository is archived and identifies the loader
+  as end-of-life; Linux/macOS execution uses Wine. Its recommended successor
+  LeviLamina retains the same nonnative-server constraint for this batch.
+  [Official repository](https://github.com/LiteLDev/LiteLoaderBDS).
+- **alt:V**: the official homepage announces shutdown. The reproduced upstream
+  announcement specifies discontinuation of new servers and toolkit access,
+  with platform end-of-support by July6,2026. A surviving old CDN binary is not
+  evidence of a maintained supported service. Direct homepage fetching returned
+  HTTP403 in this environment; the indexed official homepage and independently
+  reproduced announcement were reviewed, rather than treating HTTP403 itself
+  as proof of closure.
+  [Official homepage](https://altv.mp/) and
+  [catalog issue reproducing the announcement](https://github.com/pterodactyl/game-eggs/issues/665).
+
+No client, server executable, compatibility layer or remote setup script was
+downloaded or run for these three reviews. No service, public port or host
+configuration changed. Their original banners remain in the problematic queue,
+with checksums and separate lifecycle/platform reasons. Reconsider only after
+the scope includes a separately tested supported Windows deployment, or a
+maintained official native Linux release/reopened platform becomes available.
