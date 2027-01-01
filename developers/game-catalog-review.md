@@ -1103,3 +1103,37 @@ Reviewed App3930080 build27636054 /version0.35.4: 240 files, 1,291,010,485 bytes
 ## Longvinter native lifecycle review
 
 Reviewed App1639880 public build27764265, 138files /1,898,455,790bytes. Native ELF64 SHA-256e09f255156388673667c59eec7297ed0eb1bfe7dee85fe3c6e9a1af95efd9c03. No separate audio files were present. The 2GiB probe hit container OOM; corrected4GiB probes peaked near2.73GB. A restart without Engine.ini failed EOS initialization; private restoration fixed two subsequent native cycles. Assigned UDP32590, nine GVAS saves and owner markers were verified. SIGINT performs native engine cleanup but returns130, not0. Do not equate numeric130 alone with a saved stop. Authenticated joins, public listing, admin grants, pending-player-state flush and load capacity remain deployment checks. [Official server guide](https://wiki.longvinter.com/server/linux).
+
+## Ground Branch: native Linux platform deferred
+
+The current dedicated-server Steam app476400 metadata lists Windows. The
+vendor FAQ describes Linux servers as planned, and the linked official
+dedicated-server guide still supports Windows. Under the agreed native-Linux-only
+scope, do not download or execute the Windows server through Wine or Proton and
+do not publish a ready Linux Egg. No game payload was downloaded or executed in
+this review. Reconsider after an official native Linux dedicated build exists.
+The supplied ground-branch.png remains checksum-tracked in the problematic queue.
+
+Sources: [vendor FAQ](https://www.groundbranch.com/about/faq/) and
+[official dedicated-server guide](https://steamcommunity.com/sharedfiles/filedetails/?id=1449083065).
+
+## Bannerlord: owner hosting authorization required
+
+Mount & Blade II dedicated-server app1863440 now lists native Linux support;
+this is not a Windows/Wine platform rejection. The official hosting guide
+explicitly disallows anonymous hosting: the owner generates a private server
+token from the purchased game's multiplayer console. It is account-bound and
+documented to expire after three months. No owner token was supplied, so no
+server payload was downloaded or executed and no full runtime acceptance is
+claimed. Do not invent a token, use someone else's account, or embed credentials
+in a manifest, command log or documentation. The supplied
+mount-blade-ii-bannerlord.png is checksum-tracked in the problematic queue until
+owner-authorized hosting and lifecycle tests can be completed.
+
+Future support must keep hosting tokens in a private owner-scoped file, use
+bounded configuration/console inputs, reserve game UDP7210 separately from the
+optional administration/map-download TCP7210 endpoint, and test shutdown and
+data retention before publication. A Linux label alone is insufficient proof
+that authenticated hosting works.
+
+Source: [official hosting and Linux/authentication guide](https://moddocs.bannerlord.com/multiplayer/hosting_server/).
