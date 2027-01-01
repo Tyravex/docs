@@ -737,3 +737,7 @@ Panel RC.47 /agent RC.36 adds pinned official Linux2.0.1 server ZIP with fixed d
 ## Nuclear Option native Steam adapter
 
 Panel RC.48 /agent RC.37 adds App3930080 Linux/public with ELF64 validation and fixed headless arguments. Bounded atomic private JSON rejects duplicate keys, special files, oversized content and nonfinite numbers. Allocation overrides both adjacent UDP ports at every launch. Owner mission rotation, staff, bans, timing and unknown settings survive restarts. Descriptor-anchored mission/telemetry/XDG directories reject symlinks. No input console or optional remote-command TCP interface is enabled.
+
+## Longvinter native INI restoration
+
+Panel RC.49 /agent RC.38 adds App1639880 Linux/public with ELF64 validation and a fixed allocated game UDP port. The native engine removes generated INI files on shutdown: restore owner Game.ini from its native backup and keep private vendor/owner Engine.ini bytes under .tyravex-longvinter. No integration values are embedded in source or diagnostics. Bounded descriptor-anchored writes reject special files, symlinks, oversized content and ambiguous managed keys; retain unrelated owner comments, arrays and rules. Disable native daily restart; panel schedules own restart timing.
