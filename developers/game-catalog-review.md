@@ -35,7 +35,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | American Truck Simulator Dedicated Server | [American Truck Simulator Dedicated Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/truck-simulator/american-truck-simulator/egg-american-truck-simulator-dedicated-server.json) | Pending implementation and native acceptance |
 | Among Us - Impostor Server | [Among Us - Impostor Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/among_us/impostor_server/egg-among-us--impostor-server.json) | Published; isolated native lifecycle accepted |
 | Archean | [Archean](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/Archean/egg-archean.json) | Published; isolated native lifecycle accepted |
-| Arclight | [Arclight](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/arclight/egg-arclight.json) | Pending implementation and native acceptance |
+| Arclight | [Arclight](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/arclight/egg-arclight.json) | Published Egg 1.0.0; reviewed NeoForge/Fabric 1.21.1 profiles, four normal saved manager lifecycle cycles; failing Forge variant unavailable |
 | ARK - Survival Ascended | [ARK: Survival Ascended](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_ascended/egg-ark-survival-ascended.json) | Excluded from this scope: requires a Windows runtime |
 | Ark - Survival Evolved | [Ark: Survival Evolved](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ark_survival_evolved/egg-ark--survival-evolved.json) | Blocked draft; official installation, world and authenticated RCON worked, but normal shutdown exits 139/SIGSEGV |
 | Arma 3 | [Arma 3](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/arma/arma3/egg-arma3.json) | Pending implementation and native acceptance |
@@ -1438,3 +1438,39 @@ reapplication. Full regressions passed: backend 507 suites / 4077 tests, fronten
 Go/vet and shared contracts. No live installation or local database was changed.
 The original banner moves to the completed queue only after the individual Egg
 tag; temporary native containers and volumes are removed after final verification.
+
+## Arclight 1.21.1 stable profile review
+
+On 2027-01-01, official FeudalKings/1.0.1 (8ec9529) assets were reviewed:
+
+| Profile | Native artifact SHA-256 | Bytes | Result |
+| --- | --- | ---: | --- |
+| NeoForge 21.1.192 | `a7ac57eee67c288df3c344e4f35a66d8513d6d0e1300bb58c81667836c2aebe3` | 7378283 | Two direct cycles exit 0/no OOM |
+| Fabric Loader 0.16.14 | `98088835a2671d476895d8cb282f328fec9f0c96d0dffd82236a181348dd3f82` | 7015459 | Two direct cycles exit 0/no OOM |
+| Forge 52.1.1 | `9556a10ca71898e107bd3032616e2ad7ed26998016d080dd19cec5e84d7906eb` | 7299512 | Startup fails with MinecraftServerMixin injection error; unavailable |
+
+Both accepted variants passed clean dependency bootstrap (`--help`) without world
+generation. The manager's first failed attempt exposed missing installer UID/GID
+transition capabilities, fixed using the existing bounded installer policy. A
+second failed assertion expected separate Bukkit dimension directories; read-only
+inspection proved the hybrid layout under world/DIM-1 and world/DIM1. Failed logs
+are retained separately. Publication requires the corrected real-manager two-cycle
+test for both profiles and full host/catalog regressions.
+
+Current snapshot metadata was reviewed only, not downloaded or silently substituted
+for the stable release. No Pterodactyl source was copied. Minimum host releases:
+panel 1.0.0-rc.59 / agent 0.5.0-rc.48. Third-party plugins/mods, player joins,
+public routing and sustained load remain deployment-specific tests.
+
+Reference: [official release](https://github.com/IzzelAliz/Arclight/releases/tag/FeudalKings%2F1.0.1).
+
+Arclight Egg 1.0.0 is published after exact-source host CI and verification of
+signed panel RC.59 / agent RC.48 packages with trusted-key continuity. The real
+manager test completed in 175.10 seconds: two TCP-ready starts and two world-saving
+normal stops per profile (four cycles total), all exit 0/no OOM, persistent world
+identity and owner file, plus assigned-port reapplication. Full regressions pass:
+backend 511 suites / 4094 tests, frontend 337 files / 1619 tests, isolated database
+70 suites / 375 tests, catalog 335 passing / two optional skips, shared contracts
+37 tests, Go/vet, lint, builds and existing PL/EN/DE translation checks. No new
+translation keys or German language-pack release are needed for proper engine
+names. No live panel, agent, service or local database is modified.

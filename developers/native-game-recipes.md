@@ -823,3 +823,23 @@ vector JVM module and application `stop` are reviewed runtime behavior, not
 user-supplied shell fragments. Dimensions in 26.3 use the shared world directory;
 the acceptance fixture must inspect the observed layout rather than weakening
 save and normal-exit assertions to accommodate an outdated test expectation.
+
+## Reviewed Arclight hybrid profiles
+
+One compiled recipe binds the NeoForge/Fabric release assets, digests and byte
+counts to existing Minecraft software artifacts (`engine=arclight`, loader profile
+in `loader`). Backend, shared types and Go enforce the same two-profile boundary.
+The profile is persisted in ServiceEggConfiguration and in the installed payload;
+profile mismatch, unsupported Java, insufficient memory and incorrect Egg identity
+are independently rejected. No new transport command or database migration is
+needed. Distinct capability: `service.minecraft.arclight.v1`.
+
+The bounded installer uses the verified upstream JAR's `--help` to prepare
+dependencies, with the established installer UID/GID transition capabilities.
+It neither accepts the EULA for a user nor starts a world. Publication verifies
+the staged JAR remains checksum-identical and rejects symlinks in library paths.
+The runtime uses ordinary `java -jar server.jar nogui` and application `stop`.
+Arclight identity is checked before bundled loader/Bukkit class markers. Generic
+extension installation remains unavailable: hybrid compatibility is not inferred
+from standalone loader support. Switching profiles requires a reset plan when
+data would otherwise be retained; the original backup/approval flow remains.
