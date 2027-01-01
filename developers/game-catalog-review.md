@@ -1830,3 +1830,9 @@ References: [official dedicated-server guide](https://romestead.wiki.gg/wiki/Rom
 [Microsoft runtime support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core),
 [runtime selection and roll-forward](https://learn.microsoft.com/dotnet/core/versions/selection),
 and [OSV query API](https://google.github.io/osv.dev/api/#osvquerybatch).
+
+## AssettoServer Freeroam and AI
+
+AssettoServer **1.0.0** requires panel **1.0.0-rc.65** / agent **0.5.0-rc.54**. One pinned native Linux source runtime supports Freeroam/AI, managed TCP/UDP/HTTP, preserved Steam verification and legal owner-provided content.
+
+The upstream 0.0.55-pre50 distribution passed a synthetic native probe but carried YamlDotNet 18.1.0 with a published advisory. The reviewed GPL source build updates only that dependency to 18.1.2, retains matching sources/notices and uses separate locked publish/test restores on .NET 11. Authentication is unchanged. The source suite passes 16 tests. A required empty plugins directory was added after the initial source distribution probe failed. A final repeated SIGTERM probe returned 139 after the shutdown marker without OOM; that failed result is retained, and SIGTERM is excluded from the recipe. Repeated SIGINT cycles must positively confirm native shutdown, unchanged owner fixtures and actual exit 130 without fatal/OOM; no crash or signal is normalized into exit zero. Freeroam and AI each pass two real installation-manager cycles using original silent fixtures. Native HTTP configuration access is denied without authentication; owner config cannot replace allocated ports. Cars, tracks and playable client joins are not supplied or certified. No database migration or live Docker panel/agent restart is performed.
