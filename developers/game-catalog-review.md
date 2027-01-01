@@ -1070,3 +1070,28 @@ configuration changed. Their original banners remain in the problematic queue,
 with checksums and separate lifecycle/platform reasons. Reconsider only after
 the scope includes a separately tested supported Windows deployment, or a
 maintained official native Linux release/reopened platform becomes available.
+
+## Onset public server: deferred native dependency compatibility
+
+The official anonymous Linux Steam app1204170 public build8141104 installed
+291,722,050bytes across755files. Its native ELF64 OnsetServer SHA-256 is
+ba13997c1aeeca933bc270ff62d1a5ad56de48a74546795dbe8511e7633f242a.
+An isolated read-only check on the approved Ubuntu24 runtime found missing
+libssl.so.1.1 and libcrypto.so.1.1. A bounded network-disabled --version launch
+confirmed native loader exit127 before any server listener or gameplay started.
+
+No ready Egg is published from this result. No old compatibility crypto library,
+cross-ABI symlink, patched executable or unreviewed alternate beta is installed.
+This is a functional runtime/dependency blocker, not evidence that a
+cryptographic attack or exploit was performed. Reconsider after an official
+compatible server build or a separately reviewed supported runtime is available.
+
+The depot contains optional .NET plugins and a client UI interaction sound file;
+none were executed or played. The vendor shell script was read as reference
+but not run. Future network support must reserve the actual game UDP port and
+its lower query UDP/game-1 and download TCP/game-2 allocations together, rather
+than displaying an unrelated primary connection port.
+The supplied original onset.png is checksum-tracked in the problematic queue.
+Only the owned cache volume is removed; evidence and shared runtime images stay.
+Sources: [official server guide](https://dev.playonset.com/wiki/DedicatedServer)
+and [official configuration](https://dev.playonset.com/wiki/server_config).
