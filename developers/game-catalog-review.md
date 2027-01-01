@@ -1035,3 +1035,7 @@ compatible fork. Do not silently force a Socket.IO major upgrade or publish a
 public TURN relay with unverified authentication, relay limits or port coverage.
 Sources: [official server](https://github.com/OhMyGuus/BetterCrewLink-server)
 and [official client](https://github.com/OhMyGuus/BetterCrewLink).
+
+## LAC Online native stock-map review
+
+Official LAC_Linux_v2.0.1.zip is153,601,536bytes, SHA-256430033ebf3abaae7557f3354cb948864eaed84ce5191e6681f3d9159ae29e21c. Eight stock maps reached their exact native scene with private owner settings and ended SIGINT exit0/noOOM. City has no round-start marker; use scene-change readiness. Native dual-mode UDP honors assigned32570 and an IPv4 open/closed-port control passed. This is not a KCP handshake or real player join. No music/client package was fetched. Upstream geometry/resource and offline DNS warnings were recorded separately; do not claim remote roleplay persistence, public listing or player-load capacity. Real agent-manager acceptance is required before publication. [Official server downloads](https://lacrimesonline.com/builds/).

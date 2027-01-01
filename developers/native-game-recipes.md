@@ -729,3 +729,7 @@ Panel RC.45 /agent RC.34 adds official MCGalaxy1.9.5.5 rebuilt for .NET10 with u
 ## Just Cause 3 Multiplayer stdin and Steam adapter
 
 Panel RC.46 /agent RC.35 adds anonymous public Linux Steam app619960 with native ELF64 and SDK64-first library lookup. One Egg exposes game UDP4200, query UDP4201 and client-package TCP4203 (offsets0,1,3). Strict atomic private config preserves owner settings, disables vendor local-logo upload and keeps optional joining credentials out of argv and logs. A shared cancellable stdin supervisor canonicalizes exit to native quit and closes child input only after the reviewed stop command; this fixes the native console-thread shutdown without implicit Kill. Java and BeamMP defaults retain their existing signal contract. Failures propagate their real child exit status.
+
+## Los Angeles Crimes Online native Unity adapter
+
+Panel RC.47 /agent RC.36 adds pinned official Linux2.0.1 server ZIP with fixed digest/size and one assigned UDP port. The modular adapter preserves owner settings and private Unity HOME/XDG state while enforcing allocation, admin lockdown, anti-cheat and panel-owned restart timing. Empty administrator/roleplay secrets generate persistent private credentials without argv/log exposure. Strict bounded atomic parsing rejects duplicate global keys, misplaced managed settings and special files. No native input console or host IPv6 modification is required.
