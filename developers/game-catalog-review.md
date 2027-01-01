@@ -1279,3 +1279,12 @@ App339010, Unity0.9.4.5, public payload473files /2,697,334,100bytes. Native ELF6
 ### Rising World canonical world-name follow-up
 
 Before the first catalog publication, review found that an explicit trailing-space world name could differ from the native properties parser selection. Panel and agent now reject surrounding whitespace and the Linux regression suite checks a symlink at the trimmed path. Valid internal-space names retain their behavior. The first published Egg therefore requires panel 1.0.0-rc.55 and agent 0.5.0-rc.44; previous tags are preserved. No existing service or live deployment was changed.
+
+## Native Linux scope: Night of the Dead and Risk of Rain 2
+
+Distribution metadata reviewed on 2027-01-01 does not establish a native Linux dedicated server for either candidate. No Windows payload, Wine environment, client conversion or obsolete branch was downloaded or executed, and no ready Egg or minimum host version is published.
+
+- **Night of the Dead**, app 1420710 / public build 20201504: Windows launch entry `StartServer.bat`. The Linux Steam SDK redistributable depot is not evidence of a Linux game executable. Current [hosting documentation](https://www.tcadmin.com/games/night-of-the-dead/) explicitly describes a Windows server under Wine on Linux, outside the accepted native-only scope.
+- **Risk of Rain 2**, app 1180760 / public build 20243729: Windows-only launch metadata and a public game depot with zero declared content bytes. [Current hosting documentation](https://zap-hosting.com/en/help/articles/riskofrain2-vps-installation) also reports an empty public server payload. Historical Wine wrappers and client patching do not establish native support. Re-review an official populated Linux server distribution before enabling installation.
+
+The supplied banners are retained unchanged in the pending/problematic group. A future native server release can be reviewed independently without changing the existing accepted Eggs.
