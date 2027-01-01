@@ -1129,3 +1129,22 @@ servervault and .native-nwn metadata. Kill can lose data. Client joins, public
 routing and your own module dependencies require deployment validation.
 
 Final NWN gates: 513 backend suites / 4,100 tests; 337 frontend files / 1,619 tests; 38 public-type tests; 14 selected Linux boundary tests; 50 installer/archive boundary tests; actual and curated Go/vet and type compilation; builds/lint, catalog and PL/EN/DE documentation checks. Isolated PostgreSQL/Redis tests passed 70 suites / 375 cases and removed only their own temporary resources. Matching signed host releases and exact-commit catalog CI remain publication gates. No existing service or panel deployment is changed.
+
+## Rust Staging profile
+
+Rust Egg 1.1.0 keeps Standard, Auto Wipe and Staging in one definition. Panel RC.62
+and agent RC.51 add explicit Staging installation capability and a protected branch
+receipt. Existing two-profile definitions remain accepted unchanged. Public is
+explicitly selected for Standard/Auto Wipe; Staging uses the fixed staging branch.
+No remote installer, arbitrary beta or automatic branch switch is accepted.
+
+Use a separate test service. Never assume a staging world is production-compatible
+or safe to downgrade. Selecting a profile does not wipe, reinstall or update at
+startup. Mismatched installations fail before native startup. Staging never enables
+automated wipes. Both public UDP ports and private WebRCON remain managed.
+
+Acceptance covers isolated native installation, two start/save/stop cycles, owner
+file retention, port correction and refusal of Staging wipe. Game-client joins,
+public routing, player load and cross-branch world conversion are not certified.
+
+Final Rust Staging acceptance: native build 27807961, complete matching Steam BetaKey/installation receipt, two real-manager saved-world cycles in 64.41 seconds, private console, managed UDP, owner files and refused automatic wipe. Minimum available Windows RAM: 29059846144 bytes. Ten selected Linux boundary tests, 513 backend suites / 4102 tests, 337 frontend files / 1619 tests, 39 public-type tests and 70 isolated PostgreSQL/Redis suites / 375 tests passed. No live panel, agent or existing service was changed. Player joins, public routing, load and production-world conversion remain deployment-specific.
