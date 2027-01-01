@@ -106,7 +106,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | ftb-server | [FTB Server](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/ftb/egg-ftb-installer.json) | Pending implementation and native acceptance |
 | garrys-mod | [Garrys Mod](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gmod/egg-garry-s-mod.json) | Published: original stable Sandbox Egg1.0.0, panelrc32 /agentrc21; fresh A2S/console/clean-quit acceptance and matching signed hosts passed |
 | glowstone | [Glowstone](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/java/glowstone/egg-glowstone.json) | Pending implementation and native acceptance |
-| gomint | [GoMint](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/gomint/egg-go-mint.json) | Pending implementation and native acceptance |
+| gomint | [GoMint](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/minecraft/bedrock/gomint/egg-go-mint.json) | Deferred: both official downloadable packages bundle affected Log4j Core 2.13.3; no executable acceptance claimed |
 | grand-theft-auto-connected | [Grand Theft Auto Connected](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/gta/gtac/egg-grand-theft-auto-connected.json) | Published; isolated native lifecycle accepted |
 | ground-branch | [Ground Branch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ground_branch/egg-ground-branch.json) | Pending implementation and native acceptance |
 | half-life-2-deathmatch | [Half-Life 2: Deathmatch](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/half_life_2_deathmatch/egg-half--life2--deathmatch.json) | Published; isolated native lifecycle accepted |
@@ -1474,3 +1474,35 @@ backend 511 suites / 4094 tests, frontend 337 files / 1619 tests, isolated datab
 37 tests, Go/vet, lint, builds and existing PL/EN/DE translation checks. No new
 translation keys or German language-pack release are needed for proper engine
 names. No live panel, agent, service or local database is modified.
+
+## GoMint distributed package security review
+
+On 2027-01-01, offline ZIP/JAR metadata inspection reviewed both official
+distributions linked by the upstream README. Neither package was executed.
+
+| Distribution | Bytes | SHA-256 |
+| --- | ---: | --- |
+| GitHub 1.0.0-RC6 ZIP | 34883787 | `cafa0c1680bd000fb0b269a257906f58c7d6c88dcc9abfc559997532db8c2d7d` |
+| Official S3 latest.zip | 35549327 | `80dbbb6ce725c4cfb13a2559a469a5dc34386401c0e5d4cce00615567ddc081f` |
+
+Both packages contain modules/log4j-core-2.13.3.jar, confirmed by its shipped
+Maven pom.properties. Apache lists this version as affected by CVE-2021-44228.
+This is a dependency inventory finding, not an exploitation test or a claim that
+a specific public deployment has been exploited. No exploit payload was used.
+
+The current master POM declares Log4j Core/API 2.17.1, but that source change is
+not reflected in the downloadable latest ZIP: S3 returned Last-Modified
+2021-05-13 and no object version ID. Source metadata therefore cannot establish
+the safety or version of the shipped binary. Silently replacing bundled libraries
+would create an independently maintained distribution requiring its own build and
+compatibility review; that was not represented as an upstream fix.
+
+No ready Egg, runtime acceptance, minimum host version or Egg tag is published.
+A rebuilt, identifiable official package with reviewed dependencies is required
+before native installation, UDP status, saved shutdown and restart tests proceed.
+The supplied banner is retained unchanged in the problematic queue.
+
+References: [upstream project](https://github.com/gomint/gomint),
+[RC6 release](https://github.com/gomint/gomint/releases/tag/1.0.0-RC6),
+[official latest package](https://gomint-artifacts.s3.amazonaws.com/latest.zip) and
+[Apache security advisory](https://logging.apache.org/security.html).
