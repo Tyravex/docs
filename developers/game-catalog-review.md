@@ -66,7 +66,7 @@ does not allow substituting Wine or Proton for a Windows executable.
 | colony-survival | [Colony Survival](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/colony_survival/egg-colony-survival.json) | Published; isolated native lifecycle accepted |
 | conan-exiles-enhanced | [Conan Exiles Enhanced](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/conan_exiles/egg-conan-exiles-enhanced.json) | Pending implementation and native acceptance |
 | conan-exiles | [Conan Exiles](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/conan_exiles/egg-conan-exiles.json) | Pending implementation and native acceptance |
-| contagion | [Contagion](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/contagion/egg-contagion.json) | Pending implementation and native acceptance |
+| contagion | [Contagion](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/contagion/egg-contagion.json) | Deferred: declared Linux depot rejects anonymous access; complete native lifecycle is unverified |
 | core-keeper | [Core Keeper](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/core_keeper/egg-core-keeper.json) | Blocked draft: Normal shutdown acceptance failed |
 | counter-strike-1-6-rehlds | [Counter Strike 1.6 - ReHLDS](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6_rehlds/egg-cs%201.6-rehlds.json) | Pending implementation and native acceptance |
 | counter-strike-1-6-vanilla | [Counter Strike 1.6 - Vanilla](https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/counter_strike/counter_strike_1.6/egg-counter-strike1-6--vanilla.json) | Published; isolated native lifecycle accepted |
@@ -1379,3 +1379,27 @@ saved and exited 0 before public startup. The installed binary/build were then
 checked independently through a read-only volume mount. Twenty-one new Linux
 boundary cases cover private filesystem targets, native field validation and
 bounded authenticated HTTPS; they run in the normal Linux agent test suite.
+
+## Contagion anonymous Linux depot review
+
+Reviewed official Steam App 293030 public build 21184730 on 2027-01-01. Steam
+declares a contagion_dedicated Linux launch entry and Linux depot 293033,
+manifest 5690845283877274724 (625,481 installed bytes). That metadata alone does
+not establish a complete native server. The existing direct anonymous depot
+request returned `missing license for depot (No subscription)`; this failed
+attempt is retained and was not repeated with the same credentials.
+
+The provider's dedicated common-content depot is about 16.6 GB. No full common
+payload, Windows server or Wine runtime was downloaded in this review. A current
+hosting reference describes the Linux entry as incomplete and uses Wine instead;
+this is secondary evidence, not a substitute for inspecting an entitled native
+distribution. The approved scope remains native Linux only.
+
+No ready Egg, minimum host version or Egg tag is published. An owner-authorized
+Steam entitlement or a complete official native distribution must be available
+before installation, protocol, graceful shutdown and restart acceptance can be
+claimed. No license/authentication bypass is attempted.
+
+References: [official distribution metadata](https://api.steamcmd.net/v1/info/293030),
+[Steam depot summary](https://steamdb.info/app/293030/depots/) and
+[current hosting notes](https://www.tcadmin.com/games/contagion/).
