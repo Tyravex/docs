@@ -1889,3 +1889,42 @@ the entire stopped project. Default limits are 512 MiB RAM / 1 GiB disk / four
 slots, not player-capacity certification. Actual client joins, public routing,
 owner-uploaded maps and sustained load require deployment-specific tests.
 No panel database migration or live Docker panel/agent restart is performed.
+
+## PocketMine-MP: native probe passes, runtime distribution deferred
+
+Reviewed on 2027-01-02. Official PocketMine-MP 5.44.3 (commit
+`51c8777b46683d24cfd29fe650205c22c262b678`) advertises Bedrock 1.26.30.
+The original PMMP PHP runtime repository is archived. NetherGames build 268
+provides a native Linux x64 ZTS PHP 8.4.29 archive with a pinned SHA-256;
+this is not the obsolete PHP 8.2 alias. The PHAR and runtime were downloaded
+with exact size/hash checks. The runtime archive contains no audio.
+
+Metadata-only PHAR inspection did not execute its bootstrap. Twenty bundled
+Composer identities have no OSV matches in the reviewed scope. The native
+binary itself reports PHP 8.4.29. The shipped php.ini has a stale build-host
+extension path; correcting it to the actual PHP 8.4 ABI directory and disabling
+JIT resolves the console-reader startup warnings. Two disposable native
+cycles then answered local Bedrock/RakNet UDP with the expected MOTD/protocol,
+executed a console command and stopped normally with exit 0 and no OOM.
+Xbox authentication remained enabled. An earlier second-cycle query was
+triggered too early by historical log output; the corrected harness uses
+the container's current StartedAt boundary. A separately interrupted probe
+was stopped with SIGTERM; no existing service was changed.
+
+Publication is deferred: the archive declares OpenSSL 3.6.0, libxml2 2.15.1
+and zlib 1.3.1. Queries for the corresponding upstream source-tag identities
+return published advisory matches (61, 24 and 4 respectively). These counts
+are catalogue matches, not a demonstration of reachability or proof that
+every entry affects this particular vendor binary. No authoritative matching
+backport inventory was established for the downloaded distribution. A
+maintained, reproducible runtime build with reviewed current dependencies
+and retained corresponding sources/notices is required before publication.
+PHP 8.4.29 itself and the reviewed librdkafka 2.12.1 identity have no matches
+in the same query scope. No exploit, authentication bypass or cryptographic
+weakness research was performed.
+
+No ready Egg, panel/agent capability or minimum host version is published.
+The banner remains in `problematyczne` with this concrete runtime prerequisite.
+Actual player joins, newer Bedrock compatibility, public routing, plugin
+compatibility and sustained load are not certified. The server source uses
+LGPL-3.0, distinct from the user-interface examples used as naming references.
