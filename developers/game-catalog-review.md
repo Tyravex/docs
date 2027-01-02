@@ -1928,3 +1928,55 @@ The banner remains in `problematyczne` with this concrete runtime prerequisite.
 Actual player joins, newer Bedrock compatibility, public routing, plugin
 compatibility and sustained load are not certified. The server source uses
 LGPL-3.0, distinct from the user-interface examples used as naming references.
+
+## Soldat
+
+Reviewed on 2027-01-02. Original Tyravex Egg `tyravex.soldat.server` 1.0.0
+requires panel **1.0.0-rc.68** / agent **0.5.0-rc.57** on native Linux amd64
+with the reviewed 32-bit compatibility runtime. One Egg exposes seven
+`GAME_MODE` values rather than duplicating installations for each game mode.
+The official Steam server archive 2.8.2 targets Soldat 1.7.1.1 and is pinned
+at SHA-256 `cf64efde53c4e92beee79da30f6235232ce146788ef6783974b122fe70eedef8`
+(20,754,479 bytes). Its original top-level directory and required empty log
+directories are preserved. No archive installer/script is executed; the
+original README and notices remain. The dedicated archive contains no audio.
+
+The initial test exposed an incorrect port label in a third-party example:
+main +10 is TCP file/map transfer, not UDP/A2S query. Official community
+documentation and actual listener inspection agree. The main port uses game
+UDP and administration TCP. The legacy server does not answer the tested
+A2S/ASE datagrams; authenticated `REFRESHX` reads instead prove active map
+state. The public Steam app metadata identifies dedicated app 638500 and
+the corresponding 2020 public build; no game client pack is downloaded.
+
+Installation requires an empty project. Tyravex regenerates managed INI
+values on each launch, removes case aliases and enforces the allocation
+through fixed command-line arguments. Other owner gameplay settings are
+preserved. Passwords require 16–64 safe ASCII characters and remain private;
+the initial admin password is mandatory. Lobby registration defaults off,
+Steam authentication is unchanged, obsolete ASE registration and scripting
+are disabled, and locked mode prevents runtime settings replacement. Native
+console input is unsupported; owners can use the allocated TCP admin port.
+Normal Stop uses SIGTERM. Default limits are 512 MiB RAM / 512 MiB disk;
+slot limits are not player-capacity certification.
+
+Two preliminary native cycles confirmed authenticated map reads and regular
+exit 0 with no OOM. Real-manager acceptance then confirmed initial download,
+bounded extraction, current readiness, the expected three listeners, actual
+authenticated map state, restored deliberately changed ports, preserved owner
+files and two ordinary stop/restart cycles. An early extraction attempt used
+a flattened fixture path; the final contract preserves the original archive
+prefix and passes actual installation. The server may exit 0 even after an
+initialization error, so exit status alone is not treated as readiness.
+TTY is allocated only to flush this legacy server's output; input capability
+remains false. Seven Linux configuration boundary tests reject linked/FIFO,
+oversized, malformed or injected INI input and preserve unrelated settings.
+
+The old binary logs Steam initialization diagnostics and can emit a long-tick
+warning under the test VM. Actual client joins, every game mode, public
+routing and sustained load are not certified. Back up the entire stopped
+volume. No existing service, live panel or agent process is restarted.
+References: https://soldat.pl/en/downloads/ and
+https://wiki.soldat.pl/index.php/Ports. Public source at
+https://github.com/Soldat/soldat is consulted for protocol documentation,
+not substituted for the pinned 2020 binary or used to change authentication.
