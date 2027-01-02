@@ -2470,19 +2470,43 @@ payloads in the content containers. Server-only content selection remains open.
 The launcher and public sample passwords need an owned configuration boundary
 before any production recipe is accepted. No native lifecycle has been tested.
 
-### Sven Co-op and Modiverse
+### Sven Co-op
 
-Sven Co-op app 276060, public build 16648738, has actual Linux server depot
-276062 / manifest 2096207717681437861 and shared content depot 225841 /
-manifest 7100405834093858048. Eight selected server-code files were verified
-without downloading game assets. Standard ELF inspection confirms x86 server
-code and a dependency on the bundled libcurl. Its version identifiers are
-`libcurl/8.5.0` and `OpenSSL 3.2.0`; older forum claims about an external
-`libssl.so.1.1` requirement are not accepted as proof for these exact files.
-Dependency/usage review and a server-only content selection are still pending.
-The shared file manifest contains 5,313 audio files and 426 music-named or
-MP3/OGG entries; none were fetched. No launch, player join or save acceptance
-is claimed. See the [publisher's installation guide](https://wiki.svencoop.com/Running_a_server/Installation).
+Accepted as Egg `tyravex.svencoop.server` 1.0.0, requiring panel **1.0.0-rc.72**
+and agent **0.5.0-rc.62**. App 276060, public build 16648738, pins native Linux
+server depot 276062 / manifest 2096207717681437861 and shared depot 225841 /
+manifest 7100405834093858048. The runtime verifies 4206 selected files; it never
+runs an unrestricted application update. Original publisher notices and the
+DepotDownloader license/source are retained. The supplied banner is unchanged.
+
+The first bounded fixture lacked the root Steam AppID and the client-code DLL
+used by the unchanged CRC check. The final fixture restores the required official
+metadata/code and the packaged SDL library alias, and uses an interactive terminal.
+There is no authentication bypass, insecure launch flag or replacement Steam module.
+The matched vendor Steam ABI is retained. Maintained Ubuntu 24.04 i386 cURL has
+explicit loader precedence; both native and manager tests confirm its actual mapping.
+
+The shared manifest includes 5313 audio files. An initial exclusion-list downloader
+inadvertently selected two unusual audio formats; it was stopped and those files
+were removed without inspection or playback. The final fixed positive inventory
+and production builder exclude the entire sound/media directories and all audio
+formats, including trackers and AIFF. The completed production image contains no
+selected audio payload. No client audio/download pack is published.
+
+Two direct native cycles and two real agent-manager cycles passed `stadium4`
+startup, A2S on the assigned UDP port, Steam/VAC readiness, private console command
+execution, retained owner files/configuration and normal `quit` exit 0 without OOM.
+Seventeen isolated Linux regressions cover fresh-install refusal, receipts,
+rollback, disk checks, owner symlinks/FIFOs, the fixed SDL alias and source paths.
+The default maximum is eight players (allowed 2?32), 2048 MiB RAM and 8192 MiB disk.
+TCP RCON and public administration listeners are not enabled.
+
+Authenticated player joining, internet routing, gameplay/load, arbitrary maps,
+external SQL and third-party scripts are not certified. Clients require the official
+game. The server-only fixture deliberately lacks audio; custom map distribution
+requires a separate administrator review. See the [publisher's installation guide](https://wiki.svencoop.com/Running_a_server/Installation).
+
+### Modiverse
 
 Modiverse app 1549820 has Linux depot 1549821 / manifest 6458922203314609205,
 public build 6545346. Only the small launch script and NonUFS manifest were
