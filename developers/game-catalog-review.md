@@ -2150,3 +2150,56 @@ currently exposes only Windows depot 3809401. Its return after an earlier
 retirement does not establish a native Linux build. The agreed scope excludes
 Wine, so no game files were downloaded and its Wine-labelled banner remains
 problematic. No unsupported Linux Egg is published.
+
+
+## Sonic Robo Blast 2: original dedicated source runtime
+
+Reviewed on 2027-01-02. Original Egg `tyravex.srb2.server` 1.0.0 requires
+Panel **1.0.0-rc.69** and agent **0.5.0-rc.59** on Linux amd64 Docker.
+The runtime builds official SRB2 2.2.15 commit
+`8701ef41f617c06e23a7b8ccd2199c160c5d1dd1` using 447 individually verified
+source files and maintained system libraries. The embedded source-only ZIP is
+3,575,867 bytes, SHA-256
+`ae26eeb4baad7d1d74b78bb789c8ea51d7fc42ff982c1b74e243a7ae2304dade`.
+Its new `embedded-source` artifact format records upstream provenance and the
+embedded pack identity; the generic archive downloader explicitly refuses it.
+Only the matching compiled runtime can install it. A catalog cannot substitute
+source, an executable, download range, port or runtime image.
+
+The dedicated upstream Makefile excludes SDL, rendering, music playback and
+UPnP. No engine, game, authentication or network-protocol code is changed.
+Generated build metadata records the actual pinned revision rather than the
+upstream no-Git placeholder. Corresponding GPL source, build inputs and original
+third-party license notices remain in the root-owned image. Pterodactyl
+implementations are not copied.
+
+Three required non-music PK3s and original notices come only from exact bounded
+HTTP ranges of the official release archive. Both compressed-range and expanded
+SHA-256, CRC, size and response Content-Range are checked. The entire client
+archive, separate music.pk3 and source-tree library music samples are never
+requested. Responses ignoring ranges fail before reading payload.
+
+Two unmodified dedicated native cycles and two real manager cycles confirmed
+map startup, actual UDP binding, console version output, real configuration
+files containing expected values, preservation of an original owner file,
+normal quit exit 0 and no OOM. The initial malformed optional `-room -1` argument
+was rejected by upstream parsing and removed, retaining the default unlisted
+server state. An initial bare saveconfig command only printed usage; completed
+acceptance instead sends an explicit filename and checks the written file.
+No failed or incomplete probe is counted as a successful lifecycle.
+
+The runtime keeps one assigned gameplay UDP allocation (5029 by default),
+private TTY input, bounded server name/map/slot parameters and root-owned
+executable selection after owner configuration. Descriptor-safe managed paths
+reject redirected state. The installer checks source identity, regular files,
+empty-project state and disk reserve before atomic installation. Eight Linux
+filesystem/installation boundary tests cover injected arguments, symlinks,
+preserved owner data and identity substitution. Console Stop saves config and
+closes network state normally; Kill can lose unsaved state.
+
+Defaults are 512 MiB RAM, 1 GiB disk and four slots. Configurable 2-32 slots
+are not a tested player-capacity claim. Direct access needs appropriate UDP
+routing; master-server listing is off by default. Custom addons/maps, actual
+client joins, sustained load and every game mode need deployment validation.
+Back up the entire stopped service volume. No schema migration, existing service
+restart or live Docker panel update is required by this Egg.
