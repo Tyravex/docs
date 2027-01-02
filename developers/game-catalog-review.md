@@ -1842,3 +1842,50 @@ The upstream 0.0.55-pre50 distribution passed a synthetic native probe but carri
 CS 1.6 Egg **1.1.0** adds a fresh-installation **ReHLDS + ReGameDLL** profile without duplicating Vanilla. It requires panel **1.0.0-rc.66** / agent **0.5.0-rc.55**; original 1.0.0 Vanilla remains historically available from panel RC.14.
 
 Reviewed on 2027-01-01. Pinned ReHLDS 3.15.0.896 and ReGameDLL 5.30.0.814 use pre-anniversary steam_legacy server depots, with a compiled audio-free file list rather than a full game-client download. Framework DepotDownloader runs on maintained .NET 10 only at image-build time; the final game image retains matching source archives/notices without a .NET runtime. The selected NuGet inventory has 14 package identities and no OSV matches at review time; this is not a full native-library vulnerability certification. Earlier incomplete fixtures failed with native code 139 during Steam initialization. The corrected official SDK/metadata fixture passes two cycles; the production installer then passed two real manager cycles with A2S secure=1, application console execution, retained original owner data and native quit exit 0 without OOM or forced kill. Vanilla and no-profile historical manifests remain supported. Profile switching cannot overwrite an unrecognized project, and the reverse conversion is blocked before SteamCMD. Reinstall stages files and preserves owner maps/configuration/addons. No client joins, third-party addon compatibility, public routing or player-load certification is claimed. No database migration or live Docker panel/agent restart is performed.
+
+## Nazi Zombies: Portable
+
+Reviewed on 2027-01-02. Original Tyravex Egg `tyravex.nzp.server` 1.0.0
+requires panel **1.0.0-rc.67** / agent **0.5.0-rc.56** on native Linux amd64.
+The current upstream Vril engine is used instead of copying the stale FTEQW
+setup guide or another panel's implementation.
+
+The source build pins Vril `e983e288e692a829f38b39d40b22e030a64840a0`,
+QuakeC `383b8f75993239396e90d86e400c627bbaf2b249`, assets
+`2a0160faa37b9e5cf538128a7dba8a81621f4ec6` and corrected upstream cJSON
+`6d9f2443ab071f86e5d9b43025a40929ec41c46c`. The vendored cJSON 1.7.19
+matched six published advisories; the selected corrected commit has no OSV
+matches in the reviewed scope. This is not a native-library or exploit
+reachability certification. Game, client and authentication protocol code
+are unchanged. A small GPL-compatible process-I/O adapter adds bounded stdin,
+normal signal shutdown and a readiness marker after map initialization.
+C boundary tests cover partial input, CRLF, overflow, NUL, EOF and both stop
+signals. Source files, exact patches, QuakeC corresponding source and original
+GPL/MIT/CC BY-SA notices remain in the root-owned runtime image.
+
+Only the selected SDL build sources and non-audio server resources are fetched.
+The NDU map was extracted from an exact, hashed HTTP byte range of the asset
+archive. Upstream later replaced its moving newest release, so the reviewed
+map-only ZIP, unmodified QuakeC binary ZIP and matching GPL source ZIP are
+bundled with exact hashes instead of downloading a different release. Original
+licenses and attribution accompany the inputs. The full music-containing engine
+source and asset archives are not fetched.
+No client, audio pack, WebGL or WebSocket service is installed.
+
+Installation requires an empty project and never converts an existing service.
+The panel owns one identity-mapped UDP allocation, regenerated on every start;
+owner startup files cannot silently replace it. Server/map names and slots
+are bounded. Map paths reject symlinks, FIFOs, hardlinks and oversized files.
+The installer checks identity, regular files and disk reserve before staged
+installation. `config.cfg` and `autoexec.cfg` are not run implicitly.
+
+Two real manager cycles confirmed native UDP on NDU, executed console markers,
+restoration of deliberately changed port settings, preservation of an original
+owner fixture and regular `quit` exit 0 without OOM or forced kill. The earlier
+unmodified upstream binary answered UDP but had no stdin and returned 130 for
+SIGINT; it was not treated as a completed managed lifecycle. The reviewed
+adapter also passed two separate native signal-stop cycles. Backups must cover
+the entire stopped project. Default limits are 512 MiB RAM / 1 GiB disk / four
+slots, not player-capacity certification. Actual client joins, public routing,
+owner-uploaded maps and sustained load require deployment-specific tests.
+No panel database migration or live Docker panel/agent restart is performed.
