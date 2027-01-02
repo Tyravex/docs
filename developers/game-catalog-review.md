@@ -2512,3 +2512,57 @@ Modiverse app 1549820 has Linux depot 1549821 / manifest 6458922203314609205,
 public build 6545346. Only the small launch script and NonUFS manifest were
 fetched and checked. Its packed game data, native lifecycle and dependencies
 remain unreviewed; its banner is not evidence of supported installation.
+
+
+### SuperTuxKart 1.5
+
+Minimum Tyravex panel **1.0.0-rc.74** and agent **0.5.0-rc.63** with
+`service.native-archive.supertuxkart.v1`. One native Linux amd64 headless Egg
+uses the original 1.5 code at `1fb491f507216c5d181ccd85f29ff08eca003827` and
+data revision 18614. No Wine, remote installer script or owner-selected engine is
+executed. Original code is built with `SERVER_ONLY=ON`; its corresponding source,
+GPL notice and per-asset attribution remain in the root-owned runtime.
+
+The engine image is cached separately from owner data. Its first build has a
+compiled 45-minute budget, with separate coordination overhead; wire payloads
+cannot extend it. Game starts retain their existing shorter deadline. Host
+operators need storage for image/build layers in addition to the service quota.
+Only a checksum-verified positive set of 4,101 original configuration, geometry,
+script and PNG/JPEG files is packaged. The 587,967,681-byte ZIP expands to
+635,403,449 bytes; it contains no audio or music files. Every member has its own
+size/hash identity, and duplicate paths, links, unexpected members and traversal
+are rejected. This separate data package is attached to the Egg release rather
+than inflating each agent binary. Nonfatal stock notices for omitted music
+descriptors can remain; no music is fetched to suppress them.
+
+The administrator allocates two consecutive UDP ports: game P and discovery P+1,
+2759/2760 by default. Both are published with identity mapping. A bounded private
+copy of the stock engine network configuration carries the assigned pair. The
+launcher restores panel-owned name, slots, joining password and port settings
+after reading owner race preferences. Readiness is emitted only after the normal
+upstream discovery reply reports the assigned gameplay port. A random-port
+fallback is not considered a successful start.
+
+Direct-IP mode is used; public master registration, ranked play and account
+credentials are not enabled. The original validation setting remains enabled.
+The configurable modes 3/4/6/7/8 are normal race, time trial, soccer,
+free-for-all and capture the flag. Difficulty is 0-3. The starting allocation is
+1024 MiB RAM and 2048 MiB disk with eight configurable slots (maximum 20); these
+limits are not a capacity guarantee. An optional private joining password is
+12-64 safe ASCII characters and stays outside command arguments and logs.
+
+Owner race preferences live in `server_config.xml`; private upstream state is
+kept in the same service volume. Back up the entire stopped volume. The
+descriptor-anchored file helper rejects unsafe links/FIFOs and writes private
+configuration atomically. Recognized reinstalls retain owner data; foreign
+nonempty projects are rejected. The console sends application input only;
+`help` lists commands and `quit` shuts down normally. Kill can lose state.
+
+Publication gates include the stock headless source compilation, normal discovery
+on the allocated pair, console acknowledgement, ordinary zero-exit shutdown,
+restart, identified reinstall and Linux filesystem/package boundaries. These
+checks do not certify a real authenticated client join, public routing,
+multiplayer race, arbitrary modifications or sustained capacity. Validate those
+on the target node with a matching client before a production offering.
+
+See [the original Egg guide](https://github.com/Tyravex/tyravex-eggs/blob/main/eggs-v2/games/supertuxkart/README.md).
