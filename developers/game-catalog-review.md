@@ -2261,3 +2261,36 @@ configuration overrides, required authentication, disabled automatic listing,
 bounded private console, stopped-volume backups and explicit fork compatibility.
 Do not treat arbitrary codebase forks as interchangeable profiles. No panel,
 agent, existing-service or production-database change was made for this review.
+
+
+## StarMade: distribution and dependency review; native acceptance pending
+
+The official build index at https://files.star-made.org/build/ identifies
+`starmade-build_20261116_090746.zip` (649,279,121 bytes). The current news page
+https://www.star-made.org/news/ reports stable 0.305.17. Some cached download
+pages still report older versions; neither cached text nor an older third-party
+Egg is an authoritative runtime recipe. Current upstream release notes require
+Java 21 and revised JVM arguments, rather than the historical Java 7/16 recipes.
+
+HTTP range requests returned 206 with exact Content-Range and size. Reading
+350,131 bytes of ZIP metadata identified 3,503 entries without fetching the
+complete archive. The bundle includes a separate `Main Theme.ogg`; that entry
+was not requested. No game executable, game soundtrack or client archive was
+downloaded or executed during this review. A future installer needs an explicit
+server-file recipe, not an unrestricted extraction of this client distribution.
+
+Six code-only library JARs were fetched using their exact compressed ranges,
+checked against ZIP size and CRC, and assigned SHA-256 receipts. Maven properties
+or embedded implementation/bundle manifests confirm Gson 2.1, HttpClient 4.3.3,
+Commons IO 2.4, Commons Lang 3.1, Apache POI 3.16 and XMLBeans 2.6.0. All six have
+public OSV advisory matches, ten distinct advisory IDs in total. These are
+component/version matches, not demonstrated remote vulnerabilities in StarMade.
+The review did not execute attack payloads or establish which affected APIs
+the game actually uses. No library was silently replaced or removed.
+
+Publication is deferred until the server-file recipe and remaining dependency
+review are resolved, followed by two native start/save/stop cycles and actual
+agent acceptance. There is no StarMade Egg, completed gameplay test or supported
+player-capacity claim from this review. No panel database, running service,
+agent process or Docker panel deployment was changed. The banner is retained
+under `problematyczne` with this specific pending-review status.
