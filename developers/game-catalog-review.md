@@ -2598,3 +2598,72 @@ Upstream 0.7.5 fixes the pre-0.7.5 remote server crash [CVE-2020-12066](https://
 Native source-build, two ordinary engine cycles, private application console, allocated UDP, zero-exit shutdown, restart, identified reinstall and real Linux filesystem/package boundaries must pass before publication. These tests do not certify external client joining, internet reachability or sustained multiplayer load. Use a maintained matching client and validate the target node separately.
 
 The supplied Tyravex banner is copied unchanged. No Pterodactyl code or Egg definition is included.
+
+
+### RAGECOOP
+
+Minimum Tyravex Panel: **1.0.0-rc.76**
+
+One native Linux amd64 Egg for stock GTA V RAGECOOP FreeRoam. Requires agent
+**0.5.0-rc.65** with `service.native-archive.ragecoop.v1`. Linux containers also
+work on Windows Docker Desktop. Wine and a GTA V client are not included.
+
+#### Runtime and source identity
+
+Original MIT-licensed server source is pinned to upstream release tag
+`1.5.4.7`, commit `564d1467f63183aecb90c935233eda071916b846`. That source's
+assembly metadata reports `1.5.4.5`; its compatible client protocol is `1.5.4`.
+This is explicitly a source build, not a byte-identical copy of the old vendor
+self-contained .NET 6 executable. Original implementation/authentication code
+is retained unchanged. Fixed project metadata uses maintained .NET 10 and
+locked dependencies. A small agent-owned lifecycle entry point owns start,
+normal stop and console input. Original sources and notices remain in the image.
+
+The positive source-only ZIP has 58 entries, 521,585 compressed bytes and
+1,417,532 unpacked bytes. Its checksum and every member are verified before
+extraction. It includes no client, media, GTA assets or remote installer script.
+Original ScriptHookVDotNet and Lidgren notices are retained. The NuGet audit
+covers restored packages; it does not certify every historical vendored DLL
+or declare the old upstream game implementation vulnerability-free.
+
+#### Allocation and owner preferences
+
+Start with 512 MiB RAM and 1,024 MiB persistent service storage plus separate
+host image/build storage. These are acceptance allocations, not multiplayer
+capacity guarantees. One administrator-assigned UDP game port is required;
+4499 is the upstream default. The allocated port is restored on every start.
+
+`SERVER_NAME` is 1-64 safe ASCII characters. `MAX_PLAYERS` is 1-64, default 16.
+`DESCRIPTION` and `WELCOME_MESSAGE` are bounded scalar text. `SERVER_LANGUAGE`
+selects English, Polish or German; it deliberately avoids the container's
+operating-system `LANGUAGE` variable.
+
+While stopped, edit ordinary preferences in `Settings.xml`: `MaxLatency`,
+`NpcStreamingDistance`, `PlayerStreamingDistance`, `WeatherTimeSync`,
+`KickGodMode`, `KickSpamming` and `SpamLimit`. Managed name, slots, greeting
+and UDP allocation override owner values. Malformed, linked, oversized and
+entity-containing XML is rejected. Unsupported settings are not engine inputs.
+
+This initial profile is unlisted, direct-IP stock FreeRoam. It does not load
+owner server DLLs or client resource packs. Master registration, automatic
+upstream updates, voice, P2P and ZeroTier remain off. It does not invent a
+joining password unsupported by the base protocol. Use a matching legally
+owned GTA V/RAGECOOP client and protect network exposure appropriately.
+
+#### Console, data and acceptance
+
+Panel console text goes to the game's chat/command API, never a host shell.
+`shutdown` performs one normal stop; Stop and SIGTERM use the same lifecycle.
+Kill remains a last resort. Readiness is emitted after the stock server has
+started; acceptance independently checks the actual allocated UDP socket.
+
+Back up the entire stopped service volume, including private configuration
+outside `project`. Recognized reinstalls refresh only fixed launcher metadata
+and retain owner files. Foreign nonempty projects are preserved and rejected.
+
+Publication requires real source compilation, Linux filesystem/XML/package
+boundaries, application console, normal zero-exit stops, restart and actual
+agent-manager install/reinstall acceptance. External GTA V client joining,
+internet routing and sustained player load are not certified by these tests.
+The supplied Tyravex banner is copied unchanged. No Pterodactyl code or Egg
+definition is included.
