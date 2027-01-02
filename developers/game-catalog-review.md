@@ -2105,3 +2105,48 @@ fixture resources were cleaned. No live Docker panel update, existing-service
 restart or database migration was performed.
 
 Published sources: agent `6dcb6be8fce9b9720facd75334de13d071502466`; Egg `5f18cd64af03ca80f77d7ec1c0e77fc6ddf7d5ca`.
+
+
+## Stationeers, DayZ and StarRupture: explicit native-server prerequisites
+
+Reviewed on 2027-01-02. Stationeers public Steam app 600760, build
+27493590, supplies Linux depot 600762 / manifest 7710576860353938333.
+The isolated fixture verified 1,031 selected files by size and Steam SHA-1.
+Two resource streams containing music were explicitly excluded. Both ordinary
+headless startup and a separate `-nosound` diagnostic attempt terminated with
+exit 139, no OOM and no world-ready/save proof. The stack reaches
+`UnityEngine.AudioSettings.Reset` through `AudioPool.InitializeAllPools`.
+This establishes a failure of this filtered fixture, not that the unmodified
+vendor server universally fails or that missing streams are the only cause.
+No vendor code, authentication or resource hash checks were patched.
+
+Unity metadata reports 2022.3.62f3. The 2022.3 LTS patch threshold 62f2
+is distinct from the 2022.3 extended-LTS threshold 67f2; comparing those
+branches indiscriminately would misclassify this artifact. This review does
+not certify every vulnerability or native dependency.
+
+Vanilla and BepInEx remain planned profiles of one Stationeers Egg. Official
+BepInEx 5.4.23.6 and StationeersLaunchPad server 1.3.0 code-only archives were
+inventoried and checksummed, but neither was executed. Publication requires
+a working supported server-only distribution or headless path and then two
+normal save/stop/restart cycles. Both original banners are retained under
+`problematyczne`; no ready Egg or capability is advertised. The two stopped
+test containers, their shared volume and large local fixture copies were
+removed; diagnostic receipts remain.
+
+DayZ's global store metadata says Windows, but its actual public depot
+223352 is native Linux. Public build 27258642 references manifest
+2498381060260164038. The official manifest request with an anonymous Steam
+account was rejected as not available to that account, before any game files
+were downloaded. The [official Linux hosting guide](https://community.bistudio.com/wiki/DayZ:Hosting_a_Linux_Server)
+requires a Steam login. A future adapter must provide a reviewed owner
+authorization path; anonymous access must not be promised or entitlement
+checks bypassed. Experimental app 1042420 was inspected only as metadata;
+its entitlement and lifecycle have not been tested. The DayZ banner remains
+problematic pending owner authorization, not because Linux is unsupported.
+
+StarRupture Dedicated Server (Experimental), app 3809400 build 27247824,
+currently exposes only Windows depot 3809401. Its return after an earlier
+retirement does not establish a native Linux build. The agreed scope excludes
+Wine, so no game files were downloaded and its Wine-labelled banner remains
+problematic. No unsupported Linux Egg is published.
