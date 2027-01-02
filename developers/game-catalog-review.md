@@ -2052,3 +2052,56 @@ No ready Egg, minimum host version or runtime capability is advertised.
 
 Official hosting reference:
 https://techwiki.scpslgame.com/books/server-guides/page/1-how-to-create-a-dedicated-server/.
+
+
+## Spigot: real BuildTools installation, saved worlds and reversible stop
+
+Reviewed on 2027-01-02. Existing Egg `tyravex.minecraft.java.spigot` 1.0.1
+adds two supplied byte-identical Spigot banners as choices in one Egg; its
+20-icon gallery, installation recipe, assigned TCP port and persistent-data
+contract are retained. The original minimum Panel RC.8 identifies the release
+that introduced this engine. Use agent **0.5.0-rc.58 or newer** for corrected
+fresh installations. Updating artwork does not reinstall a service.
+
+The isolated real-manager fixture used official Minecraft 26.4.1 metadata,
+Java 25 and official BuildTools b203, 3,648,722 bytes with SHA-256
+`6b3bf3238be93f5fbb34312cf3451e749247689aa1936d705c4531b5533e5a5f`.
+It verified installation, detected Spigot identity, two actual TCP status
+responses, retained owner data, restored deliberately changed allocation
+settings, valid compressed `level.dat` files for all three worlds and two
+normal application-stop exits with code 0 and no OOM. One cycle deliberately
+simulated an existing container's older restart policy; the next used a newly
+created runtime. Neither client joins, arbitrary plugins, every Minecraft
+version nor sustained player capacity is certified by this fixture.
+
+The test found real installer defects. Setting HOME did not change Java's
+passwd-derived `user.home`; child Maven attempted `/home/ubuntu/.m2`.
+After fixing that, compiler archive assembly exhausted the helper's 64 MiB
+temporary filesystem. Fixed inherited JVM properties and TMPDIR now keep
+Java home, Maven cache and compiler temporary files in the private, volume-backed
+installation stage. Operator JVM flags are not inherited. Existing resource
+limits, small tmpfs and container isolation remain in place.
+
+Verbose BuildTools output also exposed a diagnostic defect: the old bounded
+log retained only its first MiB and dropped the final cause. The new synchronized
+log retains initial context and a bounded ring of final diagnostics within
+one MiB. Unit tests cover ordinary output, verbose failures, concurrent writers,
+closed writes, fixed child-JVM paths and ambiguous options.
+
+Direct SIGTERM did not confirm a complete world save in this fixture. Spigot
+now uses its fixed application `stop` command and waits for process exit.
+For an older automatically restarting container, its original Docker restart
+policy is suspended only for that stop and restored exactly on success or
+failure, including cancellation. The manager does not permanently overwrite
+the operator's availability policy. Tests also cover failed restoration and
+unknown policy data. A failed graceful stop is not silently escalated to a kill.
+
+Full Go tests and vet passed on actual local and separately curated publication
+sources. Exact-source agent CI includes Linux/Windows builds, tests and Linux
+race tests. Catalog validation and 346 tests passed, with two pre-existing
+skips. Signed agent release metadata and artifact digests were verified against
+the existing trusted key before the Egg tag was published. Only the isolated
+fixture resources were cleaned. No live Docker panel update, existing-service
+restart or database migration was performed.
+
+Published sources: agent `6dcb6be8fce9b9720facd75334de13d071502466`; Egg `5f18cd64af03ca80f77d7ec1c0e77fc6ddf7d5ca`.
