@@ -2203,3 +2203,61 @@ routing; master-server listing is off by default. Custom addons/maps, actual
 client joins, sustained load and every game mode need deployment validation.
 Back up the entire stopped service volume. No schema migration, existing service
 restart or live Docker panel update is required by this Egg.
+
+
+## Space Station 14: verified native lifecycle; dependency review pending
+
+Reviewed official stable build `dfefefcae0603b5a14d35656873fbbb560c1403c`
+(2027-01-01), engine **297.0.9**, Linux x64 server ZIP **45,065,883 bytes**,
+SHA-256 `5edb6f7b41a86adadfd133e0a5574e19bc662782e8fdc364854bf125409396bc`.
+The official build manifest is
+https://wizards.cdn.spacestation14.com/fork/wizards/manifest;
+hosting documentation is
+https://docs.spacestation14.com/en/general-development/setup/server-hosting-tutorial.html.
+The engine source is pinned by the content submodule to
+`d60ed823b9de5e14340d58476fb9d5e4ee1043f1`.
+
+The CDN ignores HTTP ranges and rejects HEAD. The review therefore verified
+each local ZIP entry name before reading that entry's payload, rejected audio
+and nested client packs, and checked the complete server archive against the
+official checksum. All **3,881 entries** passed CRC checks. The upstream server
+packaging graph explicitly removes audio data, retaining duration metadata.
+Text YAML definitions under EnginePrototypes/Audio are not music payloads.
+No client archive or protected music was fetched or played.
+
+Two isolated lifecycle cycles on the existing pinned **.NET 10.0.16** runtime
+passed with non-root execution, no host ports, no external network, a 2 GiB
+memory cap and a one-CPU cap. Both proved a new current-cycle ready message,
+real UDP and TCP listeners on the same assigned test port, a responding `/info`
+HTTP endpoint, persistent SQLite files, preserved owner files, console shutdown,
+exit **0** and no OOM. Authentication stayed required; automatic public listing,
+UPnP and localhost privilege elevation stayed disabled. No client login, round
+gameplay, public routing, map import or player-capacity claim was tested.
+
+Two test harness corrections are not game failures: `status.bind` uses `*:PORT`
+rather than `0.0.0.0:PORT`, and readiness must use the vendor's exact
+`Server Version ... -> Ready` line from the current start, not retained logs.
+The first invalid binding aborted with exit 134, not OOM. The initial `status`
+command was unknown and is not counted as a successful administrative command.
+Only the final two complete cycles count as the functional acceptance result.
+
+The archive declares **77 NuGet package/version pairs**. The OSV review found
+six matches for ImageSharp **3.1.12**, plus YamlDotNet **18.1.0** under
+https://github.com/advisories/GHSA-r5w3-c3gf-w53h (fixed in **18.1.2**).
+These are dependency matches, not demonstrated remote vulnerabilities in SS14.
+The exact pinned engine source already removes TIFF auto-detection and explains
+the ImageSharp sandbox restrictions; those mitigations must not be discarded
+when interpreting the six matches. The primary prototype parser uses its own
+DataNodeParser, while ResourceManifestData still invokes YamlStream.Load on a
+local resource manifest. Remote reachability of the remaining YAML issue has
+not been established, and no exploit, crash payload or authentication bypass
+was attempted. No vendor binary or dependency was silently substituted.
+
+This candidate is **not published** while the remaining dependency review is
+unresolved. Its banner belongs in `problematyczne` with this precise reason,
+not a blanket claim that the game is broken. A future original Egg should use
+one TCP/UDP allocation, an immutable official build, current .NET 10, fixed
+configuration overrides, required authentication, disabled automatic listing,
+bounded private console, stopped-volume backups and explicit fork compatibility.
+Do not treat arbitrary codebase forks as interchangeable profiles. No panel,
+agent, existing-service or production-database change was made for this review.
