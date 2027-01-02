@@ -1980,3 +1980,35 @@ References: https://soldat.pl/en/downloads/ and
 https://wiki.soldat.pl/index.php/Ports. Public source at
 https://github.com/Soldat/soldat is consulted for protocol documentation,
 not substituted for the pinned 2020 binary or used to change authentication.
+
+## Soldat 2: dedicated archive inventory deferred
+
+Reviewed on 2027-01-02. The official hosting guide advertises a native Linux
+x86_64 dedicated server. Its release URL returns a 164,082,723-byte tar.gz
+last modified 2024-07-18; the separate test URL returns 176,578,937 bytes.
+Only headers and a bounded compressed prefix were initially requested.
+
+Further streaming inspection read 9,961,514 compressed bytes, not the complete
+archive. Serialized Unity 2020.3.38f1 metadata in
+`soldat2_Data/resources.assets` includes AudioClip names, including the game's
+soundtrack title `One Man Army`. Only bounded object-name metadata was read;
+the referenced audio sample resources were not requested. An AudioClip type
+alone does not establish that it is music; the subsequent name inventory
+distinguishes this case from ordinary gameplay sound effects. The private
+partial archive was removed and no native code was executed.
+
+A separate audited server-only artifact without soundtrack/client audio is
+needed before a download/install contract can be published. The existing
+whole-tar extraction example is not copied into Tyravex. No ready Egg,
+minimum host release, runtime capability, lifecycle test or player-capacity
+claim is published. The supplied banner remains in `problematyczne` with this
+specific packaging prerequisite. The game itself is not classified as
+Windows-only or inherently unsupported on Linux.
+
+The documented main port requires TCP/UDP; optional WebSocket/admin listeners
+need a separately reviewed allocation policy. Owner configuration must only
+be changed while stopped because the game rewrites autoconfig.ini on exit.
+Actual runtime dependencies, authentication, startup, normal shutdown, owner
+file preservation and public routing remain untested. Official references:
+https://wiki.soldat2.com/index.php?title=Server_Hosting and
+https://wiki.soldat2.com/index.php?title=Server_Configuration.
