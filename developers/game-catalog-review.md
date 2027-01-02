@@ -2423,3 +2423,68 @@ References: [official Sponge downloads](https://dl.spongepowered.org/),
 [pinned Sponge source](https://github.com/SpongePowered/Sponge/commit/431c80bc37297c754b7508de902fa29b98c3c010),
 [Forge installer](https://maven.minecraftforge.net/net/minecraftforge/forge/26.4.1-68.0.0/forge-26.4.1-68.0.0-installer.jar),
 [TerminalConsoleAppender source](https://github.com/MinecraftForge/TerminalConsoleAppender/commit/2f565b7e6768843f5476b5efa5019d098a7e9311).
+
+
+## January 2027: next Linux distribution gates
+
+These are preliminary distribution reviews, not published Eggs or completed
+installation tests. The native-Linux-only decision still excludes Wine/Proton.
+Steamworks SDK depot 1006 is a redistributable, not proof that a game server has
+a native Linux executable. Reviews use actual public SteamCMD app/depot metadata;
+launcher names and platform labels are cross-checked before downloading games.
+
+| Candidate | Reviewed distribution | Current result |
+| --- | --- | --- |
+| Stormworks | App 1247090, public build 14768962, depot 1247091 manifest 3949075681813259634 | Only Windows `server.exe` / `server64.exe` launch entries; the current small depot does not establish a native Linux server. |
+| PixARK | App 824360, public build 27776636, depot 824361 manifest 4200469808651225431 | The actual server depot and executable are Win64; a separate Linux SDK depot does not change this. |
+| No Love Lost | App 2833050, public build 14189855, depot 2833051 manifest 4284376105199471782 | Windows-only server launch and depot; no Wine variant is offered. |
+
+No game payload or Windows process was downloaded or executed for those three
+checks. Their supplied banners are retained under `problematyczne`; no synthetic
+Linux installer is published. Metadata is time-dependent and must be refreshed
+if a publisher later releases a genuine native server.
+
+### Soulmask
+
+App 3017300 is explicitly the Linux dedicated server. Public build 27775398 uses
+depot 3017301, manifest 4873821116155241859, with 2,098,432,893 installed bytes.
+Its launcher invokes `WS/Binaries/Linux/WSServer-Linux-Shipping` through
+`WSServer.sh`; this is distinct from the Windows dedicated app 3017310.
+Five manifest/SHA-1-verified code, launcher and legal-notice files were reviewed.
+The server binary contains the identifier `OpenSSL 1.1.1c 28 May 2019`. That string
+is evidence requiring dependency and usage review, not proof of network exposure
+or a complete account of vendor backports. No library was silently substituted.
+The main game PAK was not downloaded and the server was not executed. Native
+startup, published ports, world/database save and fresh restart are still pending.
+If accepted, PvE/PvP should be explicit profiles of one Egg, not duplicate Eggs.
+
+### Nightingale
+
+The reviewed app 3796810 has a genuine Linux depot 2834901, manifest
+3673396545490404561, public build 22204011. Its approximately 11.13-GB installed
+size is metadata, not a measured runtime footprint. Verified selection fetched
+only its public example settings, launch script and 36 IoStore TOC files
+(18,452,671 index bytes), never the game PAK/UCAS payloads. Some index names refer
+to music-related assets; those names alone neither establish nor rule out audio
+payloads in the content containers. Server-only content selection remains open.
+The launcher and public sample passwords need an owned configuration boundary
+before any production recipe is accepted. No native lifecycle has been tested.
+
+### Sven Co-op and Modiverse
+
+Sven Co-op app 276060, public build 16648738, has actual Linux server depot
+276062 / manifest 2096207717681437861 and shared content depot 225841 /
+manifest 7100405834093858048. Eight selected server-code files were verified
+without downloading game assets. Standard ELF inspection confirms x86 server
+code and a dependency on the bundled libcurl. Its version identifiers are
+`libcurl/8.5.0` and `OpenSSL 3.2.0`; older forum claims about an external
+`libssl.so.1.1` requirement are not accepted as proof for these exact files.
+Dependency/usage review and a server-only content selection are still pending.
+The shared file manifest contains 5,313 audio files and 426 music-named or
+MP3/OGG entries; none were fetched. No launch, player join or save acceptance
+is claimed. See the [publisher's installation guide](https://wiki.svencoop.com/Running_a_server/Installation).
+
+Modiverse app 1549820 has Linux depot 1549821 / manifest 6458922203314609205,
+public build 6545346. Only the small launch script and NonUFS manifest were
+fetched and checked. Its packed game data, native lifecycle and dependencies
+remain unreviewed; its banner is not evidence of supported installation.
