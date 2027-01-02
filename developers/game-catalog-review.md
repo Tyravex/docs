@@ -2012,3 +2012,43 @@ Actual runtime dependencies, authentication, startup, normal shutdown, owner
 file preservation and public routing remain untested. Official references:
 https://wiki.soldat2.com/index.php?title=Server_Hosting and
 https://wiki.soldat2.com/index.php?title=Server_Configuration.
+
+## SCP: Secret Laboratory: native startup passed, engine review pending
+
+Reviewed on 2027-01-02. Anonymous Steam app 996560 public build 26443947
+provides native Linux depot 996562, manifest 7659625077094485178.
+Its 264-file isolated fixture excluded all `.resource` audio streams. LocalAdmin
+started game 14.2.9, reached `Waiting for players`, and accepted the ordinary
+`exit` console command with exit code 0 and no OOM. No host ports, owner data,
+Steam account or production service was used. This is one preliminary native
+cycle, not a manager acceptance, client-join or capacity certification.
+
+Unity serialized metadata identifies 6000.0.43f1. Unity's
+[CVE-2025-59489 advisory](https://unity.com/security/sept-2025-01) and
+[6000.0.58f2 release notes](https://unity.com/releases/editor/whats-new/6000.0.58f2)
+place the documented fix later in this branch. No authoritative backport or
+replacement-runtime evidence for this exact server artifact was found in this
+review. A metadata version alone does not establish exploitability or rule out
+a vendor backport. Publication is deferred pending a maintained patched Linux
+artifact or an authoritative vendor confirmation. No exploit was attempted,
+no authentication check was changed, and no third-party binary was patched.
+
+The original EXILED repository's latest 8.9.11 release is not used. Maintained
+ExMod-Team/EXILED v9.15.3 declares game-reference version 14.2.0.9. Its
+1,154,175-byte framework-only archive SHA-256 is
+`b9d9eb0bd17c11656e4f97e0c40d6a35faab22aa93d6793d9e177fb351f8f4a1`.
+Four directly versioned package declarations had no OSV matches; this is not
+a complete transitive audit. The upstream installer and EXILED were not
+executed. Vanilla and EXILED remain a planned single Egg with explicit
+profiles, rather than duplicate catalogs or an implicit conversion.
+
+AudioClip metadata names include music titles, but all 2,018 objects refer to
+128-byte, under-0.15-second placeholder resources in this dedicated build.
+Those resource files were not requested or played. This is distinct from the
+Soldat 2 soundtrack packaging prerequisite. The separate sample resources,
+existing services, game authentication and public listing remain unchanged.
+Both supplied banners stay in `problematyczne` with the engine-review reason.
+No ready Egg, minimum host version or runtime capability is advertised.
+
+Official hosting reference:
+https://techwiki.scpslgame.com/books/server-guides/page/1-how-to-create-a-dedicated-server/.
